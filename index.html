@@ -182,6 +182,25 @@ tr:hover .goto{color:var(--accent)}
 .full .bc{font-size:13px;color:var(--ink3)}
 .fig{height:220px;border:1px dashed var(--line2);border-radius:12px;display:grid;place-items:center;color:var(--ink3);font-size:13px;margin:24px 0}
 .full p{color:var(--ink2);line-height:1.7}
+.ldsum{margin:12px 0 14px;color:var(--ink2)}
+.ldm{position:fixed;inset:var(--navh,63px) 0 0 0;z-index:40;background:rgba(10,12,18,.42);backdrop-filter:blur(3px);display:grid;place-items:center;padding:18px max(16px,env(safe-area-inset-left,0px));opacity:0;transition:opacity .25s}
+.ldm.open{opacity:1}.ldm[hidden]{display:none}
+.ldbox{width:min(1120px,100%);max-height:100%;overflow:auto;background:var(--bg);border:1px solid var(--line2);border-radius:16px;padding:22px 26px 26px;box-shadow:0 24px 60px rgba(0,0,0,.25);transform:translateY(10px);transition:transform .3s}
+.ldm.open .ldbox{transform:none}
+.ldhd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.ldbc{font:500 11.5px var(--text);letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.ldhd h3{font:400 clamp(22px,2.4vw,30px)/1.2 var(--serif);margin:4px 0 0}
+.ldx{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.ldv{position:relative;border-radius:12px;overflow:hidden;background:var(--bg2);aspect-ratio:16/9;border:1px solid var(--line)}
+.ldv video{display:block;width:100%;height:100%;object-fit:cover}
+.ldpp{position:absolute;right:10px;bottom:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(18,21,28,.72);color:#fff;font-size:12px;cursor:pointer}
+.ldbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}.ldbar i{display:block;height:100%;width:0;background:var(--accent)}
+.ldk{font-size:13px;color:var(--ink3)}
+@keyframes ldin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ldbtn{border:1px solid var(--ink);border-radius:999px;padding:7px 13px;font:600 13px var(--text);color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap}
+.ldbtn:hover{background:var(--ink);color:var(--on)}
+@media (max-width:820px){.ldbox{padding:16px}}
+@media (prefers-reduced-motion:reduce){.ldm,.ldbox{transition:none}}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line2);padding-top:18px}
 .pn button{border:1px solid var(--line2);background:transparent;border-radius:10px;padding:12px 14px;text-align:left;max-width:48%;color:var(--ink2);font-size:14px}
 .pn button b{display:block;font:500 11px var(--text);letter-spacing:.08em;color:var(--ink3);margin-bottom:4px}
@@ -405,6 +424,648 @@ a.logo{text-decoration:none;color:inherit}
   table.rec td.g{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* unified detail */
+:root{--sx-ease:cubic-bezier(.16,1,.3,1)}
+.full .wrap{max-width:1180px}
+.dt-head{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 64px;align-items:end;padding:6px 0 34px;border-bottom:1px solid var(--line)}
+.dt-head.solo{grid-template-columns:minmax(0,1fr)}
+.dt-head>*>*,.dt-facts{opacity:0;transform:translateY(14px);transition:opacity .7s var(--sx-ease),transform .9s var(--sx-ease)}
+.dt-head.in>*>*,.dt-head.in .dt-facts{opacity:1;transform:none}
+.dt-head.in .dt-main>:nth-child(2){transition-delay:.07s}.dt-head.in .dt-main>:nth-child(3){transition-delay:.14s}.dt-head.in .dt-main>:nth-child(4){transition-delay:.21s}.dt-head.in .dt-facts{transition-delay:.25s}
+.dt-kind{display:flex;align-items:center;gap:12px;font:600 11.5px var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.dt-kind b{width:0;height:2px;background:var(--accent);transition:width .8s var(--sx-ease) .25s}.dt-head.in .dt-kind b{width:28px}
+.dt-kind.k-build b{background:var(--build)}.dt-kind.k-project b{background:var(--project)}.dt-kind.k-paper b{background:var(--paper)}.dt-kind.k-talk b{background:var(--talk)}
+.full h2.dt-title{font:400 clamp(28px,3.4vw,42px)/1.2 var(--serif);letter-spacing:-.01em;margin:16px 0 0;max-width:24em}
+.full h2.dt-title.big{font-size:clamp(44px,6vw,76px);line-height:1}
+.full h2.dt-title.kt{font-weight:700;letter-spacing:-.025em;line-height:1.35}
+.full p.dt-lede{font:400 18px/1.65 var(--text);color:var(--ink);margin:16px 0 0;max-width:40em}
+.dt-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.dt-acts a{border:1px solid var(--ink);border-radius:999px;padding:7px 15px;font:600 13px var(--text);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.dt-acts a:hover,.dt-acts a:first-child{background:var(--ink);color:var(--on)}
+.dt-facts{margin:0;display:grid;gap:0;border-top:1px solid var(--line2)}
+.dt-facts>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dt-facts dt{font:600 11px/1.9 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.dt-facts dd{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
+.dt-lbl{font:600 11.5px var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:0 0 14px}
+.dt-stage,.dt-sec{margin-top:40px}
+.full ul.dt-sum{margin:0;padding:0;list-style:none;max-width:48em}
+.dt-sum li{position:relative;padding:12px 0 12px 20px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7;color:var(--ink)}
+.dt-sum li:before{content:"";position:absolute;left:2px;top:23px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--sx-ease),transform .9s var(--sx-ease)}
+.rv.in{opacity:1;transform:none}
+/* live demo: stage + rail + text */
+.ldh .ldv{border-radius:14px;box-shadow:0 30px 60px -34px rgba(20,24,40,.45)}
+.ldh .ldst{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:0;margin:22px 0 0;padding:0}
+.hud-line{position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:7px;height:2px;background:var(--line2)}
+.hud-line i{display:block;height:100%;width:0;background:var(--build);transition:width .6s var(--sx-ease)}
+.ldh .ldst button{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;border:0;background:none;padding:0 4px;cursor:pointer;color:var(--ink3);font:500 13px/1.4 var(--text);text-align:center}
+.ldh .ldst button i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);background:var(--bg);transition:background .3s,border-color .3s,box-shadow .3s}
+.ldh .ldst button.done i{background:var(--build);border-color:var(--build)}
+.ldh .ldst button.on i{border-color:var(--build);box-shadow:0 0 0 5px color-mix(in srgb,var(--build) 18%,transparent)}
+.ldh .ldst button.on{color:var(--ink);font-weight:600}.ldh .ldst button:hover{color:var(--ink)}
+.ldh .ldst:before,.ldh .ldst:after{display:none!important}
+.ldh .ldv{width:100%;max-width:calc((100vh - var(--navh,63px) - 190px) * 16 / 9);margin-inline:auto}
+.ldbox .ldh .ldv{max-width:calc((100vh - 330px) * 16 / 9)}
+.ldh .ldbar{display:none}
+.ldbox .ldch,.ldbox .ldcap{display:none}
+.ldbox .ldh .ldbar{display:block}
+.ldch{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.ldch button{display:block;width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink3);font:500 13.5px/1.4 var(--text)}
+.ldch s{display:block;height:3px;border-radius:2px;background:var(--line2);overflow:hidden;margin-bottom:11px}
+.ldch s i{display:block;height:100%;width:0;background:var(--build)}
+.ldch li.done s i{background:color-mix(in srgb,var(--build) 45%,var(--line2))}
+.ldch em{display:flex;align-items:baseline;gap:8px;font:600 12px var(--text);font-style:normal;letter-spacing:.04em;color:var(--ink3);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.ldch em small{font:500 11.5px var(--text);color:var(--ink3);opacity:.8}
+.ldch li.on button,.ldch button:hover{color:var(--ink)}.ldch li.on em{color:var(--build)}
+.ldcap{display:flex;gap:14px;align-items:baseline;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line);font:400 17px/1.6 var(--text);color:var(--ink)}
+.full .ldcap{color:var(--ink)}
+.ldcap b{flex:none;font:600 12px var(--text);letter-spacing:.06em;color:var(--build);font-variant-numeric:tabular-nums}
+.ldcap.swap span{animation:sx-in .5s var(--sx-ease) both}
+@keyframes sx-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .dt-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .ldch{gap:4px}.ldch span,.ldch em small{display:none}.ldch em{justify-content:center}
+  .full h2.dt-title.big{font-size:clamp(40px,12vw,56px)}
+}
+@media (prefers-reduced-motion:reduce){.dt-head>*>*,.dt-facts,.rv,.ldcap span,.fg img{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}}
+
+/* demo layout variants (review) */
+.ldwrap{position:relative}.ldnav{position:relative}
+.ldch img,.ldch p,.ldov,.ldtl{display:none}
+.ldov{position:absolute;left:0;right:0;bottom:0;padding:48px 28px 22px;background:linear-gradient(to top,rgba(10,14,24,.82),rgba(10,14,24,0));color:#fff;align-items:baseline;gap:14px;font:500 18px/1.5 var(--text);border-radius:0 0 14px 14px;pointer-events:none}
+.ldov b{flex:none;font:600 12px var(--text);letter-spacing:.06em;color:#fff;opacity:.75}
+.ldov.swap span{animation:sx-in .5s var(--sx-ease) both}
+.ldh[data-v=b] .ldov{display:flex}.ldh[data-v=b] .ldcap{display:none}
+.ldh[data-v=b] .ldch{gap:4px;margin-top:10px}.ldh[data-v=b] .ldch s{height:4px;margin-bottom:8px}
+.ldh[data-v=b] .ldch span,.ldh[data-v=b] .ldch small{display:none}.ldh[data-v=b] .ldch em{font-size:11px}
+.ldh[data-v=b] .ldpp,.ldh[data-v=e] .ldpp{bottom:auto;top:12px}
+.ldh[data-v=c] .ldch{display:flex;gap:10px}.ldh[data-v=c] .ldch li{flex:1 1 0;min-width:0;transition:flex-grow .6s var(--sx-ease)}
+.ldh[data-v=c] .ldch li.on{flex-grow:3.4}
+.ldh[data-v=c] .ldch span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ldh[data-v=c] .ldch li.on span{font-weight:600;white-space:normal}
+.ldh[data-v=c] .ldch p{display:block;margin:6px 0 0;font:400 15px/1.55 var(--text);color:var(--ink2);max-height:0;opacity:0;overflow:hidden;transition:opacity .4s .25s,max-height .5s var(--sx-ease)}
+.ldh[data-v=c] .ldch li.on p{max-height:6em;opacity:1}
+.ldh[data-v=c] .ldcap{display:none}
+.ldh[data-v=d] .ldwrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.ldh[data-v=d] .ldv{max-width:none}
+.ldh[data-v=d] .ldch{display:block;margin:0;border-top:1px solid var(--line)}
+.ldh[data-v=d] .ldch li{border-bottom:1px solid var(--line)}
+.ldh[data-v=d] .ldch button{padding:13px 0 12px}
+.ldh[data-v=d] .ldch s{height:2px;margin:0 0 10px;background:transparent}
+.ldh[data-v=d] .ldch li.on s{background:var(--line2)}
+.ldh[data-v=d] .ldch em{display:inline-flex;margin-right:8px}.ldh[data-v=d] .ldch span{font-size:15px}
+.ldh[data-v=d] .ldch li.on span{font-weight:600}
+.ldh[data-v=d] .ldch p{display:block;margin:0;font:400 14.5px/1.6 var(--text);color:var(--ink2);max-height:0;opacity:0;overflow:hidden;transition:opacity .4s .2s,max-height .5s var(--sx-ease),margin .4s}
+.ldh[data-v=d] .ldch li.on p{max-height:7em;opacity:1;margin-top:8px}
+.ldh[data-v=d] .ldcap{display:none}
+.ldh[data-v=e] .ldov{display:flex}.ldh[data-v=e] .ldcap{display:none}
+.ldh[data-v=e] .ldch{gap:12px;margin-top:18px}
+.ldh[data-v=e] .ldch img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin-bottom:10px;opacity:.55;transition:opacity .3s,box-shadow .3s}
+.ldh[data-v=e] .ldch li.on img,.ldh[data-v=e] .ldch button:hover img{opacity:1}
+.ldh[data-v=e] .ldch li.on img{box-shadow:0 0 0 2px var(--build)}
+.ldh[data-v=e] .ldch s{height:3px;margin-bottom:9px}.ldh[data-v=e] .ldch small{display:none}
+.ldh[data-v=f] .ldnav{height:96px;margin-top:22px}
+.ldh[data-v=f] .ldtl{display:block;position:absolute;left:0;right:0;top:7px;height:3px;border-radius:2px;background:var(--line2)}
+.ldh[data-v=f] .ldtl i{display:block;height:100%;width:0;background:var(--build);border-radius:2px}
+.ldh[data-v=f] .ldch{display:block;margin:0;position:absolute;inset:0}
+.ldh[data-v=f] .ldch li{position:absolute;top:0;left:var(--l);transform:translateX(-7px)}
+.ldh[data-v=f] .ldch s{display:none}
+.ldh[data-v=f] .ldch button{display:flex;flex-direction:column;align-items:flex-start;width:auto}
+.ldh[data-v=f] .ldch button:before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);background:var(--bg);margin-bottom:10px;box-sizing:border-box;transition:all .3s}
+.ldh[data-v=f] .ldch li.done button:before{background:var(--build);border-color:var(--build)}
+.ldh[data-v=f] .ldch li.on button:before{border-color:var(--build);box-shadow:0 0 0 5px color-mix(in srgb,var(--build) 18%,transparent)}
+.ldh[data-v=f] .ldch small,.ldh[data-v=f] .ldch span{display:none}
+.ldh[data-v=f] .ldch li.on span{display:block;white-space:nowrap;font-weight:600;color:var(--ink)}
+.ldh[data-v=f] .ldch li:last-child.on span,.ldh[data-v=f] .ldch li:nth-last-child(2).on span{transform:translateX(calc(-100% + 30px))}
+.ldh[data-v=f] .ldcap{margin-top:6px}
+@media (max-width:900px){.ldh[data-v=d] .ldwrap{grid-template-columns:minmax(0,1fr)}.ldh[data-v=e] .ldch span{display:none}.ldov{font-size:14px;padding:30px 14px 12px}}
+
+/* how it works */
+.hw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 36px;align-items:stretch;outline:none}
+.hw-stage{position:relative;min-height:500px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:36px 36px;display:flex;align-items:center;overflow:hidden;container-type:inline-size}
+.hw-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.6;pointer-events:none}
+.hw-scene{position:relative;width:100%;transform-origin:left center;transition:transform .9s var(--sx-ease),opacity .6s}
+.hw-side{display:flex;flex-direction:column}
+.hw-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.hw-steps li{border-bottom:1px solid var(--line)}
+.hw-steps button{display:flex;gap:12px;align-items:baseline;width:100%;border:0;background:none;padding:14px 0;text-align:left;cursor:pointer;color:var(--ink3);font:500 15px/1.4 var(--text)}
+.hw-steps em{flex:none;font:600 12px var(--text);font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink3);width:20px}
+.hw-steps li.done button{color:var(--ink2)}
+.hw-steps li.on button{color:var(--ink);font-weight:600}.hw-steps li.on em{color:var(--build)}
+.hw-steps button:hover{color:var(--ink)}
+.hw-steps p{margin:0 0 0 32px;font:400 14.5px/1.65 var(--text);color:var(--ink2);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--sx-ease),opacity .4s .1s,padding .4s}
+.full .hw-steps p{margin:0 0 0 32px}
+.hw-steps li.on p{max-height:9em;opacity:1;padding-bottom:16px}
+.hw-ctrl{margin-top:auto;padding-top:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hw-ctrl button{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px var(--text);cursor:pointer}
+.hw-ctrl .hw-prev,.hw-ctrl .hw-next,.hw-ctrl .hw-pp{width:38px;height:38px;padding:0;font-size:14px}
+.hw-ctrl button:hover:not(:disabled){border-color:var(--ink)}.hw-ctrl button:disabled{opacity:.35;cursor:default}
+.hw-ctrl .hw-vid{margin-left:auto}
+/* scene primitives */
+.hw-scene .a{opacity:0;animation:hw-in .7s var(--sx-ease) forwards;animation-delay:calc(var(--d,0) * 1s)}
+.hw-scene .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:hw-pop .5s var(--sx-ease) forwards;animation-delay:calc(var(--d,0) * 1s)}
+.hw-scene .dr{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:hw-draw .9s var(--sx-ease) forwards;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes hw-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hw-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes hw-draw{to{stroke-dashoffset:0}}
+.hw-chip{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--text);padding:4px 10px;border-radius:999px;background:var(--bg2);color:var(--ink2)}
+.hw-chip.ok{background:color-mix(in srgb,var(--talk) 14%,transparent);color:var(--talk)}
+.hw-chip.L{background:color-mix(in srgb,var(--paper) 14%,transparent);color:var(--paper)}
+.hw-chip.R{background:color-mix(in srgb,var(--project) 16%,transparent);color:var(--project)}
+.hw-note{margin-top:18px;font:400 14px/1.6 var(--text);color:var(--ink3)}
+.hw-file{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
+.hw-file b{font:600 13.5px var(--text);color:var(--ink)}
+.hw-file code{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink3)}
+.hw-id{font:600 11.5px var(--text);color:var(--build)}
+/* s1 */
+.hw-s1{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,.9fr);align-items:center}
+.hw-files{display:grid;gap:14px}
+.hw-links{width:100%;height:300px}.hw-links path{stroke:var(--line2);stroke-width:2;vector-effect:non-scaling-stroke}
+.hw-subj{border:1.5px solid var(--ink);border-radius:14px;padding:18px;background:var(--bg)}
+.hw-subj-h{font:600 18px var(--text);margin-bottom:12px;color:var(--ink)}
+.hw-slot{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font:500 14px var(--text);color:var(--ink2)}
+.hw-slot i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--talk);color:#fff;font:700 11px var(--text);font-style:normal}
+.hw-verdict{margin-top:12px;font:600 13px var(--text);color:var(--talk)}
+/* s2 */
+.hw-formula{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font:400 17px var(--text);color:var(--ink2);margin-bottom:14px}
+.hw-formula b{color:var(--ink);font-weight:600}.hw-formula small{color:var(--ink3);font-size:12.5px;margin-left:6px}
+.hw-L{color:var(--paper)!important}
+.hw-chart{width:100%;height:auto;display:block}
+.hw-band{fill:color-mix(in srgb,var(--talk) 12%,transparent)}
+.hw-bandt{font:600 11px var(--text);fill:var(--talk)}
+.hw-ax{font:500 11px var(--text);fill:var(--ink3)}
+.hw-pt.L{fill:var(--paper)}.hw-pt.R{fill:var(--project)}
+.hw-mean{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:1}
+.hw-res{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;font:400 15px var(--text);color:var(--ink2)}
+.hw-res b{color:var(--ink)}.hw-res small{color:var(--ink3);margin-left:6px}
+/* s3 */
+.hw-leg{display:flex;gap:8px;align-items:center;margin-bottom:18px}.hw-leg small{margin-left:6px;color:var(--ink3);font-size:12.5px}
+.hw-row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font:500 14px var(--text);color:var(--ink2)}
+.hw-row em{font:600 13.5px var(--text);font-style:normal;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.hw-track{position:relative;height:16px;border-radius:8px;background:var(--bg2)}
+.hw-track b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--card);opacity:0;animation:hw-pop .5s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s)}
+.hw-track b.L{background:var(--paper)}.hw-track b.R{background:var(--project)}
+.hw-gap{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--ink3);opacity:0;animation:hw-in .5s forwards;animation-delay:calc(var(--d) * 1s)}
+/* s4 */
+.hw-s4{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:0}
+.hw-card{border:1px solid var(--line2);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.hw-ch{font:600 14px var(--text);color:var(--ink);margin-bottom:8px}.hw-ch small{color:var(--build);margin-left:6px;font-weight:600}
+.hw-card dl{margin:0}.hw-card dl>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.hw-card dt{color:var(--ink3);font:500 12.5px var(--text)}.hw-card dd{margin:0;color:var(--ink)}
+.hw-mid{position:relative;height:200px}.hw-mid svg{width:100%;height:100%}.hw-mid path{stroke:var(--line2);stroke-width:2;vector-effect:non-scaling-stroke}
+.hw-q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--on);font:700 14px var(--text)}
+.hw-q.a{animation-name:hw-in2}@keyframes hw-in2{from{opacity:0}to{opacity:1}}
+.hw-judge{grid-column:1/-1;display:flex;gap:10px;align-items:center;margin-top:20px;font:400 14.5px var(--text);color:var(--ink2)}
+.hw-judge span{margin-right:auto}
+.hw-pf{padding:6px 16px;border-radius:8px;border:1.5px solid var(--talk);color:var(--talk);font:600 13px var(--text)}
+.hw-pf.f{border-color:var(--accent);color:var(--accent)}
+/* s5 */
+.hw-csv{display:inline-grid;margin-bottom:14px}
+.hw-code{margin:0;padding:16px 18px;border-radius:10px;background:var(--bg2);font:500 13px/1.85 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);overflow-x:auto;white-space:pre}
+.hw-code span{display:inline-block}
+.hw-code i{font-style:normal}.hw-code i.ok{color:var(--talk);font-weight:700}.hw-code i.nr{color:var(--ink3)}
+@media (max-width:900px){
+ .hw{grid-template-columns:minmax(0,1fr);gap:18px}
+ .hw-stage{min-height:440px;padding:22px 16px}
+ .hw-row{grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;font-size:13px}
+}
+.hw-cap{font:600 11.5px var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+.hw-sub{font:600 13px var(--text);color:var(--ink);margin:0 0 8px}
+.hw-tbl{border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--bg)}
+.hw-tr{display:grid;grid-template-columns:1.3fr .8fr .5fr .7fr .5fr .5fr 1.1fr;gap:8px;padding:9px 14px;border-top:1px solid var(--line);font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2)}
+.hw-tr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hw-tr .k{color:var(--ink);font-weight:600}
+.hw-th{border-top:0;background:var(--bg2);font:600 11.5px var(--text);color:var(--ink3);letter-spacing:.03em}
+.hw-tr.hw-er{grid-template-columns:1.6fr .5fr 1fr 1fr}
+.hw-et{font:600 11.5px var(--text);font-style:normal;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:2px 9px;border-radius:999px}
+.hw-donut{display:block;width:84px;height:84px;margin:0 auto 6px;transform:rotate(-90deg)}
+.hw-donut circle{fill:none;stroke-width:12}.hw-donut .bg{stroke:var(--talk)}
+.hw-donut .fg{stroke:var(--accent);stroke-dasharray:0 var(--c);animation:hw-donut .9s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s)}
+@keyframes hw-donut{to{stroke-dasharray:var(--v) var(--c)}}
+.hw-mini small{display:block;margin-top:8px;font:500 11.5px var(--text);color:var(--ink3);text-align:center}
+.hw-hist.sm{height:84px;gap:4px}
+.hw-hist-l{display:grid;gap:6px;height:84px;align-content:center}
+.hw-hist-l span{display:flex;align-items:center;gap:8px;font:600 12px var(--text);color:var(--ink2)}.hw-hist-l i{width:8px;height:8px;border-radius:50%;background:var(--build)}
+.hw-pc em{display:block;margin-top:8px;font:500 12px var(--text);font-style:normal;color:var(--ink)}
+.hw-doc>div i{transform:scaleX(0);transform-origin:left;animation:hw-grow .8s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s + .3s)}
+.hw-json{margin:0;padding:18px 20px;border-radius:10px;background:var(--bg2);font:500 14px/2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);white-space:normal}
+.hw-jl{display:flex;align-items:center;gap:8px;padding-left:18px}
+.hw-jl b{color:var(--paper);font-weight:600}.hw-jl .miss{color:var(--ink3)}
+.hw-jl em{margin-left:auto;font:600 11.5px var(--text);font-style:normal;padding:2px 9px;border-radius:999px}
+.hw-jl em.ok{color:var(--talk);background:color-mix(in srgb,var(--talk) 13%,transparent)}
+.hw-jl em.bad{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.hw-bar{position:relative;height:12px;border-radius:6px;background:var(--bg2);overflow:hidden}
+.hw-bar i{display:block;height:100%;border-radius:6px;background:var(--build);transform:scaleX(0);transform-origin:left;animation:hw-grow .9s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s)}
+@keyframes hw-grow{to{transform:none}}
+.hw-dq3 .hw-bar i{background:var(--accent)}
+.hw-two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
+.hw-two .hw-row{grid-template-columns:2.5em minmax(0,1fr) 3.5em}
+.hw-hist{display:flex;align-items:flex-end;gap:6px;height:120px;border-bottom:1px solid var(--line2)}
+.hw-hist i{flex:1;background:var(--paper);border-radius:4px 4px 0 0;transform:scaleY(0);transform-origin:bottom;animation:hw-growy .8s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s)}
+@keyframes hw-growy{to{transform:none}}
+.hw-axl{display:flex;justify-content:space-between;font:500 11px var(--text);color:var(--ink3);margin-top:6px}
+.hw-cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.hw-mini{border:1px solid var(--line2);border-radius:10px;padding:14px;background:var(--bg)}
+.hw-mini b{display:block;font:600 13.5px var(--text);color:var(--ink);margin-bottom:12px}
+.hw-flow{display:flex;align-items:center;gap:0;margin-bottom:22px}
+.hw-node{flex:none;width:clamp(92px,17%,140px);border:1.5px solid var(--ink);border-radius:12px;padding:14px 10px;text-align:center;background:var(--bg)}
+.hw-node b{display:block;font:600 14px var(--text);color:var(--ink)}.hw-node small{font:500 11.5px var(--text);color:var(--ink3)}
+.hw-pipe{flex:1;position:relative;height:2px;background:var(--line2);margin:0 4px;overflow:visible}
+.hw-pipe i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--build);animation:hw-run 2.2s linear infinite}
+.hw-pipe i:nth-child(2){animation-delay:.7s}.hw-pipe i:nth-child(3){animation-delay:1.4s}
+@keyframes hw-run{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+.hw-stat{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);margin-bottom:10px;font:500 14px var(--text);color:var(--ink2)}
+.hw-stat b{font:600 15px var(--text);color:var(--ink)}
+.hw-stat span{display:flex;align-items:center;gap:8px}.hw-stat span i{width:9px;height:9px;border-radius:50%;background:var(--ink3)}
+.hw-stat.ok span i{background:var(--talk);animation:sx-pulse 1.6s infinite}.hw-stat.ok span{color:var(--talk)}
+.hw-stat.warn{border-color:var(--project)}.hw-stat.warn span{color:var(--project)}.hw-stat.warn span i{background:var(--project)}
+.hw-heat{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+.hw-heat i{aspect-ratio:1;border-radius:3px;opacity:0;animation:hw-in2 .35s forwards;animation-delay:calc(var(--d) * 1s)}
+.hw-heat i.ok{background:var(--paper)}.hw-heat i.gap{background:transparent;box-shadow:inset 0 0 0 1.5px var(--project)}.hw-heat i.pre{background:var(--bg2)}
+.hw-wv{display:grid;grid-template-columns:3.5em minmax(0,1fr);align-items:center;gap:10px;margin-bottom:6px}
+.hw-wv small{font:600 11.5px var(--text);color:var(--ink3);text-transform:uppercase}
+.hw-wv svg{width:100%;height:64px}.hw-wv path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+.hw-log{display:grid;grid-template-columns:4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font:500 14px var(--text);color:var(--ink)}
+.hw-log code{font:500 13px ui-monospace,Menlo,monospace;color:var(--ink3)}.hw-log.warn span{color:var(--project);font-weight:600}
+.hw-input{padding:14px 16px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);font:400 15px/1.6 var(--text);color:var(--ink)}
+.hw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.hw-q2{font:500 14px var(--text);color:var(--ink3);margin-bottom:10px}.hw-q2 b{color:var(--ink)}
+.hw-bool{display:block;padding:12px 14px;border-radius:10px;background:var(--bg2);font:500 13px/1.6 ui-monospace,Menlo,monospace;color:var(--paper);white-space:normal}
+.hw-verd{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font:400 14.5px var(--text);color:var(--ink)}
+.hw-verd b{font:600 12px var(--text);padding:3px 0;text-align:center;border-radius:999px}
+.hw-verd.in b{color:var(--talk);background:color-mix(in srgb,var(--talk) 13%,transparent)}
+.hw-verd.out b{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.hw-pico{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hw-pc{border:1px solid var(--line2);border-radius:12px;padding:18px 12px;text-align:center;background:var(--bg)}
+.hw-pc b{display:block;font:400 34px var(--serif);color:var(--build)}.hw-pc span{font:500 13px var(--text);color:var(--ink2)}
+.hw-doc{border:1px solid var(--line2);border-radius:10px;padding:18px 20px;background:var(--bg)}
+.hw-doc>div{display:flex;align-items:center;gap:8px;padding:8px 0;font:500 14.5px var(--text);color:var(--ink)}
+.hw-doc>div b{color:var(--ink3);font-weight:600;width:1.5em}
+.hw-doc>div i{flex:1;height:6px;border-radius:3px;background:var(--bg2);margin-left:10px}
+.hw-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.hw-kpi{border:1px solid var(--line2);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.hw-kpi small{display:block;font:500 12px var(--text);color:var(--ink3)}.hw-kpi b{font:400 30px var(--serif);color:var(--ink)}.hw-kpi em{font:500 13px var(--text);font-style:normal;color:var(--ink3);margin-left:4px}
+.hw-av1 .hw-row{grid-template-columns:6.5em minmax(0,1fr) 7em}.hw-av1 .hw-bar i{background:var(--paper)}
+.hw-zoom{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--bg2);margin-top:8px}
+.hw-zoom span{padding:3px 10px;border-radius:999px;font:600 11.5px var(--text);color:var(--ink3)}.hw-zoom span.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.hw-av5{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.hw-phone{border:2px solid var(--ink);border-radius:22px;padding:16px 14px;background:var(--bg)}
+.hw-ph-h{font:600 11px var(--text);letter-spacing:.08em;color:var(--ink3)}.hw-ph-id{font:600 20px var(--text);color:var(--ink);margin:4px 0 12px}
+.hw-ph-row{display:flex;align-items:center;gap:8px;font:500 12.5px var(--text);color:var(--ink2);padding:5px 0;border-top:1px solid var(--line)}
+.hw-ph-row i{width:8px;height:8px;border-radius:50%;background:var(--ink3)}.hw-ph-row i.ok{background:var(--talk)}
+.hw-ph-b{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.hw-ph-b b{text-align:center;padding:7px 0;border-radius:8px;border:1px solid var(--line2);font:600 12px var(--text);color:var(--ink)}
+.hw-ph-b b:last-child{grid-column:1/-1}
+.hw-ph-b b.press{animation:hw-press .6s ease forwards;animation-delay:calc(var(--d) * 1s)}
+@keyframes hw-press{40%{transform:scale(.94);background:var(--build);color:#fff;border-color:var(--build)}100%{background:var(--build);color:#fff;border-color:var(--build)}}
+.hw.paused .hw-scene *{animation-play-state:paused}
+.fg{position:relative;width:100%;max-height:560px;margin-inline:auto;overflow:hidden;border-radius:10px;background:#fff}
+.fg img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:0 0}
+.hw-scene .fg-in{position:absolute;inset:0;transform-origin:0 0;transform:var(--t);animation:fg-move 1.1s var(--sx-ease) both}
+.fg-spot{position:absolute;border-radius:6px;box-shadow:0 0 0 2px var(--accent),0 0 0 300vmax rgba(20,24,32,.42);opacity:0;animation:hw-in .6s var(--sx-ease) .9s forwards;pointer-events:none}
+@keyframes fg-move{from{transform:var(--f)}to{transform:var(--t)}}
+.fgs{margin:0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.fgs .fg{cursor:zoom-in}.fgs.zoom .fg{max-height:none;cursor:zoom-out}
+.fgs figcaption,.full p.fg-cap{margin:14px 0 0;font:400 14px/1.6 var(--text);color:var(--ink3)}
+.rv.in .fgs .fg img{animation:fg-wipe 1.1s var(--sx-ease) both}
+@keyframes fg-wipe{from{clip-path:inset(0 100% 0 0);opacity:.4}to{clip-path:inset(0);opacity:1}}
+@container (max-width:620px){.hw-tr{grid-template-columns:1.3fr .8fr .5fr 1fr;font-size:12px}.hw-tr span:nth-child(n+5){display:none}
+ .hw-two{grid-template-columns:1fr}.hw-pico{grid-template-columns:repeat(2,minmax(0,1fr))}.hw-cards3{grid-template-columns:1fr}.hw-av5{grid-template-columns:1fr}.hw-phone{max-width:240px}
+ .hw-flow{flex-direction:column;align-items:stretch;gap:0}.hw-node{width:auto}.hw-pipe{width:2px;height:22px;flex:none;margin:4px auto}.hw-pipe i{display:none}}
+@container (max-width:620px){
+ .hw-s1{grid-template-columns:minmax(0,1fr);gap:14px}.hw-links{display:none}
+ .hw-s4{grid-template-columns:minmax(0,1fr);gap:12px}.hw-mid{display:none}
+ .hw-row{grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;font-size:13px}
+ .hw-formula{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.hw-scene .a,.hw-scene .pop,.hw-scene .dr,.hw-track b,.hw-gap{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none}}
+.yt+.yt{margin-top:10px;padding-top:6px;border-top:1px dashed var(--line2)}
+.ytl{display:flex;align-items:center;gap:8px;font:600 11px var(--text);letter-spacing:.08em;text-transform:uppercase;padding:14px 0 0}
+.ytl i{width:7px;height:7px;border-radius:50%}.ytl span{color:var(--ink3);font-weight:500}
+.yt .ent:first-of-type{border-top:0}
+
+.full p.dt-meta{margin:18px 0 0;font:500 14px/1.7 var(--text);color:var(--ink2,var(--ink3))}
+.dt-meta i{font-style:normal}.dt-dot{margin:0 .55em;color:var(--ink3)}
+.dt-st{display:inline-block;padding:1px 9px;border:1px solid var(--line2);border-radius:99px;font-size:12px;color:var(--ink3)}
+.full p.dt-auth{margin:6px 0 0;font:400 13.5px/1.7 var(--text);color:var(--ink3);max-width:60em}
+.dt-auth b{color:var(--ink);font-weight:600}
+.ov-lead{margin:0 0 22px;font:400 19px/1.65 var(--text);color:var(--ink);max-width:40em}
+.ov-flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch}
+.ov-b{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(12px)}
+.ov-b span{font:600 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ov-b b{font:600 16px/1.5 var(--text);color:var(--ink)}
+.ov-ar{position:relative;align-self:center;height:2px;margin:0 8px;background:var(--line2);transform:scaleX(0);transform-origin:left}
+.ov-ar:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--line2);border-right:0}
+.rv.in .ov-b{animation:hw-in .7s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s + .2s)}
+.rv.in .ov-ar{animation:ov-ar .5s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s + .2s)}
+@keyframes ov-ar{to{transform:scaleX(1)}}
+@media (max-width:720px){.ov-flow{grid-template-columns:1fr}.ov-ar{width:2px;height:22px;margin:4px auto;transform:scaleY(0);transform-origin:top}.ov-ar:after{right:-4px;top:auto;bottom:-2px;border:5px solid transparent;border-top:7px solid var(--line2);border-bottom:0}@keyframes ov-ar{to{transform:scaleY(1)}}}
+.sm{position:relative;width:100%;display:flex;flex-direction:column;gap:44px}
+.sm-top{display:flex;flex-direction:column;gap:6px;max-width:40em}.sm-top span{font:600 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.sm-top b{font:500 14px/1.5 var(--text);color:var(--ink3)}
+.sm-path{position:relative;height:44px;margin:0 4px}
+.sm-path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sm-base{stroke:var(--line2);stroke-width:2;vector-effect:non-scaling-stroke}
+.sm-fill{stroke:var(--accent);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.sm-n{position:absolute;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--text);background:var(--card);border:1.5px solid var(--line2);color:var(--ink3)}
+.sm-n.done{border-color:var(--accent);color:var(--accent)}
+.sm-n.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 16%,transparent)}
+.sm-big em{display:block;font:600 12px/1 var(--text);letter-spacing:.08em;color:var(--accent);font-style:normal;margin-bottom:14px}
+.sm-big p{margin:0;font:400 clamp(24px,3.4cqi,34px)/1.4 var(--serif);color:var(--ink);max-width:22em}
+.sm-big p.kt{font-family:var(--text);font-weight:600;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){.ov-b,.ov-ar{animation:none!important;opacity:1!important;transform:none!important}}
+.hw-steps p:empty{display:none}
+
+/* software tour */
+.tour{position:relative;margin:8px 0 72px;--tc:var(--accent)}
+.tour-pin{position:sticky;top:var(--navh,64px);height:calc(100vh - var(--navh,64px));display:flex;flex-direction:column;padding:18px 0 22px;box-sizing:border-box}
+.tour-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+.tour-tabs button{flex:1;appearance:none;border:0;background:none;padding:12px 4px 14px;text-align:left;cursor:pointer;font:600 13.5px/1 var(--text);color:var(--ink3);position:relative;letter-spacing:.01em;transition:color .3s}
+.tour-tabs button.on{color:var(--ink)}
+.tour-tabs button i{position:absolute;left:0;right:8px;bottom:-1px;height:2px;background:transparent}
+.tour-tabs button i b{display:block;height:100%;width:0;background:var(--tc);transition:width .15s linear}
+.tour-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:40px;align-items:center;padding-top:22px}
+.tour-l{display:flex;flex-direction:column;gap:0}
+.tour-eb{font:600 11.5px/1.4 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--tc)}
+.tour-wm{margin:10px 0 0;font:800 clamp(44px,5.2vw,72px)/.95 var(--text);letter-spacing:-.035em;display:flex;flex-wrap:wrap;gap:0 .06em}
+.tour-wm .o{color:transparent;-webkit-text-stroke:1.6px var(--tc);font-weight:300;letter-spacing:.02em}
+.tour-wm .f{color:var(--ink)}
+.tour-tag{margin:14px 0 0;font:500 15.5px/1.6 var(--text);color:var(--ink2);max-width:28em}
+.tour-id.sw>*{animation:hw-in .7s var(--sx-ease) both}.tour-id.sw>:nth-child(2){animation-delay:.08s}.tour-id.sw>:nth-child(3){animation-delay:.16s}
+.tour-step{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);min-height:150px}
+.tour-step em{font:600 12px/1 var(--text);font-style:normal;letter-spacing:.08em;color:var(--tc)}.tour-step em small{color:var(--ink3);font-size:12px}
+.tour-step h3{margin:12px 0 0;font:600 22px/1.35 var(--text);color:var(--ink);letter-spacing:-.01em}
+.tour-step p{margin:10px 0 0;font:400 15px/1.65 var(--text);color:var(--ink2)}
+.tour-step.sw>*{animation:hw-in .55s var(--sx-ease) both}.tour-step.sw>:nth-child(2){animation-delay:.06s}.tour-step.sw>:nth-child(3){animation-delay:.12s}
+.tour-dots{display:flex;gap:6px;margin-top:20px}
+.tour-dots i{width:22px;height:4px;border-radius:2px;background:var(--line2);cursor:pointer;transition:background .3s,width .3s}
+.tour-dots i.done{background:color-mix(in srgb,var(--tc) 45%,var(--line2))}.tour-dots i.on{background:var(--tc);width:38px}
+.tour-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tour-r{min-width:0;height:100%;display:flex;align-items:center}
+.tour-stage{width:100%;min-height:0;height:min(560px,100%)}
+.tour-hint{font:500 12px/1 var(--text);color:var(--ink3);text-align:center;letter-spacing:.04em;padding-top:10px}
+.tour-m{display:none}
+@media (max-width:860px){.tour{height:auto!important;margin:0}.tour-pin{display:none}.tour-m{display:grid;gap:12px}}
+@media (prefers-reduced-motion:reduce){.tour-id.sw>*,.tour-step.sw>*{animation:none!important}}
+
+/* DAC-Q app recreation */
+.dq-app{width:100%;border-radius:10px;overflow:hidden;border:1px solid #d9dde6;background:#f6f7fa;box-shadow:0 12px 32px -18px rgba(20,26,51,.35);color:#1d2233;font:500 11.5px/1.45 "Pretendard","Inter",system-ui,sans-serif}
+.dq-bar{display:flex;align-items:center;gap:2px;background:#151a33;color:#c9cfe4;padding:7px 10px;font-size:11px;white-space:nowrap;overflow:hidden}
+.dq-logo{display:flex;align-items:center;gap:6px;color:#fff;font:700 12.5px "Inter",sans-serif;margin-right:10px}.dq-logo i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fb0ff,#2c5fd6)}
+.dq-bar span{padding:4px 8px;border-radius:5px}.dq-bar span.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.dq-bar em{margin-left:auto;font-style:normal;width:20px;height:20px;border-radius:50%;background:#fff;color:#151a33;display:grid;place-items:center;font-size:9px;font-weight:700}
+.dq-body{padding:12px}
+.dq-split{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr);gap:10px}
+.dq-side,.dq-card{background:#fff;border:1px solid #e3e6ee;border-radius:8px;padding:9px 10px;min-width:0}
+.dq-main{display:flex;flex-direction:column;gap:9px;min-width:0}
+.dq-h{display:flex;align-items:center;gap:6px;font-weight:700;font-size:11.5px;color:#1d2233;margin-bottom:6px}
+.dq-btns{margin-left:auto;display:flex;gap:4px}.dq-btns i{font-style:normal;font-weight:600;font-size:10px;padding:3px 7px;border-radius:4px;background:#2c5fd6;color:#fff}.dq-btns i.g{background:#16a34a}.dq-btns i.t{background:#e8ebf2;color:#1d2233}
+.dq-cat{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:5px;font-size:10.5px;color:#3b4256}
+.dq-cat span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dq-cat small{color:#8a91a5}
+.dq-cat.on{background:#eaf1ff;color:#2c5fd6;font-weight:600;box-shadow:inset 2px 0 #2c5fd6}
+.dq-cat em,.dq-fr em{font-style:normal;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:3px}
+em.ok{background:#e7f6ec;color:#15803d}em.bad{background:#fde8e8;color:#c62828}
+.dq-info{display:flex;justify-content:space-between;gap:10px}
+.dq-info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:10.5px}.dq-info dt{color:#8a91a5}.dq-info dd{margin:0}
+.dq-pie{display:flex;align-items:center;gap:8px;font-size:10.5px}.dq-pie span{display:flex;flex-direction:column;font-weight:600}.dq-pie small{color:#8a91a5;font-weight:500}
+.dq-pie svg,.dq-pie2{width:48px;height:48px;transform:rotate(-90deg)}
+.dq-pie .bg,.dq-pie2 .bg{fill:none;stroke:#e3e6ee;stroke-width:7}.dq-pie .fg,.dq-pie2 .fg{fill:none;stroke:#2c5fd6;stroke-width:7}
+.dq-pie2 .bg{stroke:#16a34a}.dq-pie2 .fg{stroke-dasharray:.742 1}
+.hw-scene .dq-pie2 .fg.dr{stroke-dashoffset:0;animation:dq-pie 1s var(--sx-ease) forwards;animation-delay:calc(var(--d)*1s)}@keyframes dq-pie{from{stroke-dasharray:0 1}to{stroke-dasharray:.742 1}}
+.dq-fr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:4px 0;border-top:1px solid #eef0f5;font-size:10.5px}
+.dq-fr .k,.dq-rt .k,.dq-et .k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dq-full{position:relative}
+.dq-rt{display:grid;grid-template-columns:18px 1.2fr .7fr .4fr 1.2fr .5fr .5fr 1fr;gap:6px;align-items:center;padding:4px 4px;border-top:1px solid #eef0f5;font-size:10.5px;position:relative}
+.dq-rt>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dq-rt .ty{overflow:visible}
+.dq-rh{color:#8a91a5;font-weight:600;border-top:0;background:#f6f7fa;border-radius:4px}
+.dq-rt.hi{background:#f2f6ff;z-index:5}.dq-rt .ty{position:relative}
+.dq-ck{font-style:normal;display:inline-grid;place-items:center;width:13px;height:13px;border-radius:3px;background:#1d2233;color:#fff;font-size:8px}
+.dq-dd{position:absolute;z-index:6;left:-4px;top:17px;line-height:1.5;background:#fff;border:1px solid #d9dde6;border-radius:5px;box-shadow:0 8px 20px -8px rgba(0,0,0,.3);display:flex;flex-direction:column;min-width:64px;padding:3px}
+.hw-scene .dq-dd i{display:block;width:auto;height:auto;background:none;font-style:normal;font-size:10.5px;line-height:1.6;padding:1px 7px;border-radius:3px;color:#1d2233}.hw-scene .dq-dd i.on{background:#2c5fd6;color:#fff}.dq-dd i.on{background:#2c5fd6;color:#fff}
+.dq-toast{position:absolute;right:10px;bottom:10px;background:#151a33;color:#fff;font-weight:600;font-size:10.5px;padding:6px 10px;border-radius:6px}
+.dq-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dq-stats.two{grid-template-columns:repeat(2,1fr)}
+.dq-stats>div{background:#fff;border:1px solid #e3e6ee;border-radius:7px;padding:7px;text-align:center}.dq-stats b{display:block;font:700 17px "Inter",sans-serif;color:#1d2233}.dq-stats span{font-size:10px;color:#8a91a5}
+.dq-stats .ok{background:#effaf3}.dq-stats .ok b{color:#15803d}.dq-stats .bad{background:#fff1f1}.dq-stats .bad b{color:#c62828}
+.dq-et{display:grid;grid-template-columns:14px 1.4fr .5fr .6fr 1.6fr;gap:6px;padding:4px;border-top:1px solid #eef0f5;font-size:10px;align-items:center}.dq-et>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dq-et.bad{background:#fff6f6}.dq-et.bad span:last-child{color:#c62828}
+.dq-tree{display:flex;gap:6px;padding:3px 6px 3px calc(6px + var(--l)*12px);border-radius:4px;font-size:10.5px;font-family:ui-monospace,Menlo,monospace}.dq-tree small{color:#8a91a5;margin-left:auto}.dq-tree.on{background:#eaf1ff;color:#2c5fd6;font-weight:700}
+.dq-cond{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.dq-cond i{font-style:normal;font-size:10px;font-weight:600;padding:3px 7px;border-radius:4px;background:#2c5fd6;color:#fff}
+.dq-viz{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.dq-bars{position:relative;height:84px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;padding-bottom:14px;border-bottom:1px solid #e3e6ee}
+.dq-bars i{display:block;transform:scaleY(0);transform-origin:bottom;animation:hw-growy .8s var(--sx-ease) forwards;animation-delay:calc(var(--d)*1s);background:#2c5fd6;border-radius:3px 3px 0 0}.dq-bars i.g{background:#16a34a}
+.dq-bars span{position:absolute;bottom:-2px;font-size:9.5px;color:#8a91a5}.dq-bars span:nth-of-type(1){left:22%}.dq-bars span:nth-of-type(2){left:72%}
+.dq-vt div{display:flex;align-items:center;gap:6px;font-size:10.5px;padding:3px 0}.dq-vt i{width:8px;height:8px;border-radius:2px;background:#2c5fd6}.dq-vt i.g{background:#16a34a}.dq-vt b{margin-left:auto}.dq-vt em{font-style:normal;color:#8a91a5;width:40px;text-align:right}
+.dq-xl{border:1px solid #cfd4de;border-radius:4px;overflow:hidden;background:#fff}
+.dq-xr{display:grid;grid-template-columns:22px 1.2fr 1.4fr .5fr .6fr 1.6fr;font-size:10px;border-top:1px solid #e3e6ee}.dq-xr>span{padding:3px 5px;border-left:1px solid #e3e6ee;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dq-xr>span:first-child{border-left:0;background:#f3f4f7;color:#8a91a5;text-align:center}
+.dq-xh{border-top:0;background:#f3f4f7;color:#8a91a5;text-align:center}.dq-xc{font-weight:700;background:#e9f5ee}.dq-xr.bad span:not(:first-child){background:#fff4f4}
+.dq-xf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;font-size:10px}.dq-xf b{background:#16a34a;color:#fff;padding:2px 6px;border-radius:3px;font-size:9.5px}.dq-xf code{background:#f3f4f7;padding:2px 6px;border-radius:3px}
+@container (max-width:560px){.dq-split{grid-template-columns:1fr}.dq-side{display:none}.dq-rt{grid-template-columns:16px 1.2fr .7fr .4fr 1.2fr}.dq-rt>span:nth-child(n+6){display:none}.dq-bar span:nth-child(n+5){display:none}}
+
+/* software hero (blurred live background) */
+.full{overflow-x:hidden}
+.swh{position:relative;width:100vw;margin:-34px 0 46px calc(50% - 50vw);height:min(470px,62vh);min-height:380px;overflow:hidden;background:#0c0f17;color:#fff;display:grid;place-items:center;isolation:isolate}
+.swh-bg{position:absolute;inset:-8%;z-index:-2;filter:blur(4.5px) saturate(.95);opacity:.62}
+.swh-drift{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:20px;transform:rotate(-7deg) scale(1.15);animation:swh-drift 38s linear infinite alternate}
+@keyframes swh-drift{from{transform:rotate(-7deg) scale(1.15) translate3d(-3%,-2%,0)}to{transform:rotate(-7deg) scale(1.15) translate3d(3%,3%,0)}}
+.swh-tile .hw-stage{min-height:300px;padding:16px;border-radius:12px;background:#fff;border:0}
+.swh-tile .hw-stage:before{display:none}
+.swh-tile.t1{transform:translateY(60px)}.swh-tile.t3{transform:translateY(-40px)}.swh-tile.t4{transform:translateY(30px)}
+.swh-bg .hw-scene *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}
+.swh-fx{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(12,15,23,.55),rgba(12,15,23,.9) 75%),linear-gradient(180deg,rgba(12,15,23,.25),rgba(12,15,23,.85))}
+.swh-in{text-align:center;padding:0 24px;max-width:860px}
+.swh-eb{font:600 12.5px/1.4 var(--text);letter-spacing:.08em;color:rgba(255,255,255,.62);animation:hw-in .8s var(--sx-ease) both}
+.full h2.swh-wm{margin:14px 0 0;font:800 clamp(64px,10vw,128px)/.9 "Inter",var(--text);letter-spacing:-.04em;color:#e9ecf3;display:flex;justify-content:center;flex-wrap:wrap;gap:0 .05em}
+.full h2.swh-wm.long{font-size:clamp(48px,7.2vw,98px);gap:0 .18em}
+.swh-wm .o{color:transparent;-webkit-text-stroke:2px var(--tc);font-weight:200;letter-spacing:.03em;animation:hw-in .9s var(--sx-ease) .12s both}
+.swh-wm .f{animation:hw-in .9s var(--sx-ease) .22s both}
+.swh-exp{margin:18px 0 0!important;font:400 clamp(17px,2vw,23px)/1.4 var(--text);color:rgba(255,255,255,.62)!important;letter-spacing:.005em;animation:hw-in .8s var(--sx-ease) .32s both}
+.swh-tag{margin:8px 0 0!important;font:700 clamp(18px,2.2vw,26px)/1.45 var(--text);color:#fff!important;animation:hw-in .8s var(--sx-ease) .4s both}
+.swh-acts{display:flex;justify-content:center;gap:10px;margin-top:26px;animation:hw-in .8s var(--sx-ease) .5s both}
+.swh-b{appearance:none;cursor:pointer;font:600 13.5px/1 var(--text);padding:11px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;text-decoration:none;backdrop-filter:blur(6px)}
+.swh-b.solid{background:#e9ecf3;color:#0c0f17;border-color:#e9ecf3}.swh-b:hover{border-color:#fff}
+@media (max-width:720px){.swh-drift{grid-template-columns:repeat(2,minmax(0,1fr))}.swh-wm{font-size:clamp(52px,15vw,80px)}}
+@media (prefers-reduced-motion:reduce){.swh-drift,.swh-in *{animation:none!important}}
+
+/* light blurred background behind the software detail header */
+.dt-head.has-bg{position:relative;isolation:isolate;padding-top:40px;padding-bottom:40px}
+.dtb{position:absolute;z-index:-1;top:-34px;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.dtb-d{position:absolute;inset:-10% -5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:20px;filter:blur(7px) grayscale(.35);opacity:.13;transform:rotate(-7deg) scale(1.1);animation:swh-drift 40s linear infinite alternate}
+.dtb-d .hw-scene *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}
+.dtb::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 25% 55%,var(--bg) 20%,transparent 75%)}
+:root[data-theme="observatory"] .dtb-d{opacity:.14}
+@media (prefers-reduced-motion:reduce){.dtb-d{animation:none}}
+
+/* shared app-frame base */
+.sx-app,.av-app,.gs-app{width:100%;border-radius:10px;overflow:hidden;border:1px solid #d9dde6;background:#f6f7fa;box-shadow:0 12px 32px -18px rgba(20,26,51,.35);color:#1d2233;font:500 11px/1.45 "Pretendard","Inter",system-ui,sans-serif}
+.sx-app *,.av-app *,.gs-app *{box-sizing:border-box}
+/* StrideX */
+.sx-top{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e3e6ee;padding:8px 10px}
+.sx-top>b{font:700 12px "Inter",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.sx-pfs{display:flex;gap:8px}.sx-pf{display:flex;flex-direction:column;align-items:center;gap:2px}.sx-pf small{font-size:8px;color:#8a91a5;letter-spacing:.04em}
+.sx-pf span{display:flex;gap:3px}.sx-pf i,.sx-judge i{font-style:normal;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:4px;border:1px solid #22a35a;color:#22a35a;background:#fff}.sx-pf i:nth-child(2),.sx-judge i:nth-child(2){border-color:#e04848;color:#e04848}
+.sx-pf i.on.p,.sx-judge i.p{background:#22a35a;color:#fff}
+.sx-top>em{font-style:normal;font-size:10px;font-weight:700;padding:6px 9px;border-radius:5px;background:#6d6ae0;color:#fff;transition:box-shadow .3s}.sx-top>em.on{box-shadow:0 0 0 3px rgba(109,106,224,.3)}
+.sx-body{display:grid;grid-template-columns:118px minmax(0,1fr) 128px;gap:8px;padding:8px}.sx-body.two{grid-template-columns:118px minmax(0,1fr)}
+.sx-side,.sx-meta,.sx-card,.sx-csv,.sx-files{background:#fff;border:1px solid #e3e6ee;border-radius:7px;padding:7px;min-width:0}
+.sx-h,.sx-ch{font-weight:700;font-size:11px;margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid #dbe6f8}
+.sx-add{border:1.5px dashed #6ea0e8;border-radius:6px;text-align:center;padding:6px 2px;font-size:9.5px;color:#3b4256;margin-bottom:6px}
+.sx-sub{border-radius:6px;padding:5px 6px;margin-top:5px;background:#f6f7fa}.sx-sub b{font-size:10.5px}.sx-sub em{font-style:normal;font-size:8.5px;margin-left:4px;background:#e7f6ec;color:#15803d;padding:0 4px;border-radius:3px}
+.sx-sub div{display:flex;gap:2px;margin-top:3px}.sx-sub div i{white-space:nowrap;font-style:normal;font-size:7.5px;border:1px solid #22a35a;color:#22a35a;border-radius:8px;padding:0 4px}
+.sx-sub.on{background:#2f7be0;color:#fff}.sx-sub.on em{background:rgba(255,255,255,.2);color:#fff}.sx-sub.on div i{border-color:rgba(255,255,255,.7);color:#fff}
+.sx-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sx-ok{background:#e9f7ee;border:1px solid #bfe6cc;color:#1d6b3b;border-radius:6px;padding:6px 8px;font-size:10.5px}
+.sx-files{display:flex;flex-direction:column;gap:6px}.sx-file{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:10.5px}.sx-file code{font-size:10px;color:#3b4256;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sx-file b{font-size:9.5px;color:#15803d;background:#e7f6ec;padding:1px 6px;border-radius:3px}
+.sx-mr{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #f0f2f6;font-size:10px}.sx-mr span{color:#8a91a5}
+.sx-gc{background:linear-gradient(135deg,#5b5fd6,#7a4fc9);border-radius:8px;padding:9px;color:#fff}
+.sx-gch{font-weight:700;font-size:11.5px;margin-bottom:7px}
+.sx-days{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.sx-days div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:5px;padding:4px;text-align:center}.sx-days small{font-size:8.5px;opacity:.8;display:block}.sx-days b{font:700 13px "Inter",sans-serif}.sx-days em{display:block;font-style:normal;font-size:7.5px;opacity:.75}
+.sx-sum{display:flex;justify-content:space-between;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:6px;padding:7px 9px;margin-top:7px}.sx-sum small{font-size:9px;opacity:.85;display:block}.sx-sum b{font:700 18px "Inter",sans-serif}.sx-sum em{font-style:normal;font-size:8.5px;opacity:.8;display:block}
+.sx-range{text-align:right;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:5px 8px}.sx-range span{display:block;font-size:8.5px;opacity:.85}.sx-range b{font-size:12px}
+.sx-calc{font-size:9px;opacity:.85;margin-top:6px}
+.sx-lr{display:grid;grid-template-columns:minmax(0,1.2fr) auto auto minmax(0,1.4fr);gap:6px;align-items:center;padding:4px 0;font-size:10px}
+.sx-lr>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-lr>i{font-style:normal;font-size:9px;padding:1px 5px;border-radius:8px}.sx-lr>i.L{background:#e7f0fd;color:#2f6fd6}.sx-lr>i.R{background:#fdeee3;color:#d9772b}
+.sx-tr{position:relative;height:5px;border-radius:3px;background:linear-gradient(90deg,#f6c9c9,#e7ecef 30%,#e7ecef 70%,#cfe9d7)}
+.sx-tr b{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.sx-tr b.L{background:#2f6fd6}.sx-tr b.R{background:#e8893b}
+.sx-lab{display:flex;flex-direction:column;gap:8px}
+.sx-labc{background:linear-gradient(135deg,#1fb37a,#169c84);color:#fff;border-radius:8px;padding:9px;text-align:center}.sx-labc .sx-ch{border-color:rgba(255,255,255,.3);text-align:left}.sx-labc small{display:block;opacity:.85;font-size:9.5px}.sx-labc b{font:700 34px/1 "Inter",sans-serif;display:block;margin:4px 0}.sx-labc span{font-size:10px}
+.sx-judge{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e3e6ee;border-radius:7px;padding:8px;font-size:10.5px}.sx-judge div{display:flex;gap:4px}
+.sx-csv pre{margin:0;font:500 10px/1.75 ui-monospace,Menlo,monospace;white-space:pre;overflow:hidden;color:#3b4256}.sx-csv pre span{display:block}.sx-csv i.ok{font-style:normal;color:#15803d;font-weight:700}.sx-csv i.nr{font-style:normal;color:#8a91a5}
+/* AVS */
+.av-top{display:flex;align-items:center;gap:8px;background:#141b2e;color:#fff;padding:8px 10px}.av-top b{display:flex;align-items:center;gap:6px;font-size:12px}.av-top b i{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#7aa4ff,#3c6be0)}.av-top small{color:#8f9ab8;font-size:9.5px}.av-top span{margin-left:auto;font-size:9.5px;border:1px solid rgba(255,255,255,.3);padding:3px 8px;border-radius:4px}
+.av-body{display:grid;grid-template-columns:minmax(0,1fr) 92px;min-height:300px}
+.av-main{padding:10px;background:#fff;display:flex;flex-direction:column;gap:7px;min-width:0}
+.av-side{background:#1a2238;padding:7px;display:flex;flex-direction:column;gap:6px}.av-side>small{color:#8f9ab8;font-size:8.5px}
+.av-mon{background:#232d48;border-radius:5px;padding:5px 6px;color:#c9d2ea;font-size:8.5px;display:flex;flex-direction:column;gap:1px}.av-mon b{color:#fff;font-size:9px;display:flex;justify-content:space-between;align-items:center}.av-mon b i{width:6px;height:6px;border-radius:50%}.av-mon i.g{background:#34c26b}.av-mon i.r{background:#e5484d}.av-mon i.o{background:#f0a23a}
+.av-mon.on{background:#f0a23a;color:#3a2600}.av-mon.on b{color:#3a2600}
+.av-h{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:11.5px}.av-h small{margin-left:auto;font-weight:500;color:#8a91a5;font-size:9px;text-align:right}
+.av-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.av-stats div{border:1px solid #e3e6ee;border-radius:6px;padding:6px 8px}.av-stats small{display:block;color:#8a91a5;font-size:9px}.av-stats b{font:700 18px "Inter",sans-serif}.av-stats em{font-style:normal;font-size:9.5px;color:#8a91a5;margin-left:3px}
+.av-pr{display:grid;grid-template-columns:62px 58px 66px minmax(0,1fr) 72px;gap:6px;align-items:center;padding:5px 4px;border-top:1px solid #eef0f5;font-size:10px}.av-pr.sel{background:#f2f6ff;box-shadow:inset 2px 0 #3c6be0}.av-pr small{text-align:right;color:#3b4256}
+.av-pr em,.av-conn>em{font-style:normal;font-size:9px;font-weight:600;padding:1px 6px;border-radius:8px;width:max-content}em.c{background:#e7f6ec;color:#15803d}em.d{background:#eef0f5;color:#3b4256}
+.av-bar{height:5px;background:#eef0f5;border-radius:3px;overflow:hidden}.av-bar i{display:block;height:100%;background:#2c4fb8;transform-origin:left;transform:scaleX(0);animation:hw-grow .9s var(--sx-ease) forwards;animation-delay:calc(var(--d)*1s)}
+@keyframes hw-grow{to{transform:none}}
+.av-conn{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;border:1px solid #e3e6ee;border-radius:6px;padding:8px;font-size:10px;box-shadow:inset 3px 0 #34c26b}
+.av-w{display:flex;flex-direction:column;gap:3px}.av-w code{color:#8a91a5;font-size:9.5px}.av-w div{display:flex;flex-wrap:wrap;gap:4px}.av-w div i{font-style:normal;font-size:9px;padding:1px 6px;border-radius:8px;background:#eef0f5}.av-w div i.g{background:#e7f6ec;color:#15803d}
+.av-24{display:grid;grid-template-columns:repeat(48,1fr);gap:1px;height:26px}.av-24 i{background:#34c26b;border-radius:1px;transform:scaleY(0);transform-origin:bottom;animation:hw-growy .4s var(--sx-ease) forwards;animation-delay:calc(var(--d)*1s)}.av-24 i.y{background:#e3b23c}
+.av-legend{display:flex;gap:10px;font-size:9px;color:#8a91a5}.av-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}.av-legend i.g{background:#34c26b}.av-legend i.y{background:#e3b23c}
+.av-hm{display:flex;flex-direction:column;gap:2px}.av-hr{display:grid;grid-template-columns:36px repeat(24,1fr);gap:2px;font-size:8px}.av-hr>span{color:#8a91a5;text-align:center;overflow:hidden}.av-hh span{font-size:7.5px}
+.av-hr i{font-style:normal;text-align:center;color:#fff;border-radius:2px;padding:3px 0;font-size:7.5px;opacity:0;animation:hw-in .4s var(--sx-ease) forwards;animation-delay:calc(var(--d)*1s)}
+i.v3,.av-legend i.v3{background:#1f3f9e}i.v2,.av-legend i.v2{background:#3f68cf}i.v1,.av-legend i.v1{background:#8aa6e8}
+.av-ppg{background:#0d1117;border-radius:6px;padding:7px 8px}.av-ph{color:#7ee2a0;font-size:9.5px;font-weight:600}.av-ph small{color:#6b7488;font-weight:500;margin-left:4px}.av-ph:nth-of-type(2){color:#e07ae8}
+.av-ppg svg{width:100%;height:46px;display:block}.av-ppg path{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke}.av-ppg path.g{stroke:#3ddc7a}.av-ppg path.m{stroke:#d64fe0}
+.av-raw{border:1px solid #e3e6ee;border-radius:5px;overflow:hidden}.av-rr{display:grid;grid-template-columns:1.1fr 1.3fr 1fr 1fr 1fr;font:500 9.5px ui-monospace,Menlo,monospace;border-top:1px solid #eef0f5}.av-rr span{padding:3px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.av-rh{border-top:0;background:#f6f7fa;color:#8a91a5;font-family:inherit}.av-rr.hl{background:#fff7d6}
+.av-phone{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 0}
+.av-ps{width:190px;border:6px solid #1d2233;border-radius:22px;overflow:hidden;background:#f6f7fa}
+.av-pt{display:flex;justify-content:space-between;align-items:center;background:#141b2e;color:#fff;padding:7px 9px;font-size:10px}.av-pt small{color:#8f9ab8;font-size:8.5px}
+.av-pc{padding:9px;display:flex;flex-direction:column;gap:5px}.av-pc>small{color:#8a91a5;font-size:9px}.av-pc>b{font:700 17px "Inter",sans-serif}
+.av-pl{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:600}.av-pl i{width:7px;height:7px;border-radius:50%}.av-pl i.r{background:#e5484d}.av-pl i.g{background:#34c26b}.av-pl span{font-weight:500;color:#8a91a5}
+.av-pb{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:3px}.av-pb i{font-style:normal;text-align:center;font-size:9px;font-weight:600;padding:5px 0;border-radius:5px;border:1px solid #d9dde6;background:#fff}.av-pb i.b{background:#2c4fb8;color:#fff;border-color:#2c4fb8}.av-pb i.r{color:#e5484d;border-color:#f3b4b6}
+.av-alert{max-width:40%;background:#fff1f1;border:1px solid #f3b4b6;color:#c62828;font-size:9.5px;font-weight:600;border-radius:6px;padding:6px 8px}
+/* Gachon Scholar */
+.gs-top{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e3e6ee;padding:8px 10px;white-space:nowrap;overflow:hidden}
+.gs-logo{font:700 12.5px "Inter",sans-serif;color:#1d2233}.gs-logo span{background:linear-gradient(90deg,#1f5fd6,#1fa36a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gs-q{font-size:10px;color:#3b4256;background:#f3f5f9;border-radius:4px;padding:2px 7px}
+.gs-st{margin-left:auto;display:flex;gap:6px}.gs-st i{font-style:normal;font-size:9px;color:#8a91a5}.gs-st i.done{color:#15803d}.gs-st i.on{color:#1f5fd6;font-weight:700}
+.gs-body{padding:10px;background:#fff;display:flex;flex-direction:column;gap:8px;min-height:280px}
+.gs-form{display:flex;flex-direction:column;gap:6px}.gs-in{border:1px solid #dde2ec;border-radius:9px;padding:7px 10px}.gs-in small{display:block;color:#8a91a5;font-size:9px}.gs-in b{font-size:12px;font-weight:600}.gs-in div{display:flex;gap:4px;margin-top:3px}.gs-in i,.gs-row i{font-style:normal;font-size:9.5px;padding:2px 7px;border-radius:5px;background:#eef1f6;color:#3b4256}
+.gs-btn{background:#1f5fd6;color:#fff;text-align:center;font-weight:700;font-size:11px;padding:7px;border-radius:9px}
+.gs-exp{background:#f4f8ff;border:1px solid #d6e3fb;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.gs-row{display:grid;grid-template-columns:80px minmax(0,1fr);gap:6px;align-items:start;font-size:10px}.gs-row div{display:flex;flex-wrap:wrap;gap:3px}.gs-row i{background:#fff;border:1px solid #e3e6ee}.gs-row i.m{color:#b0328c;border-color:#efc3e1;background:#fff5fb}
+.gs-exp code{font:500 9.5px/1.5 ui-monospace,Menlo,monospace;background:#fff;border:1px solid #e3e6ee;border-radius:5px;padding:6px;color:#3b4256;white-space:normal}
+.gs-prisma{display:flex;flex-direction:column;gap:6px;max-width:330px}.gs-ph{font-weight:700;font-size:11px;color:#1f5fd6}
+.gs-pg{border-left:2px solid #d6e3fb;padding-left:8px}.gs-pg small{font-size:8.5px;letter-spacing:.06em;color:#8a91a5}.gs-pr{display:flex;justify-content:space-between;font-size:10.5px;padding:2px 0}.gs-pr b{font:700 11px "Inter",sans-serif}
+.gs-tabs{display:flex;gap:4px}.gs-tabs i{font-style:normal;font-size:9.5px;padding:2px 8px;border-radius:5px;background:#f3f5f9;color:#3b4256}.gs-tabs i.on{background:#1d2233;color:#fff}
+.gs-paper{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #eef0f5;padding:4px 0}.gs-paper div{flex:1;min-width:0}.gs-paper b{display:block;color:#1f4fb8;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gs-paper span{display:block;font-size:9.5px;color:#6b7280}
+.gs-app mark{background:#ffe766;color:inherit;padding:0 1px;border-radius:2px}
+.gs-app em.in,.gs-app em.out{font-style:normal;font-size:9px;font-weight:700;padding:1px 7px;border-radius:9px}.gs-app em.in{background:#e7f6ec;color:#15803d}.gs-app em.out{background:#fde8e8;color:#c62828}
+.gs-full{border-left:3px solid #22a35a;padding:4px 0 4px 10px;display:flex;flex-direction:column;gap:6px}.gs-fh{display:flex;gap:8px;align-items:flex-start}.gs-fh b{flex:1;font-size:11.5px}.gs-full>small{color:#8a91a5;font-size:9px}
+.gs-sec small{display:block;color:#8a91a5;font-size:9px;margin-bottom:2px}.gs-sec p{margin:0!important;font-size:10.5px;color:#1d2233!important;line-height:1.55}
+.gs-pico{display:flex;gap:8px;align-items:flex-start;margin-top:4px}.gs-pico>i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#e7f6ec;color:#15803d;font-size:9px;font-weight:700;display:grid;place-items:center;flex:none}.gs-pico small{color:#8a91a5;font-size:8.5px}.gs-pico b{font-size:10.5px;font-weight:600}
+.gs-rep{border:1px solid #e3e6ee;border-radius:7px;overflow:hidden}.gs-rh{display:flex;justify-content:space-between;align-items:flex-start;background:#1f2533;color:#fff;padding:10px 12px}.gs-rh>b{font-size:13px}.gs-rh div{text-align:right}.gs-rh small{display:block;font-size:8.5px;color:#aab3c8}.gs-rh i{font-style:normal;font-size:8.5px;border:1px solid rgba(255,255,255,.35);padding:2px 6px;border-radius:4px;display:inline-block;margin-top:4px}
+.gs-rb{padding:9px 12px}.gs-rb h5{margin:4px 0;font-size:10.5px;border-left:2px solid #1f5fd6;padding-left:6px}.gs-rb p{margin:0 0 4px!important;font-size:10px;color:#1d2233!important;line-height:1.6}.gs-rb li{font-size:10px;line-height:1.55;margin-left:14px;color:#3b4256}
+@container (max-width:560px){.sx-body,.sx-body.two{grid-template-columns:minmax(0,1fr)}.sx-side,.sx-meta{display:none}.sx-pfs{display:none}.av-body{grid-template-columns:minmax(0,1fr)}.av-side{display:none}.gs-st{display:none}.av-pr{grid-template-columns:62px 58px minmax(0,1fr) 64px}.av-pr>span{display:none}}
+/* header product peek (replaces faint blur) */
+.dtb-d{inset:auto;top:6px;right:-2vw;left:auto;width:min(700px,50vw);height:auto;display:block;padding:0;filter:none;opacity:1;transform:perspective(1400px) rotateY(-14deg) rotateX(5deg) rotate(-1.5deg);transform-origin:right center;animation:dtb-float 9s ease-in-out infinite alternate}
+@keyframes dtb-float{from{translate:0 0}to{translate:-10px 8px}}
+.dtb-d .swh-tile{display:none}.dtb-d .swh-tile.t0{display:block;opacity:.55;filter:saturate(.85)}
+.dtb-d .swh-tile.t1{display:none;position:absolute;top:110px;right:200px;width:70%;opacity:.28;filter:blur(2px);transform:translateZ(-60px)}
+.dtb-d .hw-stage{min-height:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+.dtb-d .hw-stage:before{display:none}
+.dtb{-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 62%),linear-gradient(180deg,#000 60%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 42%,#000 62%),linear-gradient(180deg,#000 60%,transparent);mask-composite:intersect}
+.dtb::after{display:none}
+:root[data-theme="observatory"] .dtb-d .swh-tile.t0{opacity:.42}
+@media (max-width:820px){.dtb{display:none}}
+
+.pov-lead{margin:0;font:400 19px/1.65 var(--text);color:var(--ink);max-width:40em}
+.pov-r{display:flex;gap:18px;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.pov-r>span{flex:none;font:600 11px/1.9 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);min-width:5.5em}
+.pov-r ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pov-r li{font:500 14px/1.4 var(--text);color:var(--ink);padding:7px 13px;border:1px solid var(--line2);border-radius:99px;background:var(--card);opacity:0;transform:translateY(8px)}
+.rv.in .pov-r li{animation:hw-in .6s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s + .15s)}
+@media (prefers-reduced-motion:reduce){.pov-r li{animation:none!important;opacity:1!important;transform:none!important}}
+/* SAC paper scenes (dp-) */
+.hw-scene .dp{display:flex;flex-direction:column;gap:12px;font:400 13px/1.5 var(--text);color:var(--ink2)}
+.dp svg{display:block;width:100%;height:46px;overflow:visible}
+.dp-h{font:600 13.5px var(--text);color:var(--ink);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.dp-h small{font-weight:500;color:var(--ink3);font-size:12px}
+.dp-lane{position:relative;display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:10px}.dp-lane small,.dp-box small,.dp-st small{font:500 11.5px var(--text);color:var(--ink3)}
+.dp .dr{stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.dp .pa{stroke:var(--paper)}.dp .pb{stroke:var(--milestone)}.dp .pn{stroke:var(--ink3)}.dp .pm{stroke:var(--ink3);opacity:.8}.dp .pg{stroke:var(--talk)}
+.dp-tag{position:absolute;right:4%;top:-6px;font:600 11px var(--text);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:2px 8px;border-radius:99px}
+.dp-note{font-size:13px;color:var(--ink2);border-left:2px solid var(--line2);padding-left:12px;margin-top:4px}
+.dp-cond{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dp-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.dp-arrow{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink3)}.dp-arrow span{font:600 13px var(--text);color:var(--on);background:var(--ink);border-radius:8px;padding:3px 10px}
+.dp-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dp-st{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.dp-out{font-size:12.5px}.dp-out b{color:var(--ink);font-weight:600}
+.dp-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}.dp-plus{font:600 20px var(--text);color:var(--ink3)}
+.dp-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.dp-seg>div{border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
+.dp-seg b{font:600 15px var(--text);color:var(--ink)}.dp-seg small{font-size:11.5px;color:var(--ink2)}
+.dp-seg .s0{background:color-mix(in srgb,var(--project) 18%,transparent)}.dp-seg .s1{background:color-mix(in srgb,var(--build) 16%,transparent)}.dp-seg .s2{background:var(--bg2);outline:1px dashed var(--line2)}
+.dp-time{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink3)}.dp-time i{flex:1;height:1px;background:var(--ink3);position:relative}.dp-time i:after{content:"";position:absolute;right:-1px;top:-3px;border:3.5px solid transparent;border-left:6px solid var(--ink3)}
+.dp-models{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.dp-m{border:1.5px solid var(--project);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;background:color-mix(in srgb,var(--project) 8%,transparent)}.dp-m.up{border-color:var(--build);background:color-mix(in srgb,var(--build) 8%,transparent)}
+.dp-m b{color:var(--ink);font-weight:600}.dp-m small{color:var(--ink3)}
+.dp-mid{text-align:center;font-size:12px}.dp-mid span{display:block;color:var(--ink);font-weight:600}.dp-mid small{color:var(--ink3);font-size:11px}
+.dp-batch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12px}.dp-batch>div{display:flex;gap:3px}.dp-batch i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.dp-batch .o{background:var(--project)}.dp-batch .n{background:var(--build)}.dp-batch span{display:flex;align-items:center;gap:5px;color:var(--ink2)}.dp-batch span i{width:10px;height:10px}.dp-batch small{color:var(--ink3);font-size:11.5px}
+.dp-leg{display:flex;gap:14px;font-size:12px;color:var(--ink2)}.dp-leg span{display:flex;align-items:center;gap:6px}.dp-leg i{width:12px;height:4px;border-radius:2px;display:inline-block}
+.dp-leg .r,.dp-bars .r{background:var(--ink3)}.dp-leg .o,.dp-bars .o{background:var(--project)}.dp-leg .k{background:var(--ink)}
+.dp-row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center}.dp-row b{font:600 13px var(--text);color:var(--ink)}
+.dp-bars>div{display:flex;align-items:center;gap:6px;height:14px}.dp-bars>div+div{margin-top:3px}.dp-bars i{height:10px;border-radius:3px;transform:scaleX(0);transform-origin:left;animation:hw-grow .9s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s)}
+.dp-bars em{font:500 11.5px var(--text);font-style:normal;color:var(--ink2)}
+.dp-d{font:700 14px var(--text);color:var(--talk);display:flex;flex-direction:column;line-height:1.2}.dp-d small{font:500 10.5px var(--text);color:var(--ink3)}.dp-row.ns .dp-d{color:var(--ink3)}
+.dp-qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}.dp-q b{font:600 12.5px var(--text);color:var(--ink)}
+.dp-q svg{height:auto;aspect-ratio:340/70}.dp-q .dr{vector-effect:none;stroke-width:2}.dp-q .ax{stroke:var(--line2);stroke-width:1}.dp-q .r{stroke:var(--ink3)}.dp-q .o{stroke:var(--project)}
+.dp-qd{display:flex;justify-content:space-between;font:600 11.5px var(--text);color:var(--ink2)}
+.dp-tb{display:grid;gap:4px}.dp-tb>div{display:grid;grid-template-columns:7.5em 3.2em 1em 3.2em 4em 1fr;gap:8px;align-items:baseline;font-size:13px}
+.dp-tb b{color:var(--ink);font-weight:600}.dp-tb i{color:var(--ink3);font-style:normal}.dp-tb em{font-style:normal;font-weight:700;color:var(--ink3)}.dp-tb em.g{color:var(--talk)}.dp-tb em.b{color:var(--accent)}.dp-tb small{color:var(--ink3);font-size:11.5px}
+.dp-tr svg{height:auto;aspect-ratio:5/1}.dp-tr .dr{vector-effect:none}.dp-tr .rest{fill:color-mix(in srgb,var(--talk) 10%,transparent)}.dp-tr .jog{fill:color-mix(in srgb,var(--project) 12%,transparent)}
+.dp-tr .ecg{stroke:var(--ink);stroke-width:1}.dp-tr .rw{fill:none;stroke:var(--ink3);stroke-width:.6}.dp-tr .ou{fill:var(--project)}
+@container (max-width:560px){.dp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dp-cond,.dp-qs{grid-template-columns:1fr}.dp-pair{grid-template-columns:1fr}.dp-plus{text-align:center}.dp-tb>div{grid-template-columns:6.5em 3em 1em 3em 3.6em}.dp-tb small{display:none}}
+.dp-win{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}.dp-win i{height:22px;border-radius:4px}
+.dp-win .hq{background:color-mix(in srgb,var(--talk) 55%,transparent)}.dp-win .lq{background:repeating-linear-gradient(135deg,var(--line2) 0 3px,transparent 3px 6px);outline:1px solid var(--line2)}
+.dp-leg .g{background:var(--talk)}
+.dp-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}.dp-box.hq{border-color:color-mix(in srgb,var(--talk) 50%,transparent)}
+.dp-own{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dp-oth{display:flex;align-items:center;gap:6px;font-size:12px}.dp-oth small{color:var(--ink3)}.dp-oth i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 11px var(--text);font-style:normal;color:var(--ink3);background:var(--bg2);text-decoration:line-through}.dp-oth em{font-style:normal;color:var(--ink3)}
+.dp-me{display:flex;align-items:center;gap:10px;border:1.5px solid var(--paper);border-radius:12px;padding:8px 14px;background:color-mix(in srgb,var(--paper) 8%,transparent)}
+.dp-me i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--text);font-style:normal;color:var(--on);background:var(--paper)}.dp-me b{color:var(--ink);font-weight:600}.dp-me small{color:var(--ink3);font-size:11.5px}
+.dp-tl{position:relative}.dp-tl .dp-seg>div{opacity:.3;animation:dp-on .5s var(--sx-ease) forwards;animation-delay:calc(var(--d) * 1s)}@keyframes dp-on{to{opacity:1}}
+.dp-ph{position:absolute;top:-4px;bottom:-4px;left:0;width:2px;background:var(--ink);border-radius:2px;animation:dp-ph 4.6s linear forwards}.dp-ph:before{content:"";position:absolute;top:-5px;left:-4px;border:5px solid transparent;border-top:6px solid var(--ink)}
+@keyframes dp-ph{0%{left:0}33%{left:33%}38%{left:33.5%}66%{left:66.6%}100%{left:99%}}
+.dp-up{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:start}
+.dp-w{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}.dp-w small{font:500 11.5px var(--text);color:var(--ink3)}
+.dp-w>div{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 30px}.dp-w>div i{aspect-ratio:1;border-radius:4px;background:var(--line);transform:scale(.4);
+ animation:dpw-fill .45s var(--sx-ease) forwards,dpw-loose .6s var(--sx-ease) forwards,dpw-up .6s var(--sx-ease) forwards;animation-delay:calc(.6s + var(--k) * 1s),calc(2s + var(--k) * 1s),calc(3.3s + var(--k) * 1s)}
+@keyframes dpw-fill{to{transform:scale(1);background:var(--project)}}
+@keyframes dpw-loose{to{transform:scale(.6) translate(var(--jx),var(--jy));background:color-mix(in srgb,var(--project) 55%,var(--line))}}
+@keyframes dpw-up{to{transform:scale(1);background:var(--build)}}
+.dp-v{position:absolute;left:12px;bottom:10px;font:600 13px var(--text);opacity:0}.dp-v.v1{color:var(--project);animation:dpv-1 2.4s forwards .9s}.dp-v.v2{color:var(--build);animation:hw-in2 .5s forwards 3.6s}
+@keyframes dpv-1{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
+.dp-ph-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.dp-ph-l li{display:flex;gap:10px;align-items:flex-start}
+.dp-ph-l em{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11.5px var(--text);font-style:normal;color:var(--on);background:var(--ink)}
+.dp-ph-l b{display:block;font:600 13px var(--text);color:var(--ink)}.dp-ph-l small{font-size:12px;color:var(--ink2)}.dp-ph-l .dp-batch{margin-top:5px;gap:3px}
+@container (max-width:560px){.dp-up,.dp-flow{grid-template-columns:1fr}.dp-win{grid-template-columns:repeat(8,1fr)}}
 </style>
 </head>
 <body>
@@ -454,7 +1115,7 @@ const VEN={KOSMI:["Korean Society of Medical Informatics (KOSMI)","대한의료�
  ["KCI","Journal of Korea Multimedia Society","2025-08-21","Machine Learning-Based Pain Intensity Assessment Using Multimodal Physiological Signals and Resampling Techniques in Clinical Datasets","Taeseok Yang, Minsik Lim, Doyeon An, Seok Jun Kim, Suehyun Lee","https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003240942",null,"임상 데이터셋의 다중 모달 생리 신호와 리샘플링 기법을 활용한 기계 학습 기반 통증 강도 평가","양태석, 임민식, 안도연, 김석준, 이수현","멀티미디어학회논문지"]
 ].forEach(([ty,v,dt,ti,au,doi,st,tk,ak,vk],n)=>add({kind:"paper",type:ty,t:dt?D2T(dt):2026.95-n*.001,date:dt,status:st,title:ti,title_ko:tk,venue:v,venue_ko:vk,authors:au,authors_ko:ak,doi}));
 // presentations
-[["Oral","SAC","2027-04-06","A Personal Incremental Diffusion Model for Noise-Robust PPG Heart Rate Estimation","Minsik Lim, Dongho Lee, Suehyun Lee"],
+[["Oral","SAC","2027-04-06","A Personal Incremental Diffusion Model for Noise-Robust PPG Heart Rate Estimation","Minsik Lim, Dongho Lee, Suehyun Lee",null,null,"https://doi.org/10.1145/3863959.3873454"],
  ["Oral","KOSMI","2026-11-27","Analysis of Severity-Dependent Prediction Reliability Across SOFA-Based Conditioning Levels in ICU Mortality Prediction","Dongho Lee, Minsik Lim, Hyeon Seo Lee, Seok Jun Kim, Suehyun Lee"],
  ["Oral","KOSMI","2026-06-24","Analysis of the Impact of ECG Signal Representation on ECG–Text Cross-modal Alignment Performance","Donghyeon Kim, Minsik Lim, Suehyun Lee"],
  ["Oral","KOSMI","2025-11-23","Multi Biological Signal-based Prediction Model Development and Biomarker Discovery for Cardiovascular Disease","Minsik Lim, Doyeon An, Taeseok Yang, Suehyun Lee"],
@@ -479,7 +1140,7 @@ const VEN={KOSMI:["Korean Society of Medical Informatics (KOSMI)","대한의료�
  ["Poster","KOSHIS","2024-11-08","Strategies for Utilizing the Clinical & Omics Data Archive (CODA) for Omics Data Analysis","Minsik Lim, Seongbeom Cho, Suehyun Lee"],
  ["Symposium","KOSMI","2025-11-22","Trustworthy Data Quality: Standards, Tools, Certification and Use","Minsik Lim","신뢰할 수 있는 데이터 품질: 데이터 표준-도구-인증-활용","임민식"],
  ["Symposium","KOSMI","2023-11-28","Quality Assessment and Management Tools for Healthcare CDM","Minsik Lim","보건의료 CDM의 품질 평가 및 관리 도구","임민식"]
-].forEach(([ty,v,dt,ti,au,tk,ak])=>add({kind:"talk",type:ty,t:D2T(dt),date:dt,title:ti,title_ko:tk,venue:VEN[v][0],venue_ko:VEN[v][1],authors:au,authors_ko:ak}));
+].forEach(([ty,v,dt,ti,au,tk,ak,doi])=>add({kind:"talk",type:ty,t:D2T(dt),date:dt,title:ti,title_ko:tk,venue:VEN[v][0],venue_ko:VEN[v][1],authors:au,authors_ko:ak,doi}));
 // research projects — titles/organizations/roles from the CV (EN·KO); summaries from the Notion profile
 const ROLE={PM:["Project Manager","실무책임자"],PI:["Principal Investigator","연구책임자"],R:["Researcher","참여연구원"]};
 [["Validation and Quality Management Framework Development for the National Rare Disease Registry Program","희귀질환 등록사업 검증 및 질관리 체계 수립 연구","Korea Disease Control and Prevention Agency (KDCA)","질병관리청","PM",2026.5,2026.92,
@@ -521,11 +1182,46 @@ const ROLE={PM:["Project Manager","실무책임자"],PI:["Principal Investigator
    ["Survey design and data collection","PHQ-9-based survey of changes in depressive symptoms","Statistical analysis of achievement, depression and stress"],["평균 학업 및 학업성취도 관련 설문 연구 대상 선정 및 자료 수집","PHQ-9 기반 우울감 변화 조사 수행","비대면 수업으로 인한 학업 성취도 및 우울감, 스트레스 통계 분석 수행"]]
 ].forEach(([ti,tk,org,ok,role,t,e,s,sk])=>add({kind:"project",t,end:e,title:ti,title_ko:tk,org,org_ko:ok,role,sum:s,sum_ko:sk}));
 // software
-[["DAC-Q","Rule-based tool for assessing data accuracy and diversity of AI training data","AI 학습용 데이터의 정확성·다양성을 규칙 기반으로 검증하는 품질 도구",2026.85,null,"https://github.com/Limminsik/DAC-Q",true],
- ["AVS Monitor","Monitoring dashboard for data collection in the wearable aortic valve stenosis cohort (Gachon University Gil Medical Center)","대동맥판막협착증 웨어러블 코호트(가천대 길병원)의 수집 현황 모니터링 대시보드",2026.75,"https://limminsik.github.io/AVS_monitor/","https://github.com/Limminsik/AVS_monitor"],
- ["Gachon Scholar","Multi-agent platform for systematic literature review — a PRISMA 2020 pipeline from search to final report","체계적 문헌고찰을 위한 멀티 에이전트 플랫폼 — 검색부터 최종 보고서까지 PRISMA 2020 파이프라인",2026.42,null,"https://github.com/Limminsik/gachonscholar"],
- ["StrideX-QC","Semantic-accuracy quality dashboard for gait biosignals (IMU, smart insole, gait mat) — ID, gait-cycle and labeling checks","보행 생체신호(IMU·스마트 인솔·보행 매트) 의미정확성 품질검증 대시보드 — ID·보행 주기·라벨링 검수",2025.9,"https://limminsik.github.io/StrideX_QC/","https://github.com/Limminsik/StrideX_QC"]
+[["DAC-Q","Rule-based quality tool for the accuracy and diversity of AI training data","규칙 기반 AI 학습 데이터 정확성·다양성 검증 도구",2026.85,null,"https://github.com/Limminsik/DAC-Q",true],
+ ["AVS Monitor","Collection monitoring platform for wearable smartwatch biosignals in aortic valve stenosis","대동맥판막협착증 웨어러블 스마트워치 생체신호 수집 모니터링 플랫폼",2026.75,"https://limminsik.github.io/AVS_monitor/","https://github.com/Limminsik/AVS_monitor"],
+ ["Gachon Scholar","Multi-agent platform for systematic literature reviews based on PRISMA 2020","PRISMA 2020 기반 체계적 문헌고찰 멀티 에이전트 플랫폼",2026.42,null,"https://github.com/Limminsik/gachonscholar"],
+ ["StrideX-QC","Quality validation tool for multimodal gait biosignal data","멀티모달 보행 생체신호 데이터 품질 검증 도구",2025.9,"https://limminsik.github.io/StrideX_QC/","https://github.com/Limminsik/StrideX_QC"]
 ].forEach(([ti,d,dk,t,url,code,pv])=>add({kind:"build",type:"tool",t,title:ti,desc:d,desc_ko:dk,url,code,private:pv,sum:[d],sum_ko:[dk]}));
+{const DQ=R.find(r=>r.kind==="build"&&r.title==="DAC-Q");if(DQ)DQ.demo={src:"assets/demo/dacq.mp4",poster:"assets/demo/dacq.jpg",steps:[
+ {t:0,h:["A tool for checking data quality","데이터 품질을 검증하는 도구"],c:["Checks how well data meets its purpose, on two indicators: accuracy and diversity.", "데이터가 목적에 얼마나 맞는지 정확성과 다양성 두 지표로 검증합니다."]},
+ {t:16,h:["Datasets","데이터셋 관리"],c:["Upload CSV or JSON by category and see its structure first.", "CSV·JSON을 카테고리별로 올리고 구조부터 확인합니다."]},
+ {t:28,h:["Rules","규칙 업로드 및 관리"],c:["Write range, required and format rules per attribute as one Excel file.", "속성별 범위·필수·형식 규칙을 Excel 파일 하나로 등록합니다."]},
+ {t:36,h:["Syntactic accuracy","구문정확성 분석"],c:["Every rule violation is listed by location and type.", "규칙에 어긋난 곳을 위치와 유형별로 짚어 냅니다."]},
+ {t:44,h:["Statistical diversity","통계다양성 분석"],c:["Distributions per property show whether the values are spread enough.", "프로퍼티별 분포로 값이 충분히 다양한지 봅니다."]},
+ {t:52,h:["Dashboard and report","대시보드 및 리포트"],c:["Results by category in one dashboard, exported as a report.", "카테고리별 결과를 대시보드에 모으고 보고서로 내보냅니다."]}]}}
+{const SX=R.find(r=>r.kind==="build"&&r.title==="StrideX-QC");if(SX)SX.demo={src:"assets/demo/stridex.mp4",poster:"assets/demo/stridex.jpg",steps:[
+ {t:0,h:["Upload gait signal files","보행 신호 파일 올리기"],c:["Files from three sensors are grouped by subject and their IDs matched.", "세 센서의 파일을 대상자별로 묶고 ID가 맞는지 확인합니다."]},
+ {t:7.5,h:["Gait cycle over ten days","10일간의 보행 주기"],c:["Ten days of gait cycles, compared with the normal range.", "10일간의 보행 주기를 정상 범위와 비교합니다."]},
+ {t:12.5,h:["Knee joint indicators","무릎 관절 보행 지표"],c:["Left and right knee indicators side by side.", "좌·우 무릎 지표를 나란히 놓고 봅니다."]},
+ {t:17.5,h:["Phase and speed","보행 위상과 속도"],c:["Step length, stance and swing phases from the gait mat.", "보행 매트의 보폭과 입각기·유각기를 봅니다."]},
+ {t:22.5,h:["Three checks, Pass or Fail","세 단계 검수, Pass 또는 Fail"],c:["ID, gait cycle and label, each judged Pass or Fail.", "ID·보행 주기·라벨을 각각 Pass 또는 Fail로 판정합니다."]},
+ {t:28.5,h:["Next subject and CSV","다음 대상자와 CSV 저장"],c:["Verdicts stay with each subject and are saved as CSV.", "판정은 대상자 옆에 남고 CSV로 저장됩니다."]}]}}
+{const AV=R.find(r=>r.kind==="build"&&r.title==="AVS Monitor");if(AV)AV.demo={src:"assets/demo/avs.mp4",poster:"assets/demo/avs.jpg",steps:[
+ {t:0,h:["Where collection stands","수집이 어디까지 왔는지"],c:["Enrolment and collected hours for the whole cohort. The demo uses made-up data.", "코호트 전체의 등록 인원과 수집 시간을 봅니다. 데모는 가짜 자료입니다."]},
+ {t:7,h:["Watch, phone and storage","워치·폰·저장소 연결"],c:["Last contact of each watch, phone and upload.", "워치·폰·업로드의 마지막 수신을 확인합니다."]},
+ {t:12.5,h:["Date × hour heatmap","날짜 × 시간 히트맵"],c:["Reception rate for every hour of the collection period.", "수집 기간의 시간마다 수신율을 칠해 봅니다."]},
+ {t:17.5,h:["One timeline, every file","파일을 하나의 시간축으로"],c:["Files joined on one timeline, zoomed down to the PPG waveform.", "파일을 한 시간축으로 잇고 PPG 파형까지 확대합니다."]},
+ {t:27.5,h:["Down to each sample","표본 하나까지"],c:["Raw samples and the device log for the same window.", "같은 구간의 원본 값과 기기 로그를 봅니다."]},
+ {t:36,h:["What the ward phone shows","병동 폰 화면 그대로"],c:["The ward phone's screen, mirrored for researchers.", "병동 폰 화면을 연구진이 그대로 봅니다."]}]}}
+{const GS=R.find(r=>r.kind==="build"&&r.title==="Gachon Scholar");if(GS)GS.demo={src:"assets/demo/gscholar.mp4",poster:"assets/demo/gscholar.jpg",steps:[
+ {t:0,h:["Purpose and keywords","연구 목적과 키워드"],c:["Enter the purpose and a few keywords.", "연구 목적과 키워드 몇 개를 넣습니다."]},
+ {t:10,h:["From a summary to a query","요약문에서 검색식까지"],c:["A summary, expanded concepts and a Boolean query with MeSH terms.", "요약문과 확장 개념, MeSH가 들어간 Boolean 검색식을 만듭니다."]},
+ {t:18,h:["Three databases at once","세 DB 동시 검색"],c:["Three databases searched at once, duplicates removed, PRISMA counts updated.", "세 DB를 함께 검색해 중복을 지우고 PRISMA 수치를 갱신합니다."]},
+ {t:25,h:["Include or exclude, with a reason","포함·제외와 그 이유"],c:["Each record judged on title and abstract, with a reason.", "제목·초록으로 한 편씩 판정하고 이유를 남깁니다."]},
+ {t:33,h:["Full text, read as PICO","전문을 PICO로 읽기"],c:["Full texts read as PICO for the final decision.", "전문을 PICO로 읽고 최종 포함을 정합니다."]},
+ {t:39,h:["A review report, not a list","목록이 아닌 리뷰 보고서"],c:["Included studies written up as a themed review report.", "포함된 연구를 주제별 리뷰 보고서로 씁니다."]}]}}
+const SX_STORY={
+"DAC-Q":{lead:["A sample dataset goes from upload to rules, checks and the final dashboard.", "샘플 데이터셋을 올려 규칙 등록, 검증, 대시보드까지 따라갑니다."],eb:["Data quality · AI training data","데이터 품질 · AI 학습용 데이터"],exp:"Data Assessment and Control — Quality",tag:["Rule-based quality tool for the accuracy and diversity of AI training data","규칙 기반 AI 학습 데이터 정확성·다양성 검증 도구"]},
+"StrideX-QC":{lead:["The public sample dataset of six subjects is loaded and reviewed, sensor by sensor.", "공개 샘플 데이터 여섯 명분을 올려 센서별로 살피고 검수까지 마칩니다."],eb:["Gait biosignals · Semantic accuracy","보행 생체신호 · 의미정확성"],exp:"Gait Physiological Signal Dashboard",tag:["Quality validation tool for multimodal gait biosignal data","멀티모달 보행 생체신호 데이터 품질 검증 도구"]},
+"AVS Monitor":{lead:["Demo mode with made-up data: from the cohort view down to a single waveform and the ward phone.", "가짜 자료로 동작하는 데모 모드에서, 코호트 전체부터 파형 하나와 병동 폰 화면까지 내려가 봅니다."],eb:["Wearable cohort · Aortic valve stenosis","웨어러블 코호트 · 대동맥판막협착증"],exp:"AVS cohort monitoring platform",tag:["Collection monitoring platform for wearable smartwatch biosignals in aortic valve stenosis","대동맥판막협착증 웨어러블 스마트워치 생체신호 수집 모니터링 플랫폼"]},
+"Gachon Scholar":{lead:["A real review run, from a research question to the written report.", "실제 리뷰 한 건을 연구 질문부터 작성된 보고서까지 따라갑니다."],eb:["Systematic review · Multi-agent","체계적 문헌고찰 · 멀티 에이전트"],exp:"AI multi-agent platform for systematic literature review",tag:["Multi-agent platform for systematic literature reviews based on PRISMA 2020","PRISMA 2020 기반 체계적 문헌고찰 멀티 에이전트 플랫폼"]}};
+R.forEach(r=>{if(r.kind==="build"&&SX_STORY[r.title])r.story=SX_STORY[r.title]});
+
 [["System and Method for Semantic Accuracy Verification of Multimodal Biosignal Data Quality","멀티모달 생체신호 데이터 품질을 위한 의미정확성 검증 시스템 및 방법","10-2026-0109940",2026.4],
  ["Text Data Quality Assessment Platform Based on Prompt Evaluation Metrics Using Large Language Models","대규모 언어 모델을 사용한 프롬프트 평가지표 기반의 텍스트 데이터 품질 평가 플랫폼","10-2026-0151045",2026.6],
  ["Integrated AI Data Quality Control Platform Using User-Defined Rules and Property Analysis","사용자 정의 규칙 및 프로퍼티 분석을 통한 인공지능 데이터 품질 제어 통합 플랫폼","10-2026-0165587",2026.7],
@@ -599,53 +1295,557 @@ const PAGENAME=v=>({papers:"Publications",projects:"Projects",tech:"Software",ab
 const PCOL={"SCI(E)":"#3F66E0","KCI":"#8C6CE6","Oral":"#1FA391","Poster":"#E88A33","Symposium":"#D9455F"};
 function entP(r){const link=r.doi?` <a href="${r.doi}" target="_blank" rel="noopener" data-stop>${r.type==="KCI"?"KCI ↗":"DOI ↗"}</a>`:"";const v=lf(r,"venue");
   return `<div class="ent" role="button" tabindex="0" data-full="${r.id}" data-ent="${r.id}"><i class="k" style="background:${PCOL[r.type]}"></i><h4 class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}${r.status?`<span class="st">${STAT(r.status)}</span>`:""}</h4><div class="au">${authorsHTML(r)}</div><div class="vn">${v?`<i>${v}</i>`:""}${r.date?(v?" · ":"")+fmtD(r.date):""}${link}</div></div>`}
-function listYears(list,fn){const g={},IR="In review";list.forEach(r=>{const y=r.date?r.date.slice(0,4):IR;(g[y]=g[y]||[]).push(r)});
-  return Object.keys(g).sort((a,b)=>(b===IR)-(a===IR)||b-a).map(y=>`<div class="yg"><div class="yr">${y}</div><div>${g[y].sort((a,b)=>b.t-a.t).map(fn).join("")}</div></div>`).join("")}
-let pubTab="sci";
+const PORD=["SCI(E)","KCI","Oral","Poster","Symposium"];
+function listYears(list,fn,grp){const g={},IR="In review";list.forEach(r=>{const y=r.date?r.date.slice(0,4):IR;(g[y]=g[y]||[]).push(r)});
+  const body=l=>{if(!grp)return l.sort((a,b)=>b.t-a.t).map(fn).join("");
+    return PORD.map(t=>l.filter(r=>r.type===t).sort((a,b)=>b.t-a.t)).filter(x=>x.length).map(x=>`<div class="yt"><div class="ytl" style="color:${PCOL[x[0].type]}"><i style="background:${PCOL[x[0].type]}"></i>${TYPE(x[0].type)}<span>${x.length}</span></div>${x.map(fn).join("")}</div>`).join("")};
+  return Object.keys(g).sort((a,b)=>(b===IR)-(a===IR)||b-a).map(y=>`<div class="yg"><div class="yr">${y}</div><div>${body(g[y])}</div></div>`).join("")}
+let pubTab="all";
 function pubSections(){const P=ITEMS.paper,T=ITEMS.talk;const ty=(l,t)=>l.filter(r=>r.type===t);
-  return [["sci","SCI(E)",ty(P,"SCI(E)"),"#3F66E0"],["kci","KCI",ty(P,"KCI"),"#8C6CE6"],["oral",TYPE("Oral"),ty(T,"Oral"),"#1FA391"],["poster",TYPE("Poster"),ty(T,"Poster"),"#E88A33"],["symp",TYPE("Symposium"),ty(T,"Symposium"),"#D9455F"]].filter(s=>s[2].length)}
+  const S0=[["sci","SCI(E)",ty(P,"SCI(E)"),"#3F66E0"],["kci","KCI",ty(P,"KCI"),"#8C6CE6"],["oral",TYPE("Oral"),ty(T,"Oral"),"#1FA391"],["poster",TYPE("Poster"),ty(T,"Poster"),"#E88A33"],["symp",TYPE("Symposium"),ty(T,"Symposium"),"#D9455F"]].filter(s=>s[2].length);const all=[].concat(...S0.map(x=>x[2]));return [["all",LANG==="ko"?"전체":"All",all,"var(--ink)"],...S0]}
 function renderPapers(){const S=pubSections();const cur=S.find(s=>s[0]===pubTab)||S[0];
   $("#pg-papers").innerHTML=`<div class="ph"><div class="eyebrow"><b></b>${PAGENAME("papers")}</div><h1>Publications <em>&amp; presentations.</em></h1></div>
   <div class="jump">${S.map(([k,n,l,kd])=>`<a href="#" data-pub="${k}" class="${k===cur[0]?"on":""}"><i style="background:${kd}"></i>${n}<span>${l.length}</span></a>`).join("")}</div>
-  <div class="psec" style="margin-top:26px"><h2>${cur[1]} <span>${cur[2].length}</span></h2>${listYears(cur[2],entP)}</div>`}
+  <div class="psec" style="margin-top:26px"><h2>${cur[1]} <span>${cur[2].length}</span></h2>${listYears(cur[2],entP,cur[0]==="all")}</div>`}
 function prow(r){const lead=r.role!=="R";return `<div class="prj" role="button" tabindex="0" data-full="${r.id}" data-ent="${r.id}"><h4 class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</h4><div class="per">${period(r)}</div><div class="og"><b>${lf(r,"org")}</b><span class="rl${lead?" lead":""}">${roleName(r)}</span></div></div>`}
 function renderProjects(){const P=ITEMS.project.slice().sort((a,b)=>b.t-a.t);
   const grp=[["Ongoing",P.filter(onGoing)],["Completed",P.filter(r=>!onGoing(r))]];
   $("#pg-projects").innerHTML=`<div class="ph"><div class="eyebrow"><b></b>${PAGENAME("projects")}</div><h1>Research <em>projects.</em></h1><p>${tx("Funded research projects, with my role and period. Select a project for what I did in it.","수행한 연구과제입니다. 과제를 누르면 맡은 일을 볼 수 있습니다.")}</p></div>
   ${grp.map(([n,g])=>`<div class="psec"><h2>${n} <span>${g.length}</span></h2><div class="prs">${g.map(prow).join("")}</div></div>`).join("")}`}
-function tcard(r){const main=r.url||(!r.private&&r.code)||"";const acts=`<div class="acts">${r.url?`<a href="${r.url}" target="_blank" rel="noopener" data-stop>Open ↗</a>`:""}${r.code?(r.private?`<span class="pv">Private repository</span>`:`<a href="${r.code}" target="_blank" rel="noopener" data-stop>GitHub ↗</a>`):""}</div>`;
-  return `<div class="tc" data-ent="${r.id}" ${main?`data-href="${main}" role="link" tabindex="0"`:`style="cursor:default"`}><h4>${r.title}</h4><div class="m">${lf(r,"desc")}</div>${acts}</div>`}
+function tcard(r){return `<div class="tc" data-ent="${r.id}" data-full="${r.id}" role="link" tabindex="0"><h4>${r.title}</h4><div class="m">${lf(r,"desc")}</div></div>`}
+
+/* software tour: pinned scroll product tour */
+const TOUR=["DAC-Q","StrideX-QC","AVS Monitor","Gachon Scholar"];
+const TWM={"DAC-Q":["DAC","-Q"],"StrideX-QC":["Stride","X-QC"],"AVS Monitor":["AVS","Monitor"],"Gachon Scholar":["Gachon","Scholar"]};
+const TCOL={"DAC-Q":"#3D6FD8","StrideX-QC":"#16967F","AVS Monitor":"#C9384A","Gachon Scholar":"#C9821A"};
+const TSTEP=55; // vh per step
+let TT=null;
+function tourData(){const L=[];TOUR.forEach(n=>{const r=ITEMS.build.find(x=>x.title===n);if(r&&HOW[n])L.push({r,S:HOW[n].steps})});const idx=[];L.forEach((t,ti)=>t.S.forEach((_,si)=>idx.push([ti,si])));return {L,idx}}
+function tourHTML(){TT=tourData();const n=TT.idx.length,ko=LANG==="ko";
+ return `<div class="tour" id="tour" style="height:calc(${n*TSTEP}vh + 100vh - var(--navh,64px))"><div class="tour-pin">
+  <div class="tour-tabs">${TT.L.map((t,i)=>`<button type="button" data-tt="${i}" style="--tc:${TCOL[t.r.title]||"var(--accent)"}"><span>${t.r.title}</span><i><b></b></i></button>`).join("")}</div>
+  <div class="tour-body"><div class="tour-l"><div class="tour-id"></div><div class="tour-step" aria-live="polite"></div><div class="tour-dots"></div><div class="tour-acts"></div></div>
+  <div class="tour-r"><div class="hw-stage tour-stage"><div class="hw-scene"></div></div></div></div>
+  <div class="tour-hint">${ko?"스크롤하면 기능이 하나씩 이어집니다":"Scroll to walk through each feature"}</div></div></div>
+  <div class="tour-m">${TT.L.map(t=>tcard(t.r)).join("")}</div>`}
+function tourIdHTML(t){const r=t.r,S=r.story,wm=TWM[r.title]||[r.title,""],ko=LANG==="ko";
+ return `<div class="tour-eb">${S?L2(S.eb):""}</div><h2 class="tour-wm"><span class="o">${wm[0]}</span><span class="f">${wm[1]}</span></h2><p class="tour-tag ${kt(L2(S.tag)).trim()}">${L2(S.tag)}</p>`}
+function tourActsHTML(t){const r=t.r,ko=LANG==="ko";return [r.url?`<a class="pill solid" href="${r.url}" target="_blank" rel="noopener">${ko?"바로가기":"Open tool"} ↗</a>`:"",`<button class="pill" type="button" data-full="${r.id}">${ko?"자세히":"Details"}</button>`,r.demo?`<button class="pill" type="button" data-demo="${r.id}">Demo ▶</button>`:""].join("")}
+function tourMount(){const el=$("#tour");if(!el||!TT)return;el._k=-1;el._t=-1;tourGo(el,0,true);tourScroll()}
+function tourGo(el,k,force){if(!force&&k===el._k)return;const [ti,si]=TT.idx[k],t=TT.L[ti],s=t.S[si],ko=LANG==="ko";
+ if(ti!==el._t){el._t=ti;el.style.setProperty("--tc",TCOL[t.r.title]||"var(--accent)");const id=el.querySelector(".tour-id");id.innerHTML=tourIdHTML(t);id.classList.remove("sw");void id.offsetWidth;id.classList.add("sw");
+  el.querySelector(".tour-acts").innerHTML=tourActsHTML(t);el.querySelector(".tour-dots").innerHTML=t.S.map((_,j)=>`<i data-tk="${TT.idx.findIndex(x=>x[0]===ti&&x[1]===j)}"></i>`).join("");
+  el.querySelectorAll(".tour-tabs button").forEach((b,i)=>b.classList.toggle("on",i===ti))}
+ el._k=k;const st=el.querySelector(".tour-step");st.innerHTML=`<em>${String(si+1).padStart(2,"0")} <small>/ ${String(t.S.length).padStart(2,"0")}</small></em><h3 class="${kt(L2(s.h)).trim()}">${L2(s.h)}</h3><p>${L2(s.p)}</p>`;st.classList.remove("sw");void st.offsetWidth;st.classList.add("sw");
+ el.querySelectorAll(".tour-dots i").forEach((d,j)=>{d.classList.toggle("on",j===si);d.classList.toggle("done",j<si)});
+ el.querySelector(".hw-scene").innerHTML=s.s()}
+function tourScroll(){const el=$("#tour");if(!el||!TT||!el.offsetParent||matchMedia("(max-width:860px)").matches)return;const r=el.getBoundingClientRect(),vh=innerHeight,n=TT.idx.length;
+ const span=el.offsetHeight-(vh-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||64));const p=Math.min(1,Math.max(0,(-r.top+((parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||64)))/Math.max(1,span)));
+ const k=Math.min(n-1,Math.floor(p*n));tourGo(el,k);
+ TT.L.forEach((t,i)=>{const a=TT.idx.findIndex(x=>x[0]===i),b=a+t.S.length;const f=Math.min(1,Math.max(0,(p*n-a)/(b-a)));const bar=el.querySelector(`.tour-tabs [data-tt="${i}"] b`);if(bar)bar.style.width=(f*100)+"%"})}
+function tourJump(k){const el=$("#tour");if(!el)return;const navh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||64,n=TT.idx.length;const span=el.offsetHeight-(innerHeight-navh);const top=el.getBoundingClientRect().top+scrollY-navh+span*((k+.5)/n);scrollTo({top,behavior:sxRM()?"instant":"smooth"})}
+let tourRaf=0;addEventListener("scroll",()=>{if(tourRaf)return;tourRaf=requestAnimationFrame(()=>{tourRaf=0;tourScroll()})},{passive:true});addEventListener("resize",()=>tourScroll());
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tt]");if(b){tourJump(TT.idx.findIndex(x=>x[0]===+b.dataset.tt));return}const d=e.target.closest("[data-tk]");if(d)tourJump(+d.dataset.tk)});
 function renderTech(){const B=ITEMS.build.slice().sort((a,b)=>b.t-a.t);const tools=B.filter(r=>r.type==="tool"),pats=B.filter(r=>r.type==="patent");
   $("#pg-tech").innerHTML=`<div class="ph"><div class="eyebrow"><b></b>${PAGENAME("tech")}</div><h1>Software <em>&amp; patents.</em></h1><p>${tx("Research software I built, and patent applications filed from the same work.","연구하면서 직접 개발한 소프트웨어와 출원한 특허입니다.")}</p></div>
   <div class="psec"><h2>Software <span>${tools.length}</span></h2><div class="tcs">${tools.map(tcard).join("")}</div></div>
-  <div class="psec"><h2>Patent applications <span>${pats.length}</span></h2><div class="prs">${pats.map(r=>`<div class="pat" data-ent="${r.id}"><b class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</b><span>${tx("KR Patent Application No.","대한민국 특허출원")} ${r.no}</span></div>`).join("")}</div></div>`}
+  <div class="psec"><h2>Patent applications <span>${pats.length}</span></h2>
+  <div class="prs">${pats.map(r=>`<div class="pat" data-ent="${r.id}"><b class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</b><span>${tx("KR Patent Application No.","대한민국 특허출원")} ${r.no}</span></div>`).join("")}</div></div>`}
 function renderAbout(){const M=ITEMS.milestone.slice().sort((a,b)=>b.t-a.t);const deg=M.filter(r=>r.type==="deg"),aw=M.filter(r=>r.type==="award");const bio=BIO();
   $("#pg-about").innerHTML=`<div class="ph"><div class="eyebrow"><b></b>${PAGENAME("about")}</div><h1 class="${tx("","kt")}">${tx("Minsik <em>Lim</em>","임민식")}</h1></div>
   <div class="ab"><div class="abl"><figure class="portrait">portrait</figure><ul class="roles"><li>AI/ML in Medicine</li><li>Medical Data Quality &amp; Biosignal AI Researcher</li><li>Ph.D. Student in Computer Engineering</li></ul></div><div><p>${bio[0]}</p><p>${bio[1]}</p>
   <div class="cvrow"><button class="pill solid" data-cv>CV ↓</button>${linkPills()}<a class="pill" href="mailto:${LINKS.mail}">${LINKS.mail}</a></div>
   <div class="psec"><h2>Education</h2><div class="tl">${deg.map(r=>`<div class="it" data-ent="${r.id}"><b class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</b><div>${lf(r,"org")} · ${period(r)}</div></div>`).join("")}</div></div>
   <div class="psec"><h2>Awards</h2><div class="tl">${aw.map(r=>`<div class="it aw" data-ent="${r.id}"><b class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</b><div>${lf(r,"org")} · ${ym(r.t)}</div></div>`).join("")}</div></div></div></div>`}
-function renderPages(){renderPapers();renderProjects();renderTech();renderAbout()}
+function renderPages(){renderPapers();renderProjects();renderTech();renderAbout();document.documentElement.style.setProperty("--navh",(document.querySelector("nav.top")||{offsetHeight:64}).offsetHeight+"px");tourMount()}
 function showView(v,opts){opts=opts||{};closeFull();document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("#navl a").forEach(a=>a.classList.toggle("on",a.dataset.view===v));
-  if(opts.scroll)document.getElementById(opts.scroll).scrollIntoView({block:"start",behavior:"instant"});else scrollTo({top:0,behavior:"instant"});if(v==="home"){L=null}}
+  if(opts.scroll)document.getElementById(opts.scroll).scrollIntoView({block:"start",behavior:"instant"});else scrollTo({top:0,behavior:"instant"});if(v==="home"){L=null}if(v==="tech"&&window.tourScroll){const el=$("#tour");if(el)el._k=-1;tourScroll()}}
 function showEntry(id){const r=byId[id],v=PAGEOF[r.kind];if(v==="papers"){const s=pubSections().find(s=>s[2].includes(r));if(s&&s[0]!==pubTab){pubTab=s[0];renderPapers()}}showView(v);const el=document.querySelector(`#v-${v} [data-ent="${id}"]`);if(el){el.scrollIntoView({block:"center",behavior:"instant"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}
 
 /* ================= STORY PAGE · THEME · EVENTS ================= */
-function openFull(id){const r=byId[id];const list=ITEMS[r.kind].filter(x=>x.type!=="patent"&&x.type!=="tool").sort((a,b)=>b.t-a.t);const i=list.indexOf(r);const prev=list[i-1],next=list[i+1];
-  const v=lf(r,"venue");const meta=r.authors?`${authorsHTML(r)}<br><i>${v||""}</i>${r.date?(v?" · ":"")+fmtD(r.date):""}${r.status?(v?" · ":"")+STAT(r.status):""}${r.doi?` · <a href="${r.doi}" target="_blank" rel="noopener">${r.type==="KCI"?"KCI":"DOI"} ↗</a>`:""}`:r.kind==="project"?`<b>${lf(r,"org")}</b> · ${roleName(r)} · ${period(r)}`:"";
-  const sum=lf(r,"sum");
-  $("#fbody").innerHTML=`<div class="bc">${NAME(r.kind)}${r.type&&r.kind!=="milestone"&&r.kind!=="build"?" · "+TYPE(r.type):""}</div><h2 class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</h2><div class="meta">${meta}</div>
-   ${sum&&sum.length?`<div class="sect">Summary</div><ul class="sm">${sum.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}
-   ${r.rel&&r.rel.length?`<div class="sect">Linked work</div><ul class="rel">${r.rel.map(i=>byId[i]).map(x=>`<li ${x.kind==="build"?`data-entry="${x.id}"`:`data-full="${x.id}"`}><i style="background:var(--${x.kind})"></i><span><em class="lk">${NAME(x.kind)}</em>${lf(x,"title")}</span></li>`).join("")}</ul>`:""}
-   <div class="pn">${prev?`<button data-full="${prev.id}"><b>← NEWER</b>${lf(prev,"title")}</button>`:"<span></span>"}${next?`<button data-full="${next.id}" style="text-align:right"><b>OLDER →</b>${lf(next,"title")}</button>`:"<span></span>"}</div>`;
+/* figures (Notion) · figure walkthrough steps: [h_en,h_ko,p_en,p_ko,box%] */
+const FIGS=[
+["A Practical Approach to Assessing the Completeness","p_ehr",1.778,[
+ ["Completeness, three ways","완전성을 세 관점으로","Defines completeness and assesses a hospital EHR (2005–2023) with OHDSI tools.","완전성을 정의하고 병원 EHR(2005–2023)을 OHDSI 도구로 평가합니다."],
+ ["Structural completeness","구조적 완전성","Checks which tables exist and how much data each holds.","테이블의 존재와 테이블별 데이터 양을 봅니다.",[1,42,32,57]],
+ ["Rule-based completeness","규칙 기반 완전성","Finds missing or special-character values and rule violations.","결측·특수문자 값과 규칙 위반을 찾습니다.",[33,42,34,57]],
+ ["Descriptive completeness","기술적 완전성","Looks at standard vocabulary use and the diversity of values.","표준 용어 분포와 값의 다양성을 봅니다.",[67,42,33,57]]]],
+["Association between sacubitril/valsartan","p_sv",1.538,[
+ ["Study question","연구 질문","Asks whether sacubitril/valsartan raises dementia risk in heart failure.","사쿠비트릴/발사르탄이 심부전 환자의 치매 위험을 높이는지 묻습니다."],
+ ["Cohort design","코호트 설계","A retrospective cohort from national claims data, compared with ACEI/ARB.","국가 청구자료 후향적 코호트에서 ACEI/ARB와 비교합니다.",[0,48,57,52]],
+ ["Matching","성향점수 매칭","1:4 propensity score matching balances the two groups.","1:4 성향점수 매칭으로 두 군의 특성을 맞춥니다.",[57,17,43,32]],
+ ["Result","결과","No increased dementia risk: HR 0.84 (95% CI 0.72–0.98).","치매 위험 증가와 관련이 없었습니다: HR 0.84 (95% CI 0.72–0.98).",[57,45,43,55]]]],
+["Challenges of Data Quality in Clinical Data Life Cycle","p_sr",1.748,[
+ ["Quality across the life cycle","생애주기에 걸친 품질","Places data quality challenges on the four stages of the clinical data life cycle.","임상 데이터 생애주기 네 단계에 품질 과제를 놓습니다."],
+ ["Planning and construction","계획·구축 단계","Designs quality management, then assures it while data are collected and cleansed.","품질관리를 설계하고, 수집·정제 과정에서 품질을 보증합니다.",[3,0,50,52]],
+ ["Operation and use","운영·활용 단계","Diagnoses and improves quality, then serves data users.","품질을 진단·개선하고 데이터 사용자에게 연결합니다.",[50,0,50,52]],
+ ["Assessment dimensions","평가 차원","Links each stage to the quality dimensions used to assess it.","단계마다 평가에 쓰는 품질 차원을 잇습니다.",[0,48,100,52]]]],
+["Explainable machine learning for the interpretation","p_t2dm",1.398,[
+ ["Question","연구 질문","Asks which indicators drive cardiovascular events in type 2 diabetes.","제2형 당뇨병에서 어떤 지표가 심혈관 사건을 이끄는지 묻습니다."],
+ ["Background","배경","Insulin resistance sets the stage for cardiovascular risk.","인슐린 저항성이 심혈관 위험의 배경이 됩니다.",[0,4,57,50]],
+ ["Data and cohort","자료와 코호트","Trained at Gachon University Gil Medical Center, tested at Ulsan University Hospital.","가천대 길병원 자료로 학습하고 울산대병원 자료로 외부 검증합니다.",[0,56,57,44]],
+ ["Explainable ML","설명 가능한 머신러닝","SHAP shows non-linear patterns in BMI and lipid profiles.","SHAP으로 BMI·지질 지표의 비선형 패턴을 봅니다.",[57,4,43,96]]]],
+["A noise source separation-based denoising framework","p_meae",2.119,[
+ ["Framework","전체 구조","Separates ECG noise by source, then denoises by masking.","ECG 잡음을 원인별로 분리한 뒤 마스킹으로 제거합니다."],
+ ["Noisy dataset","잡음 데이터셋","Injects real noise (BW, MA, EM) into clean ECG.","깨끗한 ECG에 실제 잡음(BW·MA·EM)을 주입합니다.",[0,0,25,100]],
+ ["Multi-encoder autoencoder","다중 인코더 오토인코더","Four encoders learn cardiac and noise parts; masking keeps the cardiac one.","인코더 넷이 심장·잡음 성분을 나눠 배우고, 마스킹으로 심장 성분만 남깁니다.",[24,0,64,100]],
+ ["Evaluation","평가","Scores separation, denoising and signal quality, with external validation.","분리·디노이징·신호 품질을 평가하고 외부 검증합니다.",[73,0,27,100]]]],
+["Machine Learning-Based Pain Intensity Assessment","p_pain",.797,[
+ ["Study design","연구 설계","Assesses pain intensity from multimodal physiological signals (PainMonit).","PainMonit 다중 생체신호로 통증 강도를 평가합니다."],
+ ["Signals","신호","BVP, EDA, respiration and EMG.","BVP·EDA·호흡·근전도 신호.",[0,0,36,92]],
+ ["Feature selection","특징 선택","Selects features by recursive elimination with cross validation.","교차검증 재귀 특징 제거로 특징을 고릅니다.",[34,0,66,40]],
+ ["Models","모델","Compares 5 models × 4 resampling methods to pick the best.","5개 모델 × 4개 리샘플링을 비교해 최적 모델을 정합니다.",[34,38,66,54]]]],
+["A Personal Incremental Diffusion Model","t_sac",2.475,[
+ ["Personal incremental model","개인 점진 학습","Splits one person's PPG into segments over time.","한 사람의 PPG를 시간 순 구간으로 나눕니다."],
+ ["Segments","구간","S1, S2 and S3 follow one another, noise included.","잡음을 포함한 S1·S2·S3 구간이 이어집니다.",[0,0,100,60]],
+ ["Model update","모델 갱신","A first model is updated with each new segment.","첫 모델을 새 구간마다 갱신합니다.",[0,55,100,45]]]],
+["Analysis of Severity-Dependent Prediction Reliability","t_sofa",1.542,[
+ ["Conformal prediction","컨포멀 예측","Builds reliable prediction sets for ICU mortality.","ICU 사망 예측에 신뢰할 수 있는 예측 집합을 만듭니다."],
+ ["Model and split","모델과 분할","HistGradientBoosting with train, calibration and validation sets.","HistGradientBoosting과 학습·보정·검증 분할.",[0,0,100,32]],
+ ["Class-conditional calibration","클래스 조건부 보정","Calibrates each class across SOFA-based levels (K = 2, 4, 8).","SOFA 기반 수준(K=2·4·8)마다 클래스별로 보정합니다.",[22,26,78,50]],
+ ["Prediction set","예측 집합","Returns an empty, single or two-label set.","공집합·단일·두 라벨 집합을 냅니다.",[22,74,78,26]]]],
+["Analysis of the Impact of ECG Signal Representation","t_ecgtext",1.8,[
+ ["ECG–text alignment","ECG–텍스트 정렬","Compares three ECG representations against clinical report text.","세 가지 ECG 표현을 임상 판독문과 비교합니다."],
+ ["ECG representations","ECG 표현","(a)–(c) encode ECG in different forms.","(a)–(c)가 서로 다른 형태로 ECG를 인코딩합니다.",[0,0,40,100]],
+ ["Similarity matrix","유사도 행렬","Scores ECG and text embeddings by semantic similarity.","ECG·텍스트 임베딩의 의미 유사도를 계산합니다.",[33,10,67,90]]]],
+["Multi Biological Signal-based Prediction Model","t_cvd",1.856,[
+ ["Overview","전체 구조","Predicts cardiovascular disease from multi-channel PSG signals (NSRR SHHS).","NSRR SHHS의 다채널 수면다원검사 신호로 심혈관질환을 예측합니다."],
+ ["Signals","신호","ECG, EEG, EMG and EOG channels.","ECG·EEG·EMG·EOG 채널.",[0,28,28,48]],
+ ["Feature extraction","특징 추출","Value-domain and time–frequency features for each signal.","신호별 값 영역·시간–주파수 특징을 추출합니다.",[29,0,40,100]],
+ ["Prediction models","예측 모델","Compares nine models, including an LGBM + CatBoost ensemble.","LGBM+CatBoost 앙상블을 포함한 9개 모델을 비교합니다.",[71,0,29,55]],
+ ["Biomarkers","바이오마커","SHAP ranks the top 10 signal biomarkers.","SHAP으로 상위 10개 신호 바이오마커를 찾습니다.",[71,55,29,45]]]],
+["Medical Signal Data Quality Framework","t_psgq",2.311,[
+ ["Ontology-based framework","온톨로지 기반 프레임워크","Describes PSG signal quality with a data ontology.","데이터 온톨로지로 PSG 신호 품질을 기술합니다."],
+ ["Ontology classes","온톨로지 클래스","Signal windows and channels carry noise, missing, outlier and drift rates.","신호 구간·채널에 잡음·결측·이상치·드리프트 비율을 붙입니다.",[22,8,30,82]],
+ ["Quality errors","품질 오류","Four error types: noise, missing, outlier and drift.","잡음·결측·이상치·드리프트 네 가지 오류.",[51,20,29,70]],
+ ["Identification","오류 식별","Flags each error type on the signal.","오류 유형별로 신호에서 찾아 표시합니다.",[80,4,20,96]]]],
+["Identification of Cluster-Specific Marker Genes","t_brca",2.218,[
+ ["Workflow","워크플로","TNBC selection and multi-omics integration on TCGA breast cancer.","TCGA 유방암에서 TNBC를 선별하고 멀티오믹스를 통합합니다."],
+ ["TNBC selection","TNBC 선별","Cut-offs on ESR1, PGR and ERBB2 expression.","ESR1·PGR·ERBB2 발현 기준값으로 나눕니다.",[22,0,42,32]],
+ ["Preprocessing and integration","전처리·통합","Normalizes RNA-seq, methylation and proteomics, then joins them by sample.","RNA-seq·메틸화·단백체를 정규화하고 샘플로 잇습니다.",[11,32,51,58]],
+ ["MOFA+ analysis","MOFA+ 분석","Factors and top features for downstream analysis.","인자와 상위 특징으로 후속 분석합니다.",[63,18,37,70]]]],
+["Polysomnography Biological Signal-based Mental Health","t_psgmh",2.122,[
+ ["Overview","전체 구조","Finds digital markers of mental health risk in PSG signals.","수면다원검사 신호에서 정신건강 위험 디지털 마커를 찾습니다."],
+ ["NFS dataset","NFS 데이터셋","Patient, mental health and sleep variables with biosignals.","환자·정신건강·수면 변수와 생체신호.",[0,0,26,96]],
+ ["Signal indicators","신호 지표","Indicators from EEG, EOG and EMG.","EEG·EOG·EMG에서 지표를 추출합니다.",[26,0,25,96]],
+ ["Marker detection","마커 탐지","Correlation and group analyses link indicators to risk.","상관·그룹 분석으로 지표와 위험을 잇습니다.",[50,0,50,96]]]],
+["M-DQC","t_mdqc",.779,[
+ ["M-DQC framework","M-DQC 프레임워크","From real-world data to quality-controlled medical AI.","실세계 데이터에서 품질 관리된 의료 AI까지."],
+ ["Data quality","데이터 품질","Checks completeness, conformance and plausibility of real-world data.","실세계 데이터의 완전성·적합성·타당성을 점검합니다.",[0,0,100,40]],
+ ["MINIMAR","MINIMAR 기준","Designs the model to MINIMAR reporting standards.","MINIMAR 보고 기준으로 모델을 설계합니다.",[0,40,100,22]],
+ ["DQC medical AI","DQC 의료 AI","Interoperability, reliability, transparency and equity before clinical use.","상호운용성·신뢰성·투명성·형평성을 갖춰 임상에 적용합니다.",[0,61,100,39]]]],
+["Development of a Multi-Encoder Autoencoder","t_meae",1.15,[
+ ["Multi-encoder autoencoder","다중 인코더 오토인코더","Splits noisy ECG into cardiac and noise components.","잡음 ECG를 심장 성분과 잡음 성분으로 나눕니다."],
+ ["Noise source separation","잡음 원인 분리","Each encoder keeps one component and masks the rest.","인코더마다 한 성분만 남기고 나머지를 가립니다.",[0,0,60,58]],
+ ["Masking-based denoising","마스킹 디노이징","Masks the noise and decodes a clean ECG.","잡음을 가리고 깨끗한 ECG를 복원합니다.",[0,58,60,42]]]],
+["AlignDiff-ECG","t_align",1.772,[
+ ["AlignDiff-ECG","AlignDiff-ECG","Generates ECG reports through alignment and diffusion.","정렬과 확산 모델로 ECG 판독문을 생성합니다."],
+ ["Contrastive alignment","대조 정렬","Aligns report text and raw ECG in a shared latent space.","판독문과 원시 ECG를 공유 잠재공간에서 정렬합니다.",[0,0,100,50]],
+ ["Generation","생성","A diffusion generator and a decoder write the report from ECG.","확산 생성기와 디코더가 ECG로부터 판독문을 씁니다.",[0,48,100,52]]]],
+["DAC-Q: A Rule-based Quality Tool","t_dacq",3.239,[
+ ["DAC-Q flow","DAC-Q 흐름","From a dataset to a quality report, by rules.","데이터셋에서 품질 보고서까지 규칙으로 잇습니다."],
+ ["Dataset and rules","데이터와 규칙","Defines type, required, valid values, range and nullability for each item.","항목별 타입·필수·유효값·범위·널 허용을 정의합니다.",[0,0,38,100]],
+ ["Conformance and assessment","적합성·평가","Matches rules to data, then checks syntactic accuracy and statistical diversity.","규칙과 데이터를 맞추고 구문정확성·통계다양성을 봅니다.",[38,0,44,100]],
+ ["Quality report","품질 보고서","Exports accuracy and diversity results.","정확성·다양성 결과를 내보냅니다.",[81,0,19,100]]]],
+["GENE-QC","t_geneqc",1.724,[
+ ["GENE-QC","GENE-QC","A browser-based quality platform for multi-omics data.","멀티오믹스 데이터용 브라우저 기반 품질 플랫폼."],
+ ["Validation results","검증 결과","Results by dimension: completeness, plausibility and conformance.","완전성·타당성·적합성 차원별로 결과를 봅니다.",[0,14,70,42]],
+ ["Results chat","결과 대화","Explains validation results in conversation.","검증 결과를 대화로 설명합니다.",[69,10,31,86]]]],
+["Arterial Blood Pressure Estimation","t_abp",2.195,[
+ ["ABP from PPG","PPG로 동맥혈압 추정","Estimates arterial blood pressure from non-invasive PPG (MIMIC-BP).","비침습 PPG(MIMIC-BP)로 동맥혈압을 추정합니다."],
+ ["Preprocessing","전처리","Filters PPG and detects peaks with AMPD.","PPG를 필터링하고 AMPD로 피크를 찾습니다.",[26,0,44,58]],
+ ["Feature extraction","특징 추출","Beat-level features at variable and fixed length.","가변·고정 길이 박동 특징을 뽑습니다.",[26,55,44,45]],
+ ["Estimation and evaluation","추정·평가","Four regression models, checked with scatter and Bland–Altman plots.","회귀 모델 넷을 산점도·Bland–Altman으로 평가합니다.",[70,0,30,100]]]],
+["Classification of Stroke Gait Patterns","t_stroke",2.105,[
+ ["1D-CNN classifier","1D-CNN 분류기","Classifies stroke gait from multi-channel IMU data.","다채널 IMU 데이터로 뇌졸중 보행을 분류합니다."],
+ ["Input","입력","18 channels from three sensors during a 2-minute walk.","2분 보행 중 센서 3개의 18채널.",[0,0,25,100]],
+ ["Encoder","인코더","Three Conv1D blocks extract latent features.","Conv1D 블록 셋이 잠재 특징을 추출합니다.",[24,0,43,100]],
+ ["Classifier","분류기","Pooled features decide healthy or stroke.","풀링한 특징으로 정상·뇌졸중을 판별합니다.",[66,0,34,100]]]],
+["Machine Learning-Based Severity Prediction","t_ade",2.257,[
+ ["Pipeline","파이프라인","Predicts ADR severity from FDA FAERS reports.","FDA FAERS 보고로 약물이상반응 중증도를 예측합니다."],
+ ["Data and labels","자료와 라벨","Labels outcomes as fatal, serious or other, and splits by time.","결과를 사망·중대·기타로 라벨링하고 시간으로 나눕니다.",[0,0,100,44]],
+ ["Features","특징","One-hot features from demographics, drugs, reactions and indications.","인구학·약물·반응·적응증을 원-핫 특징으로 만듭니다.",[0,42,80,58]],
+ ["Model","모델","LightGBM predicts the three severity classes.","LightGBM이 세 중증도를 예측합니다.",[78,42,22,58]]]],
+["Heterogeneity of Longitudinal Cognitive Changes","t_apoe",2.181,[
+ ["Overview","전체 구조","Heterogeneity of cognitive decline by APOE4 in ADNI.","ADNI에서 APOE4에 따른 인지 저하의 이질성을 봅니다."],
+ ["Cohort and data","코호트와 자료","979 participants with MCI, with clinical and longitudinal CDR-SB data.","경도인지장애 979명의 임상·종단 CDR-SB 자료.",[0,0,100,48]],
+ ["Causal forest","인과 포레스트","Estimates the effect of APOE4 on the CDR-SB slope.","APOE4가 CDR-SB 기울기에 주는 효과를 추정합니다.",[0,48,46,52]],
+ ["CATE results","CATE 결과","Effects vary by person; baseline cognition explains the most.","효과는 사람마다 다르며, 초기 인지 기능이 가장 크게 설명합니다.",[46,48,54,52]]]],
+["AI Synthetic Pathology Images and Reports","t_path",2.086,[
+ ["Overview","전체 구조","Builds AI synthetic pathology images and reports, then verifies quality.","AI 합성 병리 이미지·판독문을 구축하고 품질을 검증합니다."],
+ ["Raw data","원시 데이터","15,000 gastric and breast cancer cases from four hospitals.","4개 병원의 위암·유방암 15,000건.",[0,0,41,52]],
+ ["Synthesis","합성","Images with Stable Diffusion and CycleGAN; reports with EfficientNetV2-Transformer.","Stable Diffusion·CycleGAN으로 이미지를, EfficientNetV2-Transformer로 판독문을 생성합니다.",[43,0,57,52]],
+ ["Quality verification","품질 검증","Sets quality indicators and checks the data in two rounds.","품질 지표를 정하고 사전·최종 두 차례 검증합니다.",[0,52,100,48]]]],
+["Interaction Scoring-based Adverse Drug Reaction","t_ddi",1.229,[
+ ["Study process","연구 과정","Builds an ADR reference set from interaction scores.","상호작용 점수로 약물이상반응 참조셋을 만듭니다."],
+ ["Data integration","자료 통합","Ingredients, MedDRA terms and ATC codes from OnSIDES.","OnSIDES의 성분·MedDRA 용어·ATC 코드.",[0,0,48,48]],
+ ["Interaction score","상호작용 점수","Scores drug pairs by the overlap of their ADRs.","약물 쌍을 ADR 겹침 정도로 점수화합니다.",[44,0,56,48]],
+ ["Clustering","군집 분석","Clusters drugs by ADR similarity.","ADR 유사도로 약물을 군집화합니다.",[0,47,100,45]]]],
+["Development of a CNN-LSTM Model","t_painlstm",.998,[
+ ["Overview","전체 구조","Predicts pain stages from physiological signals with CNN-LSTM.","CNN-LSTM으로 생체신호에서 통증 단계를 예측합니다."],
+ ["Preprocessing","전처리","STFT spectrograms and downsampling of PEMD data.","PEMD 자료를 STFT 스펙트로그램으로 바꾸고 다운샘플링합니다.",[0,0,100,38]],
+ ["CNN-LSTM","CNN-LSTM","Two Conv2D blocks feed an LSTM and a dense layer.","Conv2D 블록 둘이 LSTM과 Dense 층으로 이어집니다.",[0,42,100,52]]]],
+["Detection Causal Factor of Depressive","t_dep",2.011,[
+ ["Overview","전체 구조","Explores causal factors of depressive symptoms with linear mixed models.","선형 혼합효과모형으로 우울 증상의 인과 요인을 탐색합니다."],
+ ["Dataset","데이터셋","Variables from the NSRR Wisconsin sleep cohort.","NSRR Wisconsin 수면 코호트 변수.",[0,0,30,100]],
+ ["Mixed models","혼합효과모형","Correlation and clustering lead to causal analysis.","상관·군집화를 거쳐 인과 분석합니다.",[30,0,30,100]],
+ ["Results","결과","Fixed and random effects, with model fit.","고정·임의효과와 모형 적합도.",[60,0,40,100]]]],
+["Strategic Utilization of Clinical and Omics Data Archive","t_coda",1.868,0],
+["Strategies for Utilizing the Clinical & Omics Data Archive","t_coda",1.868,0],
+["Mid- to Long-Term Strategy for the Operation of the Clinical","t_coda",1.868,0],
+["Trustworthy Data Quality","t_symp25",1.8,null,["Symposium talk: medical data quality management tools","심포지엄 발표: 의료 데이터 품질관리 도구"]],
+["Quality Assessment and Management Tools for Healthcare CDM","t_symp23",1.786,null,["Symposium talk: quality assessment and management tools for healthcare CDM","심포지엄 발표: 보건의료 CDM의 품질 평가 및 관리 도구"]],
+["2024 Quality Verification of Training Data","t_path",2.086,null,["AI synthetic pathology images and reports: construction and quality verification","AI 합성 병리 이미지·판독문 구축 및 품질검증"]],
+["2025 Quality Verification of Training Data","t_dacq",3.239,null,["DAC-Q: from a dataset to a quality report","DAC-Q: 데이터셋에서 품질 보고서까지"]]];
+const CODA_ST=[
+ ["CODA strategy","CODA 활용 전략","Data, system and governance strategy for CODA.","CODA의 데이터·시스템·거버넌스 활용 전략."],
+ ["Data","데이터","Projects, participants and omics data held in CODA.","CODA가 보유한 과제·연구대상자·오믹스 데이터.",[0,0,48,92]],
+ ["System","시스템","Tiered storage on a hybrid cloud.","하이브리드 클라우드의 계층형 저장.",[50,0,50,47]],
+ ["Governance","거버넌스","Data sharing and industry–academia–government collaboration.","데이터 개방·분양과 산·학·공 협력.",[50,46,50,46]]];
+FIGS.forEach(([k,src,ratio,st,cap])=>{const r=R.find(x=>x.title&&x.title.startsWith(k));if(!r)return;if(st===0)st=CODA_ST;
+ r.fig={src:`assets/fig/${src}.webp`,ratio,cap:cap||(st?[st[0][0],st[0][1]]:null),steps:st?st.map(s=>({h:[s[0],s[1]],p:[s[2],s[3]],box:s[4]||null})):null}});
+
+const SX_OV={
+"DAC-Q":{o:["Checks whether AI training data follow the rules set for each item, and how diverse the data are.","항목별로 정한 규칙을 데이터가 지키는지, 데이터가 얼마나 다양한지 검증합니다."],i:["JSON · CSV · Excel datasets","JSON·CSV·Excel 데이터셋"],d:["Syntactic accuracy · statistical diversity","구문정확성 · 통계다양성"],x:["Validation results · Excel report","검증 결과 · Excel 보고서"]},
+"StrideX-QC":{o:["Reviews each subject's gait data across sensors: IDs, gait cycles, left–right indicators and labels.","대상자별 보행 데이터를 센서 간에 맞춰 ID·보행 주기·좌우 지표·라벨을 검수합니다."],i:["IMU · smart insole · gait mat","IMU·스마트 인솔·보행 매트"],d:["ID · gait cycle · labeling checks","ID·보행 주기·라벨링 검증"],x:["Per-subject verdicts (CSV)","대상자별 판정 (CSV)"]},
+"AVS Monitor":{o:["Monitors smartwatch biosignal collection in an aortic valve stenosis cohort.","대동맥판막협착증 코호트의 스마트워치 생체신호 수집을 모니터링합니다."],i:["Galaxy Watch PPG and sensor data","갤럭시워치 PPG·센서 자료"],d:["Device status · collection completeness","기기 상태 · 수집 완전성"],x:["Cohort dashboard · ward phone view","코호트 대시보드 · 병동 폰 화면"]},
+"Gachon Scholar":{o:["Runs a systematic literature review with multiple agents, following PRISMA 2020.","PRISMA 2020에 따라 여러 에이전트가 체계적 문헌고찰을 수행합니다."],i:["A research question","연구 질문"],d:["Search · screening · eligibility","검색·선별·적격성 평가"],x:["Review report","리뷰 보고서"]}};
+function ovHTML(r){const O=SX_OV[r.title];if(!O)return "";const ko=LANG==="ko",L=[[ko?"입력":"Input",O.i],[ko?"주요 기능":"What it does",O.d],[ko?"결과":"Output",O.x]];
+ return `<div class="ov"><p class="ov-lead ${kt(L2(O.o)).trim()}">${L2(O.o)}</p><div class="ov-flow">${L.map((b,j)=>`${j?`<i class="ov-ar" style="--d:${.25+j*.35}"></i>`:""}<div class="ov-b" style="--d:${.1+j*.35}"><span>${b[0]}</span><b>${L2(b[1])}</b></div>`).join("")}</div></div>`}
+function sumSpec(r){const S=lf(r,"sum")||[];const n=S.length,ko=LANG==="ko";
+ return {steps:S.map((t,i)=>({h:[r.sum[i],(r.sum_ko||r.sum)[i]],p:["",""],dur:2.2,s:()=>{const x=j=>n<2?50:8+j*84/(n-1);
+  return `<div class="sm"><div class="sm-top a" style="--d:0"><span>${ko?"주요 수행":"Key contributions"}</span><b>${lf(r,"title")}</b></div>
+  <div class="sm-path"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><line class="sm-base" x1="${x(0)}" x2="${x(n-1)}" y1="5" y2="5"/>${i>0?`<line class="sm-fill dr" pathLength="1" style="--d:.15" x1="${x(0)}" x2="${x(i)}" y1="5" y2="5"/>`:""}</svg>
+   ${S.map((_,j)=>`<span class="sm-n${j<i?" done":j===i?" on pop":""}" style="left:${x(j)}%;--d:${j===i?.55:0}">${String(j+1).padStart(2,"0")}</span>`).join("")}</div>
+  <div class="sm-big a" style="--d:.7"><em>${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</em><p class="${kt(S[i]).trim()}">${S[i]}</p></div></div>`}}))}}
+const isFirst=r=>!!r.authors&&ME(r.authors.split(", ")[0].replace(/[*†]/g,"").trim());
+const specFor=r=>HOW[r.title]||(typeof PHW!=="undefined"&&PHW[r.title])||(r.kind!=="project"&&isFirst(r)&&r.fig&&r.fig.steps&&r.fig.steps.length>1?figSpec(r):null);
+
+function swBg(r){const H=HOW[r.title];if(!H)return "";return `<div class="dtb" aria-hidden="true"><div class="dtb-d">${[2,3,0,1,4].map((k,i)=>H.steps[k]?`<div class="swh-tile t${i}"><div class="hw-stage"><div class="hw-scene">${H.steps[k].s()}</div></div></div>`:"").join("")}</div></div>`}
+function swHero(r){const S=r.story,ko=LANG==="ko",wm=TWM[r.title]||[r.title,""],H=HOW[r.title];
+ const bg=H?[0,2,3,1,4].map((k,i)=>H.steps[k]?`<div class="swh-tile t${i}"><div class="hw-stage"><div class="hw-scene">${H.steps[k].s()}</div></div></div>`:"").join(""):"";
+ const acts=[r.demo?`<button class="swh-b solid" type="button" data-demo="${r.id}">Demo ▶</button>`:"",r.url?`<a class="swh-b" href="${r.url}" target="_blank" rel="noopener">${ko?"바로가기":"Open tool"} ↗</a>`:"",r.code&&!r.private?`<a class="swh-b" href="${r.code}" target="_blank" rel="noopener">GitHub ↗</a>`:""].join("");
+ return `<section class="swh" style="--tc:${TCOL[r.title]||"var(--accent)"}"><div class="swh-bg" aria-hidden="true"><div class="swh-drift">${bg}</div></div><div class="swh-fx"></div>
+  <div class="swh-in"><div class="swh-eb">${L2(S.eb)}</div><h2 class="swh-wm${(wm[0]+wm[1]).length>11?" long":""}"><span class="o">${wm[0]}</span><span class="f">${wm[1]}</span></h2>${S.exp?`<p class="swh-exp">${S.exp}</p>`:""}<p class="swh-tag ${kt(L2(S.tag)).trim()}">${L2(S.tag)}</p>${acts?`<div class="swh-acts">${acts}</div>`:""}</div></section>`}
+/* project overview: one-line purpose + my role (short) */
+const POV={
+"r31":[["Verifying registry data and setting up quality management for the national rare disease registry.","희귀질환 등록사업 자료를 검증하고 질관리 체계를 세우는 연구"],[["Proposal writing","Quality indicators and management framework","Quality verification of registry data"],["제안서 작성","품질지표·질관리 체계 마련","등록자료 품질 검증"]]],
+"r32":[["Building a high-quality wearable biosignal cohort with signal quality indices, and AI for early risk detection of aortic valve stenosis.","신호 품질 지표(SQI)로 고품질 웨어러블 생체신호 코호트를 만들고 대동맥판막협착증 조기 위험을 탐지하는 AI 방법론 개발"],[["Proposal writing","Cohort collection","Biomarker discovery and early-detection models"],["제안서 작성","코호트 수집·구축","바이오마커 발굴·조기 탐지 모델 개발"]]],
+"r33":[["An on-local, multi-domain generative AI system built on a lightweight H-MoE foundation model.","경량 H-MoE 파운데이션 모델로 로컬에서 동작하는 다도메인 생성형 AI 시스템 개발"],null],
+"r34":[["A KOSMI research group on the quality of medical biosignals.","의료 생체신호 품질을 다루는 대한의료정보학회 연구모임"],[["Group lead","Quality tools and a patent application","Webinar"],["연구모임 책임자","품질 평가 도구 개발·특허 출원","웨비나 개최"]]],
+"r35":[["Laying the groundwork for quality management of the national health data bank.","보건의료 데이터뱅크의 품질관리체계 기반을 마련하는 연구"],[["Trend analysis and interviews","Designing quality verification","Quality verification"],["사업 동향 분석·인터뷰","품질검증 체계 설계","품질검증 수행"]]],
+"r36":[["Quality verification of training data for hyperscale AI (2025).","초거대AI 학습용 데이터 품질검증 (2025)"],[["Musculoskeletal biosignal data · StrideX-QC","Diversity and syntactic accuracy of 11 datasets","Accuracy and diversity tool"],["근골격계 생체신호 데이터 · StrideX-QC 개발","11종 데이터 다양성·구문정확성 검증","정확성·통계다양성 검증 도구 개발"]]],
+"r37":[["Estimating and analyzing health age from health screening data.","건강검진 데이터로 건강나이를 산출하고 분석하는 연구"],[["IRB and study design","Screening data collection"],["IRB·연구 설계 지원","검진 데이터 수집"]]],
+"r38":[["A KOSMI research group on medical signal data quality (2025).","의료 신호 데이터 품질을 다루는 대한의료정보학회 연구모임 (2025)"],[["Group lead · best research group of 2025","Data collection and sharing framework","Biosignal working group"],["연구모임 책임자 · 2025 최우수 연구모임","데이터 수집·공유 체계 확립","생체신호 워킹 그룹 운영"]]],
+"r39":[["A system that assesses health data quality along several dimensions.","보건의료데이터를 여러 차원에서 평가하는 품질평가 시스템 개발"],[["Curation system validation","Field test of the assessment system","Symposium"],["큐레이션 시스템 검증","품질평가 시스템 실증","심포지엄 개최"]]],
+"r40":[["Opioid analgesic prescribing and main diagnoses, from national claims data.","마약성 진통제 처방 현황과 주요 상병 특성을 청구자료로 분석"],[["Study design and NHIS data request","Claims data analysis"],["건보공단 DB 연구 설계·신청","청구 데이터 분석"]]],
+"r41":[["Digital biomarkers and unobtrusive monitoring for schizophrenia.","조현병 디지털 바이오마커 발굴과 무자각 감지 모니터링 기술 개발"],[["Supporting biomarker technology"],["디지털 바이오마커 기술 개발 지원"]]],
+"r42":[["Quality verification of training data for hyperscale AI (2024).","초거대AI 학습용 데이터 품질검증 (2024)"],[["Verification procedure and indicators","Healthcare indicators and verification","Synthetic pathology and pediatric X-ray/CT data"],["품질검증 절차·지표 기준 마련","보건의료 분야 지표 기준·검증","병리 합성데이터·소아 X-ray·CT 데이터 품질검증"]]],
+"r43":[["Data quality assessment and certification of a pediatric ALL registry.","소아청소년 급성림프모구성백혈병(ALL) 레지스트리 데이터 품질 평가와 인증"],[["Advice on the assessment plan","Review of the assessment report","Quality certificate"],["품질 평가 계획 자문","평가 결과 보고서 검토","품질 인증서 발급"]]],
+"r44":[["Drug response prediction from medical big data.","의료 빅데이터로 약물반응을 예측하는 모델 연구"],[["CDM clinical data collection","Prediction model"],["길병원 CDM 임상데이터 수집","약물반응 예측 모델 개발"]]],
+"r45":[["A mid- to long-term strategy for running the Clinical & Omics Data Archive (CODA).","보건의료연구자원정보센터(CODA) 운영 중장기 전략 수립"],[["Data, governance and system strategy","Sharing and governance direction","System upgrade plan · two posters"],["데이터·거버넌스·시스템 활용 전략","개방·공유 거버넌스 방향","시스템 고도화 전략 · 포스터 2건"]]],
+"r46":[["Post-marketing drug safety assessed with medical big data.","의료 빅데이터로 의약품 시판 후 안전성을 평가하는 연구"],[["Sacubitril/valsartan and cognitive impairment","New antidiabetics and cardiovascular events","RWD extraction from four sources"],["사쿠비트릴/발사르탄·인지기능장애 연구","신규혈당강하제·심혈관 사건 연구","RWD 4곳 데이터 추출·코호트 구축"]]],
+"r47":[["Treatment adherence and adverse reactions of TB drugs, from CDM data.","잠복결핵·결핵 약물의 치료준수율과 약물유해반응을 CDM으로 확인하는 후향적 연구"],[["CDM data extraction","Cohort building","Analysis and manuscript"],["CDM 데이터 추출","코호트 구축","분석·논문 작성"]]],
+"r48":[["A KOSMI research group on RWD/RWE smart data.","RWD/RWE 스마트데이터를 다루는 대한의료정보학회 연구모임"],[["Quality assessment methods","M-DQC framework","2023 fall symposium talk"],["품질 평가·관리 방법론 연구","M-DQC 프레임워크 발표","2023 추계학술대회 심포지엄 발표"]]],
+"r49":[["Changes in achievement, stress and depressive symptoms (PHQ-9) around remote classes.","비대면 수업 전후 학업 성취도·스트레스·우울감(PHQ-9) 변화 조사"],[["Survey sampling and collection","PHQ-9 survey","Statistical analysis"],["설문 대상 선정·자료 수집","PHQ-9 우울감 조사","통계 분석"]]]};
+function povHTML(r){const P=POV[r.id];if(!P)return "";const ko=LANG==="ko",roles=P[1]?P[1][ko?1:0]:null;
+ return `<div class="pov"><p class="pov-lead ${kt(L2(P[0])).trim()}">${L2(P[0])}</p>${roles?`<div class="pov-r"><span>${ko?"맡은 일":"My role"}</span><ul>${roles.map((t,i)=>`<li style="--d:${.15+i*.12}">${t}</li>`).join("")}</ul></div>`:""}</div>`}
+function openFull(id){const r=byId[id];const list=ITEMS[r.kind].filter(x=>x.type!=="patent"&&x.type!=="tool").sort((a,b)=>b.t-a.t);const i=list.indexOf(r);const prev=i<0?null:list[i-1],next=i<0?null:list[i+1];
+  const ko=LANG==="ko",v=lf(r,"venue"),S=r.story,title=lf(r,"title");
+  const M=[];
+  if(r.authors){if(v)M.push(`<i>${v}</i>`);if(r.date)M.push(fmtD(r.date));if(r.status)M.push(`<span class="dt-st">${STAT(r.status)}</span>`)}
+  else if(r.kind==="project"){M.push(lf(r,"org"),roleName(r),period(r))}
+  const A=[r.doi?`<a href="${r.doi}" target="_blank" rel="noopener">${r.type==="KCI"?"KCI":"DOI"} ↗</a>`:"",r.kind==="build"&&r.url?`<a href="${r.url}" target="_blank" rel="noopener">${ko?"도구 열기":"Open tool"} ↗</a>`:"",r.kind==="build"&&r.code&&!r.private?`<a href="${r.code}" target="_blank" rel="noopener">GitHub ↗</a>`:""].filter(Boolean);
+  const lede=S?L2(S.tag):"";
+  const kind=`${NAME(r.kind)}${r.type&&r.kind!=="milestone"&&r.kind!=="build"?" · "+TYPE(r.type):""}`;
+  const sp=specFor(r),isHow=!!HOW[r.title],ov=r.kind==="project"?povHTML(r):ovHTML(r);
+  const figSec=r.fig&&!(sp&&!isHow&&r.kind!=="project")?`<section class="dt-stage rv"><div class="dt-lbl">Figure</div>${figHTML(r)}</section>`:"";
+  const hbg=S?swBg(r):"";
+  $("#fbody").innerHTML=`<header class="dt-head solo${S?" has-bg":""}">${hbg}<div class="dt-main"><div class="dt-kind k-${r.kind}"><b></b>${kind}</div><h2 class="dt-title${S?" big":""} ${kt(title).trim()}">${title}</h2>${lede?`<p class="dt-lede ${kt(lede).trim()}">${lede}</p>`:""}${M.length?`<p class="dt-meta">${M.join('<span class="dt-dot">·</span>')}</p>`:""}${r.authors?`<p class="dt-auth">${authorsHTML(r)}</p>`:""}${A.length?`<div class="dt-acts">${A.join("")}</div>`:""}</div></header>
+   ${ov?`<section class="dt-sec rv"><div class="dt-lbl">${ko?"개요":"Overview"}</div>${ov}</section>`:""}
+   ${sp?`<section class="dt-stage rv"><div class="dt-lbl">${isHow?"How it works":ko?"개요":"Overview"}</div>${hwHTML(r)}</section>`:r.demo?`<section class="dt-stage rv"><div class="dt-lbl">How it works</div>${demoHTML("in")}</section>`:""}
+   ${figSec}
+   ${prev||next?`<div class="pn">${prev?`<button data-full="${prev.id}"><b>← NEWER</b>${lf(prev,"title")}</button>`:"<span></span>"}${next?`<button data-full="${next.id}" style="text-align:right"><b>OLDER →</b>${lf(next,"title")}</button>`:"<span></span>"}</div>`:""}`;
   document.documentElement.style.setProperty("--navh",document.querySelector("nav.top").offsetHeight+"px");
-  $("#full").classList.add("open");$("#closefull").hidden=false;$("#full").scrollTop=0}
-function closeFull(){$("#full").classList.remove("open");$("#closefull").hidden=true}
+  $("#full").classList.add("open");$("#closefull").hidden=false;$("#full").scrollTop=0;fullId=id;storyMount($("#fbody"));if(sp)hwMount($("#hw"),r);else if(r.demo)demoMount($("#ld-in"),r)}
+const L2=a=>a[LANG==="ko"?1:0];let fullId=null,demoId=null;
+const sxRM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function storyMount(root){if(!root)return;const els=root.querySelectorAll(".rv,.dt-head");if(sxRM()||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{root:$("#full"),threshold:.08});els.forEach(e=>io.observe(e))}
+function demoHTML(k){return `<div class="ld ldh" id="ld-${k}" data-v="${DV}"><div class="ldwrap"><div class="ldv"><video muted playsinline loop preload="metadata"></video><button class="ldpp" type="button" aria-label="Pause">❚❚</button><div class="ldbar"><i></i></div><div class="ldov"><b></b><span></span></div></div><div class="ldnav"><div class="ldtl"><i></i></div><ol class="ldch"></ol></div></div><p class="ldcap" aria-live="polite"><b></b><span></span></p></div>`}
+const DV="a";
+const dname=r=>"How it works";
+const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+function demoText(el){const S=el._r.demo.steps,v=el.querySelector("video"),ch=el.querySelector(".ldch");
+  ch.style.setProperty("--n",S.length);const th=el._r.demo.src.replace("assets/demo/","assets/demo/th/").replace(".mp4","");const D=el._dur||S[S.length-1].t+8;
+  ch.innerHTML=S.map((s,i)=>`<li style="--l:${(s.t/D*100).toFixed(2)}%"><button type="button" title="${L2(s.h)}"><img src="${th}-${i+1}.jpg" alt="" loading="lazy"><s><i></i></s><em>${String(i+1).padStart(2,"0")}<small>${mmss(s.t)}</small></em><span>${L2(s.h)}</span><p>${L2(s.c||s.h)}</p></button></li>`).join("");
+  [...ch.querySelectorAll("button")].forEach((b,i)=>b.onclick=()=>{v.currentTime=S[i].t+.05;v.play().catch(()=>{})});
+  const bc=$("#ldm .ldbc");if(bc)bc.textContent="Demo";
+  const c=el._cur;el._cur=-1;demoStep(el,Math.max(0,c),true)}
+function demoStep(el,i,quick){if(i===el._cur)return;el._cur=i;const S=el._r.demo.steps,s=S[i],cap=el.querySelector(".ldcap");
+  cap.querySelector("b").textContent=String(i+1).padStart(2,"0");cap.querySelector("span").textContent=L2(s.c||s.h);const ov=el.querySelector(".ldov");ov.querySelector("b").textContent=String(i+1).padStart(2,"0");ov.querySelector("span").textContent=L2(s.c||s.h);if(!quick&&!sxRM()){ov.classList.remove("swap");void ov.offsetWidth;ov.classList.add("swap")}
+  if(!quick&&!sxRM()){cap.classList.remove("swap");void cap.offsetWidth;cap.classList.add("swap")}
+  [...el.querySelectorAll(".ldch li")].forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("done",j<i);if(j!==i)b.querySelector("i").style.width=j<i?"100%":"0%"})}
+function demoFill(el){const v=el.querySelector("video"),S=el._r.demo.steps,t=v.currentTime||0,i=el._cur;if(i<0)return;const a=S[i].t,b=i+1<S.length?S[i+1].t:(v.duration||a+1);const li=el.querySelectorAll(".ldch li")[i];if(li)li.querySelector("i").style.width=Math.min(100,Math.max(0,(t-a)/(b-a)*100))+"%"}
+
+/* how it works */
+const HWK=()=>LANG==="ko";
+const hwChip=(t,cls="")=>`<span class="hw-chip ${cls}">${t}</span>`;
+const HW_SX=(()=>{
+ const subs=[["SUBJ_038",1],["SUBJ_039"],["SUBJ_040"],["SUBJ_045"]];
+ const app=(hl,side,body,right)=>{const ko=HWK();const pf=(k,lab)=>`<div class="sx-pf"><small>${lab}</small><span><i class="${hl[k]===1?"on p":""}">Pass</i><i class="${hl[k]===2?"on f":""}">Fail</i></span></div>`;
+  return `<div class="sx-app a" style="--d:0"><div class="sx-top"><b>🚶 Gait Physiological Signal Dashboard — StrideX</b><div class="sx-pfs">${pf(0,ko?"ID 검증":"ID CHECK")}${pf(1,"GAIT CYCLE")}${pf(2,"LABELING")}</div><em class="${hl[3]?"on":""}">Download CSV</em></div>
+  <div class="sx-body${right?"":" two"}"><div class="sx-side"><div class="sx-h">Subjects</div><div class="sx-add">📁 ${ko?"데이터 추가":"Add data"}</div>${(side||subs).map((s,i)=>`<div class="sx-sub${s[1]?" on":""} a" style="--d:${.15+i*.1}"><b>${s[0]}</b><em>✓ 3/3</em><div><i>✓ insole</i><i>✓ imu</i><i>✓ pad</i></div></div>`).join("")}</div><div class="sx-main">${body}</div>${right?`<div class="sx-meta">${right}</div>`:""}</div></div>`};
+ const meta=(d0)=>{const ko=HWK();const M=[["id","SUBJ_038"],["gender",ko?"남성":"male"],["age","53.0"],["height","173.0"],["weight","60.8"],["bmi","20.3"],["foot_size","260.0"],["condition",ko?"없음":"none"]];
+  return `<div class="sx-h">Meta</div>${M.map((m,i)=>`<div class="sx-mr a" style="--d:${d0+i*.07}"><span>${m[0]}</span><b>${m[1]}</b></div>`).join("")}`};
+ const days=[[1.34,1.24,1.44],[1.18,1.18,1.17],[1.18,1.20,1.18],[1.08,1.09,1.08],[1.10,1.10,1.11],[1.14,1.15,1.12],[1.39,1.40,1.38],[1.23,1.23,1.23],[1.23,1.23,1.24],[1.30,1.30,1.30]];
+ const s1=()=>{const ko=HWK();return app([1,0,0,0],null,`<div class="sx-ok a" style="--d:.7">✓ <b>${ko?"ID 검증 완료":"ID check passed"}:</b> ${ko?"모든 센서 데이터의 ID가 일치합니다":"all sensor files share one ID"} (SUBJ_038)</div>
+  <div class="sx-files">${[["Smart insole","스마트 인솔","lb_01_insole_038.json"],["IMU","IMU","lb_01_imu_038.json"],["Gait mat","보행 매트","lb_01_pad_038.json"]].map((f,i)=>`<div class="sx-file a" style="--d:${1+i*.25}"><span>${ko?f[1]:f[0]}</span><code>${f[2]}</code><b class="pop" style="--d:${1.3+i*.25}">id · SUBJ_038 ✓</b></div>`).join("")}</div>`,meta(1.8))};
+ const s2=()=>{const ko=HWK();return app([1,1,0,0],null,`<div class="sx-gc"><div class="sx-gch a" style="--d:.2">👟 Smart Insole - Gait Cycle (Day 1-10)</div><div class="sx-days">${days.map((d,i)=>`<div class="a" style="--d:${.35+i*.12}"><small>Day ${i+1}</small><b>${d[0].toFixed(2)}s</b><em>L ${d[1].toFixed(2)} · R ${d[2].toFixed(2)}</em></div>`).join("")}</div>
+  <div class="sx-sum a" style="--d:1.8"><div><small>${ko?"전체 10일 평균 Gait Cycle":"10-day mean gait cycle"}</small><b>1.217s</b><em>L 1.212s | R 1.222s</em></div><div class="sx-range"><small>${ko?"환자 분류: Class 0 (정상)":"Class 0 (normal)"}</small><span>Gait Cycle Pass ${ko?"범위":"range"}</span><b>0.908s ~ 1.334s</b></div></div>
+  <div class="sx-calc a" style="--d:2.2">${ko?"계산식":"Formula"}: Gait Cycle = Stride Length (m) / Gait Speed (m/s)</div></div>`)};
+ const rows=[["IMU",[["Gait Cycle",1.3,1.3,0,2],["Knee Flexion Max",66,65,0,90],["Knee Extension Max",3,5,0,20],["Foot Clearance",13,15,0,30]]],["Gait Pad",[["Step Length",62.9,63.1,0,100],["Stance Phase Rate",63.7,63.2,40,80],["Swing Phase Rate",36.3,36.8,20,60]]]];
+ const s3=()=>{const ko=HWK();let d=.2;return app([1,1,0,0],null,rows.map(g=>`<div class="sx-card"><div class="sx-ch a" style="--d:${d}">${g[0]==="IMU"?"📊 IMU Sensor":"🎯 Gait Pad"}</div>${g[1].map(r=>{d+=.22;const p=v=>((v-r[3])/(r[4]-r[3])*100).toFixed(1);return `<div class="sx-lr a" style="--d:${d}"><span>${r[0]}</span><i class="L">L ${r[1]}</i><i class="R">R ${r[2]}</i><div class="sx-tr"><b class="L pop" style="left:${p(r[1])}%;--d:${d+.2}"></b><b class="R pop" style="left:${p(r[2])}%;--d:${d+.3}"></b></div></div>`}).join("")}</div>`).join(""))};
+ const s4=()=>{const ko=HWK();return app([1,1,1,0],null,`<div class="sx-lab"><div class="sx-labc a" style="--d:.9"><div class="sx-ch">Labels</div><small>Classification</small><b>0</b><span>${ko?"정상 보행":"Normal gait"}</span></div>
+  <div class="sx-judge a" style="--d:1.6"><span>${ko?"라벨과 임상 메타정보가 맞는지 판정":"Do label and clinical metadata agree?"}</span><div><i class="p pop" style="--d:2.1">Pass</i><i>Fail</i></div></div></div>`,meta(.2))};
+ const L=["Subject ID,ID Validation,Gait Cycle Validation,Labeling Validation","SUBJ_038,pass,pass,pass","SUBJ_039,pass,pass,Not Reviewed","SUBJ_040,Not Reviewed,Not Reviewed,Not Reviewed","SUBJ_045,Not Reviewed,Not Reviewed,Not Reviewed"];
+ const s5=()=>{const ko=HWK();return app([1,1,1,1],null,`<div class="sx-csv a" style="--d:.5"><div class="sx-ch">📄 validation_results_2026-12-10T01-57-00.csv</div><pre>${L.map((l,i)=>`<span class="a" style="--d:${.8+i*.3}">${l.replace(/pass/g,'<i class="ok">pass</i>').replace(/Not Reviewed/g,'<i class="nr">Not Reviewed</i>')}</span>`).join("")}</pre></div>`)};
+ return {steps:[
+  {h:["ID check","ID 검증"],p:["Groups the three sensor files by subject and matches their IDs.","세 센서 파일을 대상자별로 묶고 ID 일치를 확인합니다."],s:s1,dur:3.2},
+  {h:["Gait cycle check","보행 주기 검증"],p:["Compares ten days of gait cycle (stride ÷ speed) with the normal range.","보폭 ÷ 보행 속도로 구한 10일 보행 주기를 정상 범위와 비교합니다."],s:s2,dur:3.2},
+  {h:["Left–right gait indicators","좌·우 보행 지표 비교"],p:["Puts left and right values of each sensor on one scale.","센서별 좌·우 값을 한 눈금에 놓고 비교합니다."],s:s3,dur:3},
+  {h:["Labeling check","라벨링 검증"],p:["Sets the label beside clinical metadata for the reviewer's verdict.","라벨을 임상 메타정보와 나란히 놓고 검수자가 판정합니다."],s:s4,dur:2.8},
+  {h:["Export review results","검수 결과 CSV 내보내기"],p:["Saves each subject's verdicts to a time-stamped CSV.","대상자별 판정을 시각이 찍힌 CSV로 저장합니다."],s:s5,dur:2.6}]}})();
+const HW_DQ=(()=>{
+ const TABS=[["Main","메인"],["Datasets","데이터셋관리"],["Rules","규칙관리"],["Syntactic","구문정확성"],["Diversity","통계다양성"],["Results","검증결과"]];
+ const app=(on,body)=>`<div class="dq-app a" style="--d:0"><div class="dq-bar"><b class="dq-logo"><i></i>DAC-Q</b>${TABS.map((t,i)=>`<span class="${i===on?"on":""}">${L2(t)}</span>`).join("")}<em>AU</em></div><div class="dq-body">${body}</div></div>`;
+ const cats=[["Test","Test",3],["Musculoskeletal biosignals","05-06 근골격계 질환 생체신호",4],["Household chemicals","20-24 생활화학제품 건강유해성",134],["Broadcast equipment","19-23 방송통신기자재 적합성",6],["Fine dust","18-22 융합형 불티비산",2620],["Multi-angle CCTV","17-21 다각도 CCTV 생활안전",99],["Stroke image synthesis","04-05 뇌졸중 이미지 합성데이터",640]];
+ const files=["ANO_0600_IS_MRI_DWI_01","ANO_0600_IS_MRI_DWI_08","ANO_0600_IS_MRI_DWI_100","ANO_0600_IS_MRI_DWI_105","ANO_0600_IS_MRI_DWI_120"];
+ const s1=()=>{const ko=HWK();return app(1,`<div class="dq-split"><div class="dq-side"><div class="dq-h">${ko?"데이터 카테고리":"Categories"}</div>${cats.map((c,i)=>`<div class="dq-cat${i===6?" on":""} a" style="--d:${.15+i*.08}"><span>${ko?c[1]:c[0]}</span><small>${c[2]}</small></div>`).join("")}</div>
+  <div class="dq-main"><div class="dq-card dq-info a" style="--d:.8"><div><div class="dq-h">${ko?"카테고리 정보":"Category"}</div><dl><dt>${ko?"구축기관":"Builder"}</dt><dd>${ko?"가천대길병원":"Gachon Gil MC"}</dd><dt>${ko?"도메인":"Domain"}</dt><dd>${ko?"헬스케어":"Healthcare"}</dd><dt>${ko?"최초 등록":"Created"}</dt><dd>2026-03-03</dd></dl></div>
+   <div class="dq-pie"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" class="bg"/><circle cx="21" cy="21" r="15.9" class="fg dr" pathLength="1" style="--d:1.2"/></svg><span>${ko?"총 640개 파일":"640 files"}<small>IMAGE 640</small></span></div></div>
+   <div class="dq-card"><div class="dq-h a" style="--d:1.1">${ko?"데이터 파일":"Files"}<span class="dq-btns"><i>${ko?"파일 업로드":"Upload files"}</i><i class="g">${ko?"폴더 업로드":"Upload folder"}</i></span></div>
+   ${files.map((f,i)=>`<div class="dq-fr a" style="--d:${1.4+i*.22}"><span class="k">${f}</span><span>IMAGE</span><span>${[7.5,9.7,14.0,13.1,9.5][i]} KB</span><em class="ok">${ko?"완료":"Done"}</em></div>`).join("")}</div></div></div>`)};
+ const rules=[["person_id","str","","","",""],["drug_type","str","SGLT2i, DPP4i","","",""],["exp_fst_dt","str","","","","yyyy-mm-dd"],["cht_yr","int","","2014","2019",""],["age","int","","0","100",""],["age_grp","int","","","",""],["Weight","number","","0","200",""],["sex","int","0, 1","","",""],["department","int","0, 1, 2, 3, 4","","",""]];
+ const s2=()=>{const ko=HWK();return app(2,`<div class="dq-card dq-full"><div class="dq-h a" style="--d:.1">${ko?"구문정확성 규칙 편집":"Syntactic rule editor"}<span class="dq-btns"><i class="t">${ko?"편집 모드":"Edit mode"}</i><i>${ko?"업로드":"Upload"}</i><i>${ko?"저장":"Save"}</i></span></div>
+  <div class="dq-rt dq-rh a" style="--d:.25"><span>#</span><span>${ko?"필드명":"Field"}</span><span>${ko?"타입":"Type"}</span><span>${ko?"필수":"Req."}</span><span>${ko?"유효값":"Allowed"}</span><span>${ko?"최소":"Min"}</span><span>${ko?"최대":"Max"}</span><span>${ko?"패턴":"Pattern"}</span></div>
+  ${rules.map((r,i)=>`<div class="dq-rt a${i===1?" hi":""}" style="--d:${.4+i*.13}"><span>${i+1}</span><span class="k">${r[0]}</span><span class="ty">${r[1]}${i===1?`<div class="dq-dd pop" style="--d:1.9">${["str","int","array","number","boolean"].map((t,j)=>`<i class="${j===0?"on":""}">${t}</i>`).join("")}</div>`:""}</span><span><i class="dq-ck">✓</i></span><span>${r[2]||"—"}</span><span>${r[3]||"—"}</span><span>${r[4]||"—"}</span><span>${r[5]||"—"}</span></div>`).join("")}
+  <div class="dq-toast pop" style="--d:3">${ko?"규칙 저장 완료 · 9개 필드":"Rules saved · 9 fields"}</div></div>`)};
+ const fl=[["lb_02_insole_111",1],["lb_02_insole_109",1],["lb_01_insole_094",0],["lb_01_insole_096",0],["lb_02_insole_110",1],["lb_01_pad_038",0]];
+ const er=[["meta.patient.symptom"],["labels.annotation.side"],["labels.annotation.region"]];
+ const s3=()=>{const ko=HWK();return app(3,`<div class="dq-split"><div class="dq-side"><div class="dq-h">${ko?"분석 결과 (18개 데이터셋)":"Results (18 datasets)"}</div>${fl.map((f,i)=>`<div class="dq-cat${i===2?" on":""} a" style="--d:${.15+i*.1}"><span>${f[0]}</span><em class="${f[1]?"ok":"bad"} pop" style="--d:${.4+i*.1}">${f[1]?(ko?"정상":"OK"):(ko?"오류":"Error")}</em></div>`).join("")}</div>
+  <div class="dq-main"><div class="dq-h a" style="--d:.8">lb_01_insole_094<span class="dq-btns"><i>CSV</i><i class="g">Excel</i></span></div>
+  <div class="dq-stats"><div class="a" style="--d:1"><b>264</b><span>${ko?"검사 항목":"Checks"}</span></div><div class="ok a" style="--d:1.15"><b>261</b><span>${ko?"정상":"Valid"}</span></div><div class="bad a" style="--d:1.3"><b>3</b><span>${ko?"오류":"Errors"}</span></div></div>
+  <div class="dq-card"><div class="dq-h a" style="--d:1.5">${ko?"상세 검증 결과":"Details"}</div><div class="dq-et dq-rh a" style="--d:1.6"><span>#</span><span>${ko?"프로퍼티":"Property"}</span><span>${ko?"값":"Value"}</span><span>${ko?"검사 항목":"Check"}</span><span>${ko?"오류 메시지":"Message"}</span></div>
+  ${er.map((e,i)=>`<div class="dq-et bad a" style="--d:${1.8+i*.3}"><span>${i+1}</span><span class="k">${e[0]}</span><span>NULL</span><span>${ko?"필수값":"Required"}</span><span>Value is required not null.</span></div>`).join("")}</div></div></div>`)};
+ const tree=[["data","object",0],["patient","object",1],["gender","string",2,1],["age","string",2],["height","string",2],["weight","string",2],["foot_size","string",2]];
+ const s4=()=>{const ko=HWK();return app(4,`<div class="dq-split"><div class="dq-side"><div class="dq-h">${ko?"프로퍼티 선택":"Properties"}</div>${tree.map((t,i)=>`<div class="dq-tree${t[3]?" on":""} a" style="--d:${.15+i*.08};--l:${t[2]}"><span>${t[0]}</span><small>${t[1]}</small></div>`).join("")}
+   <div class="dq-cond a" style="--d:.9"><i class="pop" style="--d:1.05">${ko?"값별 개수":"Count by value"} ✓</i><i class="pop" style="--d:1.2">${ko?"중복 허용":"Duplicates"} ✓</i></div></div>
+  <div class="dq-main"><div class="dq-stats two"><div class="a" style="--d:1.3"><b>62</b><span>${ko?"총 데이터셋":"Datasets"}</span></div><div class="ok a" style="--d:1.45"><b>62</b><span>${ko?"값이 있는 데이터셋":"With value"}</span></div></div>
+  <div class="dq-card"><div class="dq-h a" style="--d:1.6">meta.patient.gender</div><div class="dq-viz"><div class="dq-bars"><i class="hw-growy" style="height:74%;--d:1.8"></i><i class="g hw-growy" style="height:26%;--d:1.95"></i><span>0</span><span>1</span></div>
+   <svg class="dq-pie2" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" class="bg"/><circle cx="21" cy="21" r="15.9" class="fg dr" pathLength="1" style="--d:2.1"/></svg>
+   <div class="dq-vt"><div class="a" style="--d:2.3"><i></i>0<b>46</b><em>74.2%</em></div><div class="a" style="--d:2.45"><i class="g"></i>1<b>16</b><em>25.8%</em></div></div></div></div></div></div>`)};
+ const xr=[["lb_02_insole_047","—","—","—","No validation results"],["lb_02_insole_251","—","—","—","No validation results"],["lb_01_insole_094","meta.patient.symptom","NULL",["Required","필수값"],"Value is required not null."],["lb_01_insole_094","labels.annotation.side","NULL",["Required","필수값"],"Value is required not null."],["lb_01_insole_094","labels.annotation.region","NULL",["Required","필수값"],"Value is required not null."],["lb_02_insole_110","—","—","—","No validation results"]];
+ const s5=()=>{const ko=HWK();return app(5,`<div class="dq-card dq-full"><div class="dq-h a" style="--d:.1">${ko?"상세 검증 결과 · Excel 내보내기":"Detailed results · Excel export"}<span class="dq-btns"><i class="g pop" style="--d:2.4">${ko?"내려받기":"Download"}</i></span></div>
+  <div class="dq-xl"><div class="dq-xr dq-xh a" style="--d:.3"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+  <div class="dq-xr dq-xc a" style="--d:.4"><span>1</span><span>${ko?"데이터셋":"Dataset"}</span><span>${ko?"프로퍼티":"Property"}</span><span>${ko?"값":"Value"}</span><span>${ko?"검사 항목":"Check"}</span><span>${ko?"오류 메시지":"Message"}</span></div>
+  ${xr.map((r,i)=>`<div class="dq-xr${r[1]!=="—"?" bad":""} a" style="--d:${.6+i*.2}"><span>${i+2}</span>${r.map(c=>`<span>${typeof c==="string"?c:L2(c)}</span>`).join("")}</div>`).join("")}</div>
+  <div class="dq-xf a" style="--d:2"><b>XLSX</b><code>${ko?"구문정확성_검증결과":"syntactic_results"}_2026-03-03.xlsx</code><code>${ko?"통계다양성_분석결과":"diversity_results"}_2026-03-03.xlsx</code></div></div>`)};
+ return {steps:[
+  {h:["Dataset management","데이터셋 관리"],p:["Uploads datasets by category and keeps their files and types.","카테고리별로 데이터셋을 올리고 파일과 유형을 관리합니다."],s:s1,dur:2.8},
+  {h:["Rule management","규칙 관리"],p:["Sets type, required, allowed values, range and pattern for each field.","필드별 타입·필수·허용 값·범위·패턴을 규칙으로 정합니다."],s:s2,dur:3.4},
+  {h:["Syntactic accuracy analysis","구문정확성 분석"],p:["Checks every value against the rules and keeps a message for each error.","모든 값을 규칙과 대조하고 오류마다 메시지를 남깁니다."],s:s3,dur:3},
+  {h:["Statistical diversity analysis","통계다양성 분석"],p:["Counts values per property to show how diverse the data are.","프로퍼티별 값 분포로 데이터의 다양성을 봅니다."],s:s4,dur:3},
+  {h:["Exporting results","검증 결과 내보내기"],p:["Exports detailed results and statistics to Excel.","상세 검증 결과와 통계를 Excel로 내보냅니다."],s:s5,dur:2.8}]}})();
+const HW_AV=(()=>{
+ const mons=[["MONITOR 1","demo0001","DEMO-001","g"],["MONITOR 2","demo0002","DEMO-002","r"],["MONITOR 3","demo0003",["no ID","연구번호 없음"],"o"]];
+ const app=(body,mon)=>`<div class="av-app a" style="--d:0"><div class="av-top"><b><i></i>${HWK()?"AVS 모니터링":"AVS Monitor"}</b><small>v2.1.9</small><span>${HWK()?"새로고침":"Refresh"}</span></div><div class="av-body"><div class="av-main">${body}</div><div class="av-side"><small>${HWK()?"폰 화면":"Phones"}</small>${mons.map((m,i)=>`<div class="av-mon${mon===i?" on":""}"><b>${m[0]}<i class="${m[3]}"></i></b><span>${m[1]}</span><span>${typeof m[2]==="string"?m[2]:L2(m[2])}</span></div>`).join("")}</div></div></div>`;
+ const pts=[["DEMO-000",["Done","완료"],"12-02 02:25","12-07 07:13",104.0],["DEMO-001",["Collecting","수집 중"],"12-06 12:01","—",61.0],["DEMO-002",["Collecting","수집 중"],"12-07 21:37","—",25.2]];
+ const s1=()=>{const ko=HWK();return app(`<div class="av-h a" style="--d:.15">AVS Cohort</div><div class="av-stats">${[[ko?"코호트":"Cohort","3","/ 100명"],[ko?"현재 수집":"Collecting","2",ko?"명":""],[ko?"수집 완료":"Completed","1",ko?"명":""]].map((s,i)=>`<div class="a" style="--d:${.3+i*.15}"><small>${s[0]}</small><b>${s[1]}</b><em>${s[2]}</em></div>`).join("")}</div>
+  <div class="av-h a" style="--d:.8">${ko?"대상자 진행":"Participants"}</div>${pts.map((p,i)=>`<div class="av-pr a${i===1?" sel":""}" style="--d:${1+i*.2}"><b>${p[0]}</b><em class="${i?"c":"d"}">● ${L2(p[1])}</em><span>${p[2]}</span><div class="av-bar"><i style="width:${Math.min(100,p[4])}%;--d:${1.2+i*.2}"></i></div><small>${p[4].toFixed(1)} / 100${ko?"시간":"h"}</small></div>`).join("")}`)};
+ const s2=()=>{const ko=HWK();return app(`<div class="av-h a" style="--d:.15">${ko?"연결 상태":"Connection"}<small>DEMO-001 · ${ko?"대상자 폴더 기준":"by participant folder"}</small></div>
+  <div class="av-conn a" style="--d:.4"><em class="c">● ${ko?"수집 중":"Collecting"}</em><b>DEMO-001</b><div class="av-w"><span>23:59 ${ko?"2시간 26분 전":"2h 26m ago"}</span><code>d3m0a1b2</code><div><i class="g pop" style="--d:.9">● ${ko?"받는 중 · 2분 전":"Receiving · 2m ago"}</i><i class="pop" style="--d:1.1">● ${ko?"충전 중 · 수집 안 함":"Charging · paused"}</i></div></div></div>
+  <div class="av-h a" style="--d:1.4">${ko?"지난 24시간":"Last 24 hours"}<small>${ko?"전체 행":"Rows"} 5,338,796</small></div><div class="av-24">${Array.from({length:48},(_,i)=>`<i class="${i===7||i===8?"y":""}" style="--d:${1.5+i*.025}"></i>`).join("")}</div>
+  <div class="av-legend a" style="--d:2.8"><span><i class="g"></i>${ko?"측정 값":"Measured"}</span><span><i class="y"></i>${ko?"워치 충전 중":"Watch charging"}</span></div>`)};
+ const hm=[[null,null,null,null,null,null,null,null,null,null,null,null,99,99,98,99,98,99,99,99,99,98,99,99],[99,98,98,92,99,98,99,98,99,98,99,99,98,99,99,98,99,99,98,99,99,99,98,99],[98,98,98,92,98,99,98,98,99,99,98,98,99,98,99,98,99,99,99,98,99,98,99,98]];
+ const s3=()=>{const ko=HWK();return app(`<div class="av-h a" style="--d:.15">${ko?"수집 상태":"Collection"}<small>2026-12-06 ~ 2026-12-08 · ${ko?"파일":"files"} 60 · ${ko?"행":"rows"} 5,338,796 · ${ko?"완전성":"completeness"} 98.9%</small></div>
+  <div class="av-hm"><div class="av-hr av-hh"><span></span>${Array.from({length:24},(_,h)=>`<span>${String(h).padStart(2,"0")}</span>`).join("")}</div>${hm.map((r,j)=>`<div class="av-hr"><span>12-0${6+j}</span>${r.map((v,h)=>v==null?`<span></span>`:`<i class="v${v>=99?3:v>=97?2:1}" style="--d:${.4+j*.35+h*.02}">${v}</i>`).join("")}</div>`).join("")}</div>
+  <div class="av-legend a" style="--d:2.2"><span><i class="v3"></i>99+</span><span><i class="v2"></i>97–99</span><span><i class="v1"></i>90–97</span></div>`)};
+ const wave=(n,amp,ph)=>{let d="M0 30";for(let x=0;x<=n;x+=2){const t=x/n*14*Math.PI+ph;d+=` L${x} ${(30-amp*(Math.sin(t)+.35*Math.sin(2*t+.8))).toFixed(1)}`}return d};
+ const raw=[["23:59:29.000","1796741969000","-146979","1561286","1120809"],["23:59:29.040","1796741969040","-149186","1560303","1120194"],["23:59:29.080","1796741969080","-152278","1558927","1119335"],["23:59:29.120","1796741969120","-155789","1557365","1118359"]];
+ const s4=()=>{const ko=HWK();return app(`<div class="av-ppg a" style="--d:.1"><div class="av-ph">ppg_green <small>ADC count · 25 Hz</small></div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="dr g" pathLength="1" style="--d:.3" d="${wave(400,18,0)}"/></svg>
+  <div class="av-ph">ppg_ir <small>ADC count</small></div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="dr m" pathLength="1" style="--d:.7" d="${wave(400,18,.6)}"/></svg></div>
+  <div class="av-h a" style="--d:1.6">${ko?"원본 값":"Raw values"}</div><div class="av-raw"><div class="av-rr av-rh a" style="--d:1.7"><span>${ko?"시각 (KST)":"Time (KST)"}</span><span>ts</span><span>ppg_green</span><span>ppg_ir</span><span>ppg_red</span></div>${raw.map((r,i)=>`<div class="av-rr a${i===3?" hl":""}" style="--d:${1.85+i*.15}">${r.map(c=>`<span>${c}</span>`).join("")}</div>`).join("")}</div>`)};
+ const s5=()=>{const ko=HWK();return app(`<div class="av-phone a" style="--d:.3"><div class="av-ps"><div class="av-pt"><b>${ko?"AVS 모니터링":"AVS Monitor"}</b><small>demo0002</small></div><div class="av-pc"><small>${ko?"연구번호":"Study ID"}</small><b>DEMO-002</b>
+  <div class="av-pl a" style="--d:.8"><i class="r"></i>${ko?"워치":"Watch"}<span>${ko?"안 됩니다 · 31분 전":"offline · 31m ago"}</span></div><div class="av-pl a" style="--d:1"><i class="g"></i>${ko?"드라이브":"Drive"}<span>${ko?"올림 · 16분 전":"uploaded · 16m ago"}</span></div>
+  <div class="av-pb a" style="--d:1.3"><i class="b">${ko?"시작":"Start"}</i><i>${ko?"번호 고치기":"Edit ID"}</i><i class="r">${ko?"종료":"Stop"}</i><i>${ko?"지금 보내기":"Send now"}</i></div></div></div>
+  <div class="av-alert pop" style="--d:1.9">${ko?"폰 화면이 4분 전 갱신됨 — 폰 상태를 확인하세요":"Phone screen updated 4m ago — check the phone"}</div></div>`,1)};
+ return {steps:[
+  {h:["Cohort collection status","코호트 수집 현황"],p:["Shows each participant's collected hours against the 100-hour goal.","대상자별 누적 수집 시간을 100시간 목표와 함께 봅니다."],s:s1,dur:2.8},
+  {h:["Device connection","기기 연결 상태"],p:["Checks whether the watch is sending data and when it last did.","워치가 지금 데이터를 보내는지, 마지막이 언제인지 확인합니다."],s:s2,dur:3},
+  {h:["Hourly completeness","시간대별 수집 완전성"],p:["Fills in collection completeness hour by hour, day by day.","날짜별·시간대별 수집 완전성을 칸마다 채웁니다."],s:s3,dur:3},
+  {h:["PPG waveform and raw values","PPG 파형과 원본 값"],p:["Draws the PPG channels and shows the raw values underneath.","PPG 채널 파형을 그리고 그 아래 원본 값을 보여 줍니다."],s:s4,dur:2.8},
+  {h:["Ward phone check","병동 폰 원격 확인"],p:["Opens each ward phone's screen remotely to check its status.","병동 폰 화면을 원격으로 열어 상태를 확인합니다."],s:s5,dur:2.6}]}})();
+const HW_GS=(()=>{
+ const logo=`<b class="gs-logo"><span>Gachon</span> Scholar</b>`;
+ const app=(stage,body)=>{const ko=HWK();const st=[["Identification","Identification"],["Screening & Eligibility","Screening & Eligibility"],["Writer","Writer"]];
+  return `<div class="gs-app a" style="--d:0"><div class="gs-top">${logo}<span class="gs-q">Data quality management</span><div class="gs-st">${st.map((s,i)=>`<i class="${i<stage?"done":i===stage?"on":""}">${i<stage?"✓ ":""}${s[0]}</i>`).join("")}</div></div><div class="gs-body">${body}</div></div>`};
+ const s1=()=>{const ko=HWK();return app(0,`<div class="gs-form"><div class="gs-in a" style="--d:.2"><small>${ko?"연구 목적":"Research aim"}</small><b>Data quality management</b></div><div class="gs-in a" style="--d:.45"><small>${ko?"연구 키워드":"Keywords"}</small><div>${["Data","quality","assessment","management"].map((k,i)=>`<i class="pop" style="--d:${.6+i*.1}">${k}</i>`).join("")}</div></div>
+  <div class="gs-btn a" style="--d:1">Search Terms ${ko?"생성":"generate"} →</div></div>
+  <div class="gs-exp a" style="--d:1.4"><div class="gs-row"><b>Data Quality</b><div>${["data integrity","data accuracy","data completeness","data consistency","data validity"].map((k,i)=>`<i class="pop" style="--d:${1.6+i*.08}">${k}</i>`).join("")}</div></div>
+  <div class="gs-row"><b>MeSH</b><div>${["Data Quality","Data Management","Quality Control"].map((k,i)=>`<i class="m pop" style="--d:${2+i*.1}">${k}</i>`).join("")}</div></div>
+  <code class="a" style="--d:2.4">(Data Quality[MeSH] OR "data integrity" OR "data accuracy") AND (Data Management[MeSH] OR "data governance") AND (Quality Control[MeSH] OR "data assessment")</code></div>`)};
+ const pr=[["Records identified","2,684,828"],["Duplicates removed","0"],["Records retrieved","10"],["Records screened","10"],["Records excluded","5"],["Reports assessed","5"],["Studies included","5"]];
+ const s2=()=>{const ko=HWK();return app(0,`<div class="gs-prisma"><div class="gs-ph a" style="--d:.1">PRISMA 2020</div>${[["IDENTIFICATION",0,3],["SCREENING",3,5],["ELIGIBILITY",5,6],["INCLUDED",6,7]].map((g,gi)=>`<div class="gs-pg a" style="--d:${.3+gi*.45}"><small>${g[0]}</small>${pr.slice(g[1],g[2]).map((p,i)=>`<div class="gs-pr"><span>${p[0]}</span><b class="pop" style="--d:${.5+gi*.45+i*.12}">${p[1]}</b></div>`).join("")}</div>`).join("")}</div>`)};
+ const pp=[["Improving data quality and data governance using master data management: A review",1,["Covers improving data quality and data governance, directly related to the aim.","데이터 품질 향상과 데이터 거버넌스를 다루고 있어 연구 목적과 직접 관련됩니다."]],["The challenges of data quality and data quality assessment in the big data era",1,["Deals with data quality and its assessment in the big data era.","빅데이터 시대의 데이터 품질과 평가를 다룹니다."]],["PRISMA 2020 explanation and elaboration: updated guidance and exemplars for reporting systematic reviews.",0,["A reporting guideline for systematic reviews, not about data quality.","체계적 문헌고찰 보고 가이드라인으로, 데이터 품질 관리와 직접 관련이 없습니다."]],["Measuring data quality for ongoing improvement: a data quality assessment framework",1,["Proposes a framework for measuring and improving data quality.","데이터 품질을 측정·개선하는 평가 프레임워크를 다룹니다."]],["The efficacy and safety of paracetamol for pain relief: an overview of systematic reviews.",0,["About a drug's efficacy and safety, unrelated to data quality.","약물의 효과와 안전성에 관한 내용으로 데이터 품질과 관련이 없습니다."]]];
+ const hl=t=>t.replace(/\b(data|quality|management)\b/gi,'<mark>$1</mark>');
+ const s3=()=>{const ko=HWK();return app(1,`<div class="gs-tabs a" style="--d:.1"><i class="on">${ko?"전체":"All"} 10</i><i>${ko?"포함":"Included"} 5</i><i>${ko?"제외":"Excluded"} 5</i></div>${pp.map((p,i)=>`<div class="gs-paper a" style="--d:${.3+i*.3}"><div><b>${hl(p[0])}</b><span>${L2(p[2])}</span></div><em class="${p[1]?"in":"out"} pop" style="--d:${.55+i*.3}">${p[1]?(ko?"포함":"Include"):(ko?"제외":"Exclude")}</em></div>`).join("")}`)};
+ const s4=()=>{const ko=HWK();const P=[["P",ko?"대상(Population)":"Population",ko?"공중 보건 정보 시스템의 데이터":"Data in public health information systems"],["I",ko?"중재(Intervention)":"Intervention",ko?"데이터 품질 평가 방법":"Data quality assessment methods"],["O",ko?"결과(Outcome)":"Outcome",ko?"데이터 품질의 차원 및 평가 방법":"Dimensions and methods of data quality"]];
+  return app(1,`<div class="gs-full a" style="--d:.1"><div class="gs-fh"><b>A review of ${`<mark>data</mark> <mark>quality</mark>`} assessment methods for public health information systems</b><em class="in pop" style="--d:.4">${ko?"포함":"Include"}</em></div><small>2014 · Review · International journal of environmental …</small>
+  <div class="gs-sec a" style="--d:.6"><small>${ko?"포함 근거":"Why included"}</small><p>${ko?"공중 보건 정보 시스템의 데이터 품질 평가 방법을 검토해 연구 질문과 직접 관련됩니다.":"Reviews data quality assessment methods in public health information systems, directly on the question."}</p></div>
+  <div class="gs-sec"><small class="a" style="--d:1">PICO</small>${P.map((x,i)=>`<div class="gs-pico a" style="--d:${1.2+i*.3}"><i>${x[0]}</i><div><small>${x[1]}</small><b>${x[2]}</b></div></div>`).join("")}</div></div>`)};
+ const s5=()=>{const ko=HWK();return app(2,`<div class="gs-rep a" style="--d:.1"><div class="gs-rh"><b>Data quality management</b><div><small>Gachon Scholar · ${ko?"2026년 6월 2일":"2 Jun 2026"}</small><i>PDF ${ko?"저장":"save"}</i></div></div>
+  <div class="gs-rb"><h5 class="a" style="--d:.5">${ko?"문헌 분석 현황":"Literature overview"}</h5><p class="a" style="--d:.7">${ko?"총 2,684,828건의 문헌 식별 후 심사를 거쳐 최종 분석 대상이 된 논문은 5건입니다. 이 중 3건은 원본 연구, 2건은 검토 논문입니다.":"Of 2,684,828 records identified, 5 papers were included after screening: 3 original studies and 2 reviews."}</p>
+  <h5 class="a" style="--d:1.1">${ko?"핵심 요약":"Key points"}</h5>${(ko?["데이터 품질은 정확성을 넘어 데이터 소비자의 관점에서 다양한 측면을 포함하는 개념으로 인식됩니다.","마스터 데이터 관리(MDM)와 체계적 관리 기법이 품질과 거버넌스를 개선하는 핵심 접근으로 제시됩니다.","도메인 특화된 품질 평가 방법과 처리 과정의 표준화가 필요합니다."]:["Data quality is seen as multi-dimensional, beyond accuracy, from the consumer's view.","Master data management is presented as a key approach to quality and governance.","Domain-specific assessment and standardized processing are needed."]).map((t,i)=>`<li class="a" style="--d:${1.3+i*.3}">${t}</li>`).join("")}</div></div>`)};
+ return {steps:[
+  {h:["Search term generation (Identification)","검색어 생성 (Identification)"],p:["Expands the aim and keywords into concepts, MeSH terms and a search string.","연구 목적과 키워드를 개념·MeSH·검색식으로 확장합니다."],s:s1,dur:3},
+  {h:["Search and PRISMA counts","다중 DB 검색·중복 제거"],p:["Searches, removes duplicates and keeps the PRISMA counts up to date.","검색하고 중복을 지우며 PRISMA 수치를 채워 나갑니다."],s:s2,dur:2.8},
+  {h:["Title and abstract screening (Screening)","제목·초록 선별 (Screening)"],p:["Judges each title and abstract, with a reason.","제목·초록으로 포함 여부를 판정하고 이유를 남깁니다."],s:s3,dur:3},
+  {h:["Full-text eligibility (Eligibility)","전문 적격성 평가 (Eligibility)"],p:["Reads full texts as PICO for the final decision.","전문을 PICO로 읽고 최종 포함을 정합니다."],s:s4,dur:2.8},
+  {h:["Review report (Writer)","리뷰 보고서 작성 (Writer)"],p:["Writes the included studies into a review report.","포함된 연구를 리뷰 보고서로 씁니다."],s:s5,dur:2.6}]}})();
+/* SAC 2027 (1st author): personal incremental diffusion — paper walkthrough */
+const HW_SAC=(()=>{
+ const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
+ const pulse=(f,k)=>Math.exp(-(((f-.18)/.075)**2))+k*Math.exp(-(((f-.46)/.1)**2));
+ const ppg=(o)=>{const {w=400,h=60,beats=8,noise=0,seed=7,k=.42,nfrom=0,nto=1,amp=.8,ph=0}=o,R=rnd(seed);let d="",lp=0;
+  for(let x=0;x<=w;x+=2){const t=x/w,f=((t*beats+ph)%1);lp=.7*lp+.3*(R()-.5);const nz=(t>=nfrom&&t<=nto)?noise*(lp*2.2+.35*Math.sin(t*61+seed)+.25*Math.sin(t*23)):0;
+   const y=Math.max(h*.04,Math.min(h*.98,h*(.86-amp*.72*pulse(f,k)/(1+k*.12))+h*nz));d+=(x?" L":"M")+x+" "+y.toFixed(1)}return d};
+ const svg=(d,cls,dl,vb="0 0 400 60",extra="")=>`<svg viewBox="${vb}" preserveAspectRatio="none">${extra}<path class="dr ${cls}" pathLength="1" style="--d:${dl}" d="${d}"/></svg>`;
+ const ko=()=>HWK(),T=(e,k)=>ko()?k:e;
+ const s1=()=>`<div class="dp">
+  <div class="dp-h a" style="--d:0">${T("Wrist PPG, as recorded","손목에서 기록된 PPG")}</div>
+  <div class="dp-lane a" style="--d:.15"><small>${T("Person A","사람 A")}</small>${svg(ppg({beats:9,k:.5,seed:3}),"pa",.25)}</div>
+  <div class="dp-lane a" style="--d:.35"><small>${T("Person B","사람 B")}</small>${svg(ppg({beats:11,k:.22,amp:.7,seed:5}),"pb",.45)}</div>
+  <div class="dp-lane a" style="--d:1.1"><small>${T("Person A · moving","사람 A · 움직일 때")}</small>${svg(ppg({beats:9,k:.5,seed:9,noise:.55,nfrom:.3,nto:.85}),"pn",1.2)}<em class="dp-tag pop" style="--d:1.9">${T("motion noise","움직임 잡음")}</em></div>
+  <div class="dp-note a" style="--d:2.2">${T("Pulse shape differs by person, and noise adds to it — so the heart rate error differs from person to person.","맥파 모양은 사람마다 다르고 잡음이 더해지면 심박수 오차도 사람마다 달라집니다.")}</div></div>`;
+ const s2=()=>{const st=[[.9,"t = T"],[.5,"…"],[.2,"…"],[0,"t = 0"]];return `<div class="dp">
+  <div class="dp-h a" style="--d:0">${T("Conditional diffusion","조건부 확산 모델")}</div>
+  <div class="dp-cond">
+   <div class="dp-box a" style="--d:.15"><small>x̃ · ${T("noisy current window","현재 창의 잡음 PPG")}</small>${svg(ppg({beats:5,seed:11,noise:.5}),"pn",.25)}</div>
+   <div class="dp-box a" style="--d:.4"><small>x<sub>prev</sub> · ${T("preceding 10 beats, same person","같은 사람의 직전 10박")}</small>${svg(ppg({beats:10,seed:4}),"pa",.5)}</div>
+  </div>
+  <div class="dp-arrow a" style="--d:.9"><span>f<sub>θ</sub></span>${T("removes noise step by step","단계마다 잡음을 걷어냄")}</div>
+  <div class="dp-steps">${st.map((s,i)=>`<div class="dp-st a" style="--d:${1.1+i*.35}"><small>${s[1]}</small>${svg(ppg({beats:5,seed:21+i,noise:s[0]*.75,amp:1-s[0]*.85,k:.45}),i==3?"pg":"pm",1.2+i*.35)}</div>`).join("")}</div>
+  <div class="dp-out a" style="--d:2.7"><b>${T("Several generations per window","창마다 여러 번 생성")}</b> → ${T("beats detected, heart rates averaged","박동 검출 후 심박수 평균")}</div></div>`};
+ const QW=[1,0,1,1,0,1,0,1,1,1,0,1,1,0,1,1];
+ const s3=()=>`<div class="dp">
+  <div class="dp-h a" style="--d:0">${T("Person A's own recording","사람 A 한 사람의 기록")}<small>${T("windows over time, coloured by signal quality","시간 순 창 · 신호 품질로 구분")}</small></div>
+  <div class="dp-win">${QW.map((q,i)=>`<i class="${q?"hq":"lq"} pop" style="--d:${.15+i*.05}"></i>`).join("")}</div>
+  <div class="dp-leg a" style="--d:1"><span><i class="g"></i>${T("high quality","고품질")}</span><span><i class="r"></i>${T("low quality","저품질")}</span></div>
+  <div class="dp-flow">
+   <div class="dp-box hq a" style="--d:1.2"><small>${T("High-quality windows → target","고품질 창 → 정답")}</small>${svg(ppg({beats:5,seed:2}),"pg",1.3)}</div>
+   <div class="dp-box a" style="--d:1.5"><small>${T("Low-quality windows → noise (or synthetic)","저품질 창 → 잡음 추출 (또는 합성)")}</small>${svg(ppg({beats:5,seed:13,noise:.55,amp:0}),"pn",1.6)}</div>
+   <div class="dp-plus pop" style="--d:2">→</div>
+   <div class="dp-box a" style="--d:2.1"><small>${T("Training pair · noisy input → target","학습 쌍 · 잡음 입력 → 정답")}</small>${svg(ppg({beats:5,seed:2,noise:.5}),"pn",2.2)}</div>
+  </div>
+  <div class="dp-own">
+   <div class="dp-oth a" style="--d:2.6"><small>${T("Other people's data","다른 사람 자료")}</small>${["B","C","D"].map((x,i)=>`<i class="pop" style="--d:${2.7+i*.08}">${x}</i>`).join("")}<em>${T("not used","쓰지 않음")}</em></div>
+   <div class="dp-me pop" style="--d:3"><i>A</i><b>${T("A's own model","A 전용 모델")}</b><small>${T("trained only on A","A의 자료로만 학습")}</small></div></div></div>`;
+ const W=Array.from({length:24},(_,i)=>i);
+ const s4=()=>`<div class="dp">
+  <div class="dp-h a" style="--d:0">${T("One person's data keeps arriving","한 사람의 자료가 계속 쌓입니다")}</div>
+  <div class="dp-tl a" style="--d:.1"><div class="dp-seg">${["S1","S2","S3"].map((s,i)=>`<div class="s${i}" style="--d:${[.3,1.9,4][i]}"><b>${s}</b><small>${[T("first training","첫 학습"),T("update","갱신"),T("new data · test","새 자료 · 평가")][i]}</small></div>`).join("")}</div><i class="dp-ph"></i></div>
+  <div class="dp-up">
+   <div class="dp-w"><small class="a" style="--d:.2">${T("Personal model A · weights","개인 모델 A · 가중치")}</small><div>${W.map(i=>`<i style="--jx:${((i*37)%7-3)}px;--jy:${((i*53)%7-3)}px;--k:${(i%6)*.04}"></i>`).join("")}</div>
+    <b class="dp-v v1">${T("First model","첫 모델")}</b><b class="dp-v v2">${T("Updated model","갱신 모델")}</b></div>
+   <ol class="dp-ph-l">
+    <li class="a" style="--d:.5"><em>1</em><div><b>${T("Train on S1","S1으로 학습")}</b><small>${T("the first model","첫 모델 완성")}</small></div></li>
+    <li class="a" style="--d:1.9"><em>2</em><div><b>${T("Loosen the weights","가중치 풀기")}</b><small>${T("scaled down + small noise, so the new segment can be learned","축소 + 작은 잡음 → 새 구간을 배울 여지")}</small></div></li>
+    <li class="a" style="--d:2.7"><em>3</em><div><b>${T("Update on S2, with S1 mixed in","S2로 갱신하며 S1을 섞기")}</b><small>${T("a quarter of each batch from S1, so the old is not forgotten","배치의 ¼은 S1 → 이전 기억 유지")}</small>
+     <div class="dp-batch">${Array.from({length:12},(_,i)=>`<i class="${i%4==0?"o":"n"} pop" style="--d:${2.9+i*.05}"></i>`).join("")}</div></div></li>
+    <li class="a" style="--d:4"><em>4</em><div><b>${T("S3 arrives","S3 도착")}</b><small>${T("both models are tested on data neither has seen","두 모델 모두 처음 보는 자료로 평가")}</small></div></li></ol></div></div>`;
+ const R4=[["PPG-DaLiA",10.16,8.61,"−1.55","p < 0.001"],["WESAD",8.35,7.40,"−0.95","p < 0.001"],["WildPPG",14.71,11.75,"−2.96","p < 0.001"],["GalaxyPPG",17.32,17.58,"+0.26","p = 0.609"]];
+ const s5=()=>`<div class="dp">
+  <div class="dp-h a" style="--d:0">${T("Heart rate MAE (bpm), four public datasets · 67 people","심박수 MAE (bpm) · 공개 데이터 4종 · 67명")}</div>
+  <div class="dp-leg a" style="--d:.1"><span><i class="r"></i>${T("Raw PPG","원 PPG")}</span><span><i class="o"></i>${T("Proposed","제안 모델")}</span></div>
+  ${R4.map((r,i)=>`<div class="dp-row${i==3?" ns":""} a" style="--d:${.25+i*.3}"><b>${r[0]}</b><div class="dp-bars"><div><i class="r" style="width:${r[1]/18*100}%;--d:${.35+i*.3}"></i><em>${r[1].toFixed(2)}</em></div><div><i class="o" style="width:${r[2]/18*100}%;--d:${.5+i*.3}"></i><em>${r[2].toFixed(2)}</em></div></div><span class="dp-d pop" style="--d:${.9+i*.3}">Δ ${r[3]}<small>${r[4]}</small></span></div>`).join("")}
+  <div class="dp-note a" style="--d:2.3">${T("Lower in three datasets · no reduction in the semi-laboratory GalaxyPPG","세 데이터에서 감소 · 반실험실 환경의 GalaxyPPG에서는 감소 없음")}</div></div>`;
+ /* Fig. 4 line shapes (Q1→Q4); labelled values are those reported in the text */
+ const Q=[["PPG-DaLiA",[20.8,14.2,9.3,2.1],[16.1,11.4,7.6,1.8],"Q1 −4.70","Q4 −0.26",22],["WESAD",[13.2,7.9,4.5,1.6],[9.7,6.2,3.8,1.4],"Q1 −3.52","Q4 −0.17",14],["WildPPG",[16.9,14.9,11.1,5.3],[12.6,11.3,9.0,4.6],"Q1 −4.30","Q4 −0.67",18],["GalaxyPPG",[39.2,27.6,17.6,2.3],[42.7,38.8,26.8,4.4],"Q1 +3.50","Q4 +2.12",45]];
+ const ln=(v,m)=>v.map((y,i)=>`${i?"L":"M"}${14+i*104} ${(64-y/m*56).toFixed(1)}`).join(" ");
+ const s6=()=>`<div class="dp">
+  <div class="dp-h a" style="--d:0">${T("MAE by signal quality quartile","신호 품질 사분위별 MAE")}<small>Q1 ${T("low","낮음")} → Q4 ${T("high","높음")}</small></div>
+  <div class="dp-qs">${Q.map((q,i)=>`<div class="dp-q a" style="--d:${.15+i*.25}"><b>${q[0]}</b><svg viewBox="0 0 340 70"><line x1="0" y1="64" x2="340" y2="64" class="ax"/><path class="dr r" pathLength="1" style="--d:${.3+i*.25}" d="${ln(q[1],q[5])}"/><path class="dr o" pathLength="1" style="--d:${.55+i*.25}" d="${ln(q[2],q[5])}"/></svg><div class="dp-qd pop" style="--d:${1.2+i*.25}"><span>${q[3]}</span><span>${q[4]}</span></div></div>`).join("")}</div>
+  <div class="dp-note a" style="--d:2.4">${T("Error rises as quality falls · the gap is widest in the noisiest quartile","품질이 낮을수록 오차가 커지고 · 가장 잡음이 많은 구간에서 차이가 가장 큽니다")}</div></div>`;
+ const R7=[["PPG-DaLiA","9.69","8.59","−1.10","p < 0.001"],["WESAD","4.63","4.63","0.00","p = 0.252"],["WildPPG","9.56","8.89","−0.67","p = 0.117"],["GalaxyPPG","33.38","34.78","+1.40","p = 0.040"]];
+ const ecg="M0 50 L95 50 L120 46 L150 20 L200 14 L260 12 L300 13",
+  rawP=[[20,50],[45,51],[70,49],[110,47],[140,24],[165,15],[190,18],[215,11],[240,14],[265,10],[290,15]],ours=[[20,50],[45,50],[70,50],[110,49],[140,47],[165,46],[190,44],[215,48],[240,43],[265,46],[290,41]];
+ const s7=()=>`<div class="dp">
+  <div class="dp-h a" style="--d:0">${T("First vs updated model on S3 (MAE, bpm)","S3에서 첫 모델과 갱신 모델 (MAE, bpm)")}</div>
+  <div class="dp-tb">${R7.map((r,i)=>`<div class="a" style="--d:${.15+i*.15}"><b>${r[0]}</b><span>${r[1]}</span><i>→</i><span>${r[2]}</span><em class="${r[3][0]=="−"?"g":r[3][0]=="+"?"b":""}">${r[3]}</em><small>${r[4]}</small></div>`).join("")}</div>
+  <div class="dp-h a" style="--d:1">GalaxyPPG · ${T("one person, rest → jogging","한 사람, 휴식 → 조깅")}</div>
+  <div class="dp-tr a" style="--d:1.1"><svg viewBox="0 0 300 60"><rect x="0" y="0" width="95" height="60" class="rest"/><rect x="120" y="0" width="180" height="60" class="jog"/><path class="dr ecg" pathLength="1" style="--d:1.2" d="${ecg}"/>${rawP.map((p,i)=>`<circle class="pop rw" cx="${p[0]}" cy="${p[1]}" r="1.8" style="--d:${1.6+i*.07}"/>`).join("")}${ours.map((p,i)=>`<rect class="pop ou" x="${p[0]-1.8}" y="${p[1]-1.8}" width="3.6" height="3.6" transform="rotate(45 ${p[0]} ${p[1]})" style="--d:${1.7+i*.07}"/>`).join("")}</svg>
+   <div class="dp-leg"><span><i class="k"></i>ECG</span><span><i class="r"></i>${T("Raw","원 PPG")} 13.6</span><span><i class="o"></i>${T("Proposed","제안 모델")} 25.7</span></div></div>
+  <div class="dp-note a" style="--d:2.6">${T("Adapted to past rest, the model stayed near resting heart rate as jogging began — the update needs a balance between keeping and adapting.","과거 PPG에 적응한 모델은 조깅이 시작돼도 안정 심박 근처에 머물렀습니다 — 이전 기억 유지와 새 패턴 적응 사이의 균형이 필요합니다.")}</div></div>`;
+ return {steps:[
+  {h:["Why personal","왜 개인화인가"],p:["Wrist PPG differs by person, and motion adds noise, so the heart rate error differs too.","손목 PPG는 사람마다 다르고 움직임이 잡음을 더해 심박수 오차도 사람마다 다릅니다."],s:s1,dur:2.6},
+  {h:["Conditional diffusion","조건부 확산으로 파형 생성"],p:["Generates the current waveform from its noisy observation and the same person's preceding ten beats.","현재 창의 잡음 관측과 같은 사람의 직전 10박을 조건으로 파형을 생성합니다."],s:s2,dur:3.1},
+  {h:["Training on one's own data","자기 자료로만 학습"],p:["Only person A's recording is used: its clean windows become targets and its noisy windows supply the noise.","사람 A의 기록만 씁니다. 깨끗한 창은 정답이 되고, 잡음이 많은 창은 잡음을 제공합니다."],s:s3,dur:3.4},
+  {h:["Incremental update","점진적 갱신"],p:["Trained on S1, then updated with S2 after loosening the weights, with S1 mixed in as a quarter of each batch.","S1로 학습한 뒤 가중치를 풀고 S2로 갱신하며, 배치의 ¼은 S1로 채웁니다."],s:s4,dur:4.8},
+  {h:["Heart rate error","심박수 오차"],p:["MAE fell by 0.95 to 2.96 bpm in three datasets, with no reduction in GalaxyPPG.","세 데이터에서 MAE가 0.95–2.96 bpm 줄었고 GalaxyPPG에서는 줄지 않았습니다."],s:s5,dur:2.7},
+  {h:["Signal quality","신호 품질별 오차"],p:["The lower the quality, the larger the error, and the larger the reduction in three datasets.","품질이 낮을수록 오차가 크고, 세 데이터에서는 감소 폭도 컸습니다."],s:s6,dur:2.8},
+  {h:["What the update did","갱신의 효과와 과제"],p:["The update helped in PPG-DaLiA but not in GalaxyPPG, where the model missed the shift to jogging.","갱신은 PPG-DaLiA에서 도움이 됐지만 GalaxyPPG에서는 조깅으로의 변화를 따라가지 못했습니다."],s:s7,dur:3}]}})();
+const HOW={"StrideX-QC":HW_SX,"DAC-Q":HW_DQ,"AVS Monitor":HW_AV,"Gachon Scholar":HW_GS};
+const PHW={"A Personal Incremental Diffusion Model for Noise-Robust PPG Heart Rate Estimation":HW_SAC};
+/* figure walkthrough (publications · projects): r.fig={src,ratio,cap:[en,ko],steps:[{h,p,box:[x,y,w,h]}]}  box는 그림 기준 % */
+function figT(b){if(!b)return "translate(0%,0%) scale(1)";const[x,y,w,h]=b,s=Math.max(1,Math.min(2.6,.9*Math.min(100/w,100/h))),cl=(v)=>Math.min(0,Math.max(100-100*s,v));return `translate(${cl(50-(x+w/2)*s).toFixed(2)}%,${cl(50-(y+h/2)*s).toFixed(2)}%) scale(${s.toFixed(3)})`}
+function figSpec(r){const f=r.fig;let prev=figT();const st=(f.steps&&f.steps.length?f.steps:[{h:f.cap||["Figure","그림"],p:["",""]}]);
+  return {steps:st.map(x=>({h:x.h,p:x.p,dur:1.2,s:()=>{const t=figT(x.box),h=`<div class="fg" style="aspect-ratio:${f.ratio||1.6}"><div class="fg-in" style="--f:${prev};--t:${t}"><img src="${f.src}" alt="${L2(f.cap||["",""])}">${x.box?`<i class="fg-spot" style="left:${x.box[0]}%;top:${x.box[1]}%;width:${x.box[2]}%;height:${x.box[3]}%"></i>`:""}</div></div>`;prev=t;return h}}))}}
+const hwSpec=specFor;
+function figHTML(r){const f=r.fig;return `<figure class="fgs"><div class="fg" style="aspect-ratio:${f.ratio||1.6}"><img src="${f.src}" alt="${L2(f.cap||["",""])}"></div>${f.cap?`<figcaption>${L2(f.cap)}</figcaption>`:""}</figure>`}
+function hwHTML(r){const ko=HWK();return `<div class="hw" id="hw" tabindex="-1"><div class="hw-stage"><div class="hw-scene"></div></div>
+ <aside class="hw-side"><ol class="hw-steps"></ol><div class="hw-ctrl"><button type="button" class="hw-prev" aria-label="Previous">←</button><button type="button" class="hw-pp" aria-label="Pause">❚❚</button><button type="button" class="hw-next" aria-label="Next">→</button>${r.demo?`<button type="button" class="hw-vid" data-demo="${r.id}">Demo ▶</button>`:""}</div></aside></div>`}
+function hwMount(el,r){if(!el)return;const S=specFor(r).steps,q=x=>el.querySelector(x);let i=0,tm=0,paused=sxRM(),vis=true,phase="scene";const stg=q(".hw-stage");
+ const HOLD=3000,REAL=0;
+ const setView=v=>{phase=v;stg.classList.toggle("real",v==="real");if(v!=="real")stg.classList.remove("zoom")};
+ const sched=()=>{clearTimeout(tm);if(paused||!vis)return;const s=S[i];
+  if(phase==="scene"){tm=setTimeout(()=>{if(s.real){setView("real");sched()}else go(i+1)},(s.dur||4.5)*1000+HOLD)}
+  else tm=setTimeout(()=>go(i+1),REAL)};
+ const go=j=>{i=(j+S.length)%S.length;const s=S[i];q(".hw-scene").innerHTML=s.s();setView("scene");
+  
+  [...el.querySelectorAll(".hw-steps li")].forEach((li,k)=>{li.classList.toggle("on",k===i);li.classList.toggle("done",k<i)});sched()};
+ const setP=p=>{paused=p;el.classList.toggle("paused",p);const b=q(".hw-pp");b.textContent=p?"▶":"❚❚";b.setAttribute("aria-label",p?"Play":"Pause");sched()};
+ q(".hw-steps").innerHTML=S.map((s,j)=>`<li><button type="button"><em>${String(j+1).padStart(2,"0")}</em><span>${L2(s.h)}</span></button><p>${L2(s.p)}</p></li>`).join("");
+ [...el.querySelectorAll(".hw-steps button")].forEach((b,k)=>b.onclick=()=>go(k));
+
+ q(".hw-prev").onclick=()=>go(i-1);q(".hw-next").onclick=()=>go(i+1);q(".hw-pp").onclick=()=>setP(!paused);
+ el.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(i+1);e.preventDefault()}if(e.key==="ArrowLeft"){go(i-1);e.preventDefault()}});
+ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v!==vis){vis=v;sched()}},{threshold:.35});io.observe(stg)}
+ if(paused){el.classList.add("paused");q(".hw-pp").textContent="▶"}
+ go(0)}
+function demoMount(el,r,t){if(!el)return;const q=x=>el.querySelector(x),v=q("video"),pp=q(".ldpp"),S=r.demo.steps;el._r=r;el._cur=-1;
+  if(v.getAttribute("src")!==r.demo.src){v.src=r.demo.src;v.poster=r.demo.poster}if(t)v.currentTime=t;
+  if(!el._bound){el._bound=1;pp.onclick=()=>v.paused?v.play():v.pause();
+    v.addEventListener("play",()=>{pp.textContent="❚❚"});v.addEventListener("pause",()=>{pp.textContent="▶"});
+    const tick=()=>{const S=el._r.demo.steps,t=v.currentTime||0;let i=0;while(i+1<S.length&&t>=S[i+1].t)i++;demoStep(el,i);demoFill(el);if(v.duration){q(".ldbar i").style.width=(t/v.duration*100)+"%";q(".ldtl i").style.width=(t/v.duration*100)+"%"}};
+    v.addEventListener("loadedmetadata",()=>{if(v.duration&&el._dur!==v.duration){el._dur=v.duration;demoText(el)}});
+    const loop=()=>{tick();if(!v.paused&&el.isConnected)requestAnimationFrame(loop)};
+    v.addEventListener("play",()=>requestAnimationFrame(loop));v.addEventListener("timeupdate",tick);v.addEventListener("seeked",tick)}
+  demoText(el);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(()=>{})}
+function demoShell(){if($("#ldm"))return;const d=document.createElement("div");d.className="ldm";d.id="ldm";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+  d.innerHTML=`<div class="ldbox"><div class="ldhd"><div><div class="ldbc">Demo</div><h3 id="ldti"></h3></div><button class="ldx" id="ldx" type="button" aria-label="Close">✕</button></div>${demoHTML("pop")}</div>`;
+  document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)closeDemo()});$("#ldx").onclick=closeDemo;
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&demoId)closeDemo()})}
+function openDemo(id){demoShell();const r=byId[id];demoId=id;const iv=$("#ld-in video");if(iv)iv.pause();
+  $("#ldti").textContent=r.title;navH();$("#ldm").hidden=false;requestAnimationFrame(()=>$("#ldm").classList.add("open"));demoMount($("#ld-pop"),r);$("#ldx").focus()}
+function closeDemo(){const m=$("#ldm");if(!m)return;$("#ld-pop video").pause();m.classList.remove("open");demoId=null;setTimeout(()=>{if(!demoId)m.hidden=true},250)}
+function closeFull(){fullId=null;const iv=$("#ld-in video");if(iv)iv.pause();$("#full").classList.remove("open");$("#closefull").hidden=true}
 function navH(){document.documentElement.style.setProperty("--navh",document.querySelector("nav.top").offsetHeight+"px")}
 addEventListener("resize",navH);
 function setTheme(t){if(t!=="paper"&&t!=="observatory")t="paper";document.documentElement.dataset.theme=t;document.querySelectorAll("#themebtn button").forEach(b=>b.classList.toggle("on",b.dataset.themeSet===t));try{localStorage.setItem("pf-theme",t)}catch(_){}}
-function setLang(l){LANG=l==="ko"?"ko":"en";try{localStorage.setItem("pf-lang",LANG)}catch(_){}closeFull();renderStatic();renderPages();renderAll()}
-document.addEventListener("click",e=>{if(e.target.closest("[data-stop]")){e.stopPropagation();return}
+function setLang(l){LANG=l==="ko"?"ko":"en";try{localStorage.setItem("pf-lang",LANG)}catch(_){}const f=fullId,sc=$("#full").scrollTop,iv=$("#ld-in video"),it=iv?iv.currentTime:0;renderStatic();renderPages();renderAll();if(f){openFull(f);$("#full").scrollTop=sc;const nv=$("#ld-in video");if(nv&&it)nv.currentTime=it}if(demoId)demoText($("#ld-pop"))}
+document.addEventListener("click",e=>{const fz=e.target.closest(".fgs");if(fz){fz.classList.toggle("zoom");return}
+  const dm=e.target.closest("[data-demo]");if(dm){e.preventDefault();e.stopPropagation();openDemo(dm.dataset.demo);return}if(e.target.closest("[data-stop]")){e.stopPropagation();return}
   const t=e.target.closest("[data-view],[data-pub],[data-jump],[data-theme-set],[data-lang],[data-full],[data-href],#closefull");if(!t)return;
   if(t.dataset.href){window.open(t.dataset.href,"_blank","noopener");return}
   if(t.dataset.view){e.preventDefault();showView(t.dataset.view);return}
