@@ -1228,7 +1228,8 @@ R.forEach(r=>{if(r.kind==="build"&&SX_STORY[r.title])r.story=SX_STORY[r.title]})
 [["System and Method for Semantic Accuracy Verification of Multimodal Biosignal Data Quality","멀티모달 생체신호 데이터 품질을 위한 의미정확성 검증 시스템 및 방법","10-2026-0109940",2026.4],
  ["Text Data Quality Assessment Platform Based on Prompt Evaluation Metrics Using Large Language Models","대규모 언어 모델을 사용한 프롬프트 평가지표 기반의 텍스트 데이터 품질 평가 플랫폼","10-2026-0151045",2026.6],
  ["Integrated AI Data Quality Control Platform Using User-Defined Rules and Property Analysis","사용자 정의 규칙 및 프로퍼티 분석을 통한 인공지능 데이터 품질 제어 통합 플랫폼","10-2026-0165587",2026.7],
-  ["Integrated Quality Assessment Platform for Data Validation Rule Definition and Missing-Value Imputation Analysis of Multi-Omics Data","다중 오믹스 데이터의 데이터 검증 규칙 정의 및 결측값 대체 분석 품질평가 통합 플랫폼","10-2026-0245696",2026.88]
+  ["Integrated Quality Assessment Platform for Data Validation Rule Definition and Missing-Value Imputation Analysis of Multi-Omics Data","다중 오믹스 데이터의 데이터 검증 규칙 정의 및 결측값 대체 분석 품질평가 통합 플랫폼","10-2026-0245696",2026.88],
+ ["Method and Computing Device for Improving Bio-Signal Quality Based on Noise Component Separation","잡음 성분 분리를 이용한 생체신호 품질 개선 방법 및 이를 수행하는 컴퓨팅 장치",null,2026.95]
 ].forEach(([ti,tk,no,t])=>add({kind:"build",type:"patent",t,title:ti,title_ko:tk,no}));
 // education & awards
 [["Ph.D. in Computer Engineering","박사과정 · 컴퓨터공학 전공","Gachon University, Department of Computer Engineering","가천대학교 일반대학원 IT융합공학과",2025.67,null,"deg"],
@@ -1353,7 +1354,7 @@ function renderTech(){const B=ITEMS.build.slice().sort((a,b)=>b.t-a.t);const too
   $("#pg-tech").innerHTML=`<div class="ph"><div class="eyebrow"><b></b>${PAGENAME("tech")}</div><h1>Software <em>&amp; patents.</em></h1><p>${tx("Research software I built, and patent applications filed from the same work.","연구하면서 직접 개발한 소프트웨어와 출원한 특허입니다.")}</p></div>
   <div class="psec"><h2>Software <span>${tools.length}</span></h2><div class="tcs">${tools.map(tcard).join("")}</div></div>
   <div class="psec"><h2>Patent applications <span>${pats.length}</span></h2>
-  <div class="prs">${pats.map(r=>`<div class="pat" data-ent="${r.id}"><b class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</b><span>${tx("KR Patent Application No.","대한민국 특허출원")} ${r.no}</span></div>`).join("")}</div></div>`}
+  <div class="prs">${pats.map(r=>`<div class="pat" data-ent="${r.id}"><b class="${kt(lf(r,"title")).trim()}">${lf(r,"title")}</b><span>${r.no?`${tx("KR Patent Application No.","대한민국 특허출원")} ${r.no}`:tx("KR patent application filed","대한민국 특허출원 접수")}</span></div>`).join("")}</div></div>`}
 function renderAbout(){const M=ITEMS.milestone.slice().sort((a,b)=>b.t-a.t);const deg=M.filter(r=>r.type==="deg"),aw=M.filter(r=>r.type==="award");const bio=BIO();
   $("#pg-about").innerHTML=`<div class="ph"><div class="eyebrow"><b></b>${PAGENAME("about")}</div><h1 class="${tx("","kt")}">${tx("Minsik <em>Lim</em>","임민식")}</h1></div>
   <div class="ab"><div class="abl"><figure class="portrait">portrait</figure><ul class="roles"><li>AI/ML in Medicine</li><li>Medical Data Quality &amp; Biosignal AI Researcher</li><li>Ph.D. Student in Computer Engineering</li></ul></div><div><p>${bio[0]}</p><p>${bio[1]}</p>
