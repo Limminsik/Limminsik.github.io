@@ -1066,6 +1066,9 @@ i.v3,.av-legend i.v3{background:#1f3f9e}i.v2,.av-legend i.v2{background:#3f68cf}
 .dp-ph-l em{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11.5px var(--text);font-style:normal;color:var(--on);background:var(--ink)}
 .dp-ph-l b{display:block;font:600 13px var(--text);color:var(--ink)}.dp-ph-l small{font-size:12px;color:var(--ink2)}.dp-ph-l .dp-batch{margin-top:5px;gap:3px}
 @container (max-width:560px){.dp-up,.dp-flow{grid-template-columns:1fr}.dp-win{grid-template-columns:repeat(8,1fr)}}
+.tc-live{grid-column:2;grid-row:1 / span 2;align-self:start;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);border-radius:999px;padding:6px 13px;font:600 12.5px var(--text);color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.tc-live:hover{background:var(--ink);color:var(--on)}.tc-live i{width:7px;height:7px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 3px color-mix(in srgb,#2fb36b 25%,transparent)}
+@media (max-width:560px){.tc-live{grid-column:1;grid-row:auto;justify-self:start}}
 </style>
 </head>
 <body>
@@ -1312,7 +1315,7 @@ function renderProjects(){const P=ITEMS.project.slice().sort((a,b)=>b.t-a.t);
   const grp=[["Ongoing",P.filter(onGoing)],["Completed",P.filter(r=>!onGoing(r))]];
   $("#pg-projects").innerHTML=`<div class="ph"><div class="eyebrow"><b></b>${PAGENAME("projects")}</div><h1>Research <em>projects.</em></h1><p>${tx("Funded research projects, with my role and period. Select a project for what I did in it.","수행한 연구과제입니다. 과제를 누르면 맡은 일을 볼 수 있습니다.")}</p></div>
   ${grp.map(([n,g])=>`<div class="psec"><h2>${n} <span>${g.length}</span></h2><div class="prs">${g.map(prow).join("")}</div></div>`).join("")}`}
-function tcard(r){return `<div class="tc" data-ent="${r.id}" data-full="${r.id}" role="link" tabindex="0"><h4>${r.title}</h4><div class="m">${lf(r,"desc")}</div></div>`}
+function tcard(r){const ko=LANG==="ko";return `<div class="tc" data-ent="${r.id}" data-full="${r.id}" role="link" tabindex="0"><h4>${r.title}</h4>${r.url?`<a class="tc-live" href="${r.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i></i>${ko?"실행해 보기":"Try it live"} ↗</a>`:""}<div class="m">${lf(r,"desc")}</div></div>`}
 
 /* software tour: pinned scroll product tour */
 const TOUR=["DAC-Q","StrideX-QC","AVS Monitor","Gachon Scholar"];
@@ -1330,7 +1333,7 @@ function tourHTML(){TT=tourData();const n=TT.idx.length,ko=LANG==="ko";
   <div class="tour-m">${TT.L.map(t=>tcard(t.r)).join("")}</div>`}
 function tourIdHTML(t){const r=t.r,S=r.story,wm=TWM[r.title]||[r.title,""],ko=LANG==="ko";
  return `<div class="tour-eb">${S?L2(S.eb):""}</div><h2 class="tour-wm"><span class="o">${wm[0]}</span><span class="f">${wm[1]}</span></h2><p class="tour-tag ${kt(L2(S.tag)).trim()}">${L2(S.tag)}</p>`}
-function tourActsHTML(t){const r=t.r,ko=LANG==="ko";return [r.url?`<a class="pill solid" href="${r.url}" target="_blank" rel="noopener">${ko?"바로가기":"Open tool"} ↗</a>`:"",`<button class="pill" type="button" data-full="${r.id}">${ko?"자세히":"Details"}</button>`,r.demo?`<button class="pill" type="button" data-demo="${r.id}">Demo ▶</button>`:""].join("")}
+function tourActsHTML(t){const r=t.r,ko=LANG==="ko";return [r.url?`<a class="pill solid" href="${r.url}" target="_blank" rel="noopener">${ko?"실행해 보기":"Try it live"} ↗</a>`:"",`<button class="pill" type="button" data-full="${r.id}">${ko?"자세히":"Details"}</button>`,r.demo?`<button class="pill" type="button" data-demo="${r.id}">Demo ▶</button>`:""].join("")}
 function tourMount(){const el=$("#tour");if(!el||!TT)return;el._k=-1;el._t=-1;tourGo(el,0,true);tourScroll()}
 function tourGo(el,k,force){if(!force&&k===el._k)return;const [ti,si]=TT.idx[k],t=TT.L[ti],s=t.S[si],ko=LANG==="ko";
  if(ti!==el._t){el._t=ti;el.style.setProperty("--tc",TCOL[t.r.title]||"var(--accent)");const id=el.querySelector(".tour-id");id.innerHTML=tourIdHTML(t);id.classList.remove("sw");void id.offsetWidth;id.classList.add("sw");
@@ -1524,7 +1527,7 @@ const specFor=r=>HOW[r.title]||(typeof PHW!=="undefined"&&PHW[r.title])||(r.kind
 function swBg(r){const H=HOW[r.title];if(!H)return "";return `<div class="dtb" aria-hidden="true"><div class="dtb-d">${[2,3,0,1,4].map((k,i)=>H.steps[k]?`<div class="swh-tile t${i}"><div class="hw-stage"><div class="hw-scene">${H.steps[k].s()}</div></div></div>`:"").join("")}</div></div>`}
 function swHero(r){const S=r.story,ko=LANG==="ko",wm=TWM[r.title]||[r.title,""],H=HOW[r.title];
  const bg=H?[0,2,3,1,4].map((k,i)=>H.steps[k]?`<div class="swh-tile t${i}"><div class="hw-stage"><div class="hw-scene">${H.steps[k].s()}</div></div></div>`:"").join(""):"";
- const acts=[r.demo?`<button class="swh-b solid" type="button" data-demo="${r.id}">Demo ▶</button>`:"",r.url?`<a class="swh-b" href="${r.url}" target="_blank" rel="noopener">${ko?"바로가기":"Open tool"} ↗</a>`:"",r.code&&!r.private?`<a class="swh-b" href="${r.code}" target="_blank" rel="noopener">GitHub ↗</a>`:""].join("");
+ const acts=[r.demo?`<button class="swh-b solid" type="button" data-demo="${r.id}">Demo ▶</button>`:"",r.url?`<a class="swh-b" href="${r.url}" target="_blank" rel="noopener">${ko?"실행해 보기":"Try it live"} ↗</a>`:"",r.code&&!r.private?`<a class="swh-b" href="${r.code}" target="_blank" rel="noopener">GitHub ↗</a>`:""].join("");
  return `<section class="swh" style="--tc:${TCOL[r.title]||"var(--accent)"}"><div class="swh-bg" aria-hidden="true"><div class="swh-drift">${bg}</div></div><div class="swh-fx"></div>
   <div class="swh-in"><div class="swh-eb">${L2(S.eb)}</div><h2 class="swh-wm${(wm[0]+wm[1]).length>11?" long":""}"><span class="o">${wm[0]}</span><span class="f">${wm[1]}</span></h2>${S.exp?`<p class="swh-exp">${S.exp}</p>`:""}<p class="swh-tag ${kt(L2(S.tag)).trim()}">${L2(S.tag)}</p>${acts?`<div class="swh-acts">${acts}</div>`:""}</div></section>`}
 /* project overview: one-line purpose + my role (short) */
@@ -1555,7 +1558,7 @@ function openFull(id){const r=byId[id];const list=ITEMS[r.kind].filter(x=>x.type
   const M=[];
   if(r.authors){if(v)M.push(`<i>${v}</i>`);if(r.date)M.push(fmtD(r.date));if(r.status)M.push(`<span class="dt-st">${STAT(r.status)}</span>`)}
   else if(r.kind==="project"){M.push(lf(r,"org"),roleName(r),period(r))}
-  const A=[r.doi?`<a href="${r.doi}" target="_blank" rel="noopener">${r.type==="KCI"?"KCI":"DOI"} ↗</a>`:"",r.kind==="build"&&r.url?`<a href="${r.url}" target="_blank" rel="noopener">${ko?"도구 열기":"Open tool"} ↗</a>`:"",r.kind==="build"&&r.code&&!r.private?`<a href="${r.code}" target="_blank" rel="noopener">GitHub ↗</a>`:""].filter(Boolean);
+  const A=[r.doi?`<a href="${r.doi}" target="_blank" rel="noopener">${r.type==="KCI"?"KCI":"DOI"} ↗</a>`:"",r.kind==="build"&&r.url?`<a href="${r.url}" target="_blank" rel="noopener">${ko?"실행해 보기":"Try it live"} ↗</a>`:"",r.kind==="build"&&r.code&&!r.private?`<a href="${r.code}" target="_blank" rel="noopener">GitHub ↗</a>`:""].filter(Boolean);
   const lede=S?L2(S.tag):"";
   const kind=`${NAME(r.kind)}${r.type&&r.kind!=="milestone"&&r.kind!=="build"?" · "+TYPE(r.type):""}`;
   const sp=specFor(r),isHow=!!HOW[r.title],ov=r.kind==="project"?povHTML(r):ovHTML(r);
