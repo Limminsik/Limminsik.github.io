@@ -1182,10 +1182,10 @@ const ROLE={PM:["Project Manager","실무책임자"],PI:["Principal Investigator
    ["Survey design and data collection","PHQ-9-based survey of changes in depressive symptoms","Statistical analysis of achievement, depression and stress"],["평균 학업 및 학업성취도 관련 설문 연구 대상 선정 및 자료 수집","PHQ-9 기반 우울감 변화 조사 수행","비대면 수업으로 인한 학업 성취도 및 우울감, 스트레스 통계 분석 수행"]]
 ].forEach(([ti,tk,org,ok,role,t,e,s,sk])=>add({kind:"project",t,end:e,title:ti,title_ko:tk,org,org_ko:ok,role,sum:s,sum_ko:sk}));
 // software
-[["DAC-Q","Rule-based quality tool for the accuracy and diversity of AI training data","규칙 기반 AI 학습 데이터 정확성·다양성 검증 도구",2026.85,null,"https://github.com/Limminsik/DAC-Q",true],
- ["AVS Monitor","Collection monitoring platform for wearable smartwatch biosignals in aortic valve stenosis","대동맥판막협착증 웨어러블 스마트워치 생체신호 수집 모니터링 플랫폼",2026.75,"https://limminsik.github.io/AVS_monitor/","https://github.com/Limminsik/AVS_monitor"],
+[["DAC-Q","Rule-based quality tool for the accuracy and diversity of AI training data","규칙 기반 AI 학습 데이터 정확성·다양성 검증 도구",2026.85,"https://dacq.limminsik.ai.kr/","https://github.com/Limminsik/DAC-Q",true],
+ ["AVS Monitor","Collection monitoring platform for wearable smartwatch biosignals in aortic valve stenosis","대동맥판막협착증 웨어러블 스마트워치 생체신호 수집 모니터링 플랫폼",2026.75,"https://avs.limminsik.ai.kr/?demo","https://github.com/Limminsik/AVS_monitor"],
  ["Gachon Scholar","Multi-agent platform for systematic literature reviews based on PRISMA 2020","PRISMA 2020 기반 체계적 문헌고찰 멀티 에이전트 플랫폼",2026.42,null,"https://github.com/Limminsik/gachonscholar"],
- ["StrideX-QC","Quality validation tool for multimodal gait biosignal data","멀티모달 보행 생체신호 데이터 품질 검증 도구",2025.9,"https://limminsik.github.io/StrideX_QC/","https://github.com/Limminsik/StrideX_QC"]
+ ["StrideX-QC","Quality validation tool for multimodal gait biosignal data","멀티모달 보행 생체신호 데이터 품질 검증 도구",2025.9,"https://stridex.limminsik.ai.kr/","https://github.com/Limminsik/StrideX_QC"]
 ].forEach(([ti,d,dk,t,url,code,pv])=>add({kind:"build",type:"tool",t,title:ti,desc:d,desc_ko:dk,url,code,private:pv,sum:[d],sum_ko:[dk]}));
 {const DQ=R.find(r=>r.kind==="build"&&r.title==="DAC-Q");if(DQ)DQ.demo={src:"assets/demo/dacq.mp4",poster:"assets/demo/dacq.jpg",steps:[
  {t:0,h:["A tool for checking data quality","데이터 품질을 검증하는 도구"],c:["Checks how well data meets its purpose, on two indicators: accuracy and diversity.", "데이터가 목적에 얼마나 맞는지 정확성과 다양성 두 지표로 검증합니다."]},
